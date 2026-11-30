@@ -1,548 +1,655 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101114">
-<title>Avatar Viewer | PeppermintGrave</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0e">
+<title>ROSTER // Roblox Identity</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
 :root {
-  color-scheme:dark;
-  --bg:#101114;
-  --panel:#191b20;
-  --panel2:#20232a;
-  --line:#30343e;
+  --bg:#090a0e;
+  --panel:#111319;
+  --panel2:#171a22;
+  --line:#292d37;
   --text:#f1f2f5;
-  --muted:#9298a5;
-  --accent:#a5e8d2;
-  --accent2:#64bba0;
-  --danger:#f07885;
+  --muted:#858b9a;
+  --red:#e34c60;
+  --cyan:#54d9e8;
+  --green:#58e0b0;
+  --accent:#e34c60;
   --mono:'DM Mono',monospace;
   --font:'Inter',sans-serif;
 }
 
 *{box-sizing:border-box}
 
-body {
+body{
   margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% -20%,#a5e8d20d,transparent 55%),
-    var(--bg);
+  background:var(--bg);
   color:var(--text);
   font-family:var(--font);
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 0%,#e34c6010,transparent 40%),
+    radial-gradient(ellipse at 90% 80%,#54d9e80a,transparent 45%);
 }
 
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 
-button:focus-visible,input:focus-visible {
-  outline:2px solid var(--accent);
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--cyan);
   outline-offset:3px;
 }
 
-.topbar {
-  height:68px;
+::selection{background:#e34c6055}
+
+.topbar{
+  height:72px;
+  border-bottom:1px solid var(--line);
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:0 5%;
-  border-bottom:1px solid var(--line);
-  background:#15161bdc;
-  backdrop-filter:blur(18px);
+  background:#090a0edc;
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:20;
+  backdrop-filter:blur(20px);
 }
 
-.brand {
+.brand{
   display:flex;
   align-items:center;
   gap:12px;
-  font-size:15px;
   font-weight:900;
-  letter-spacing:1.5px;
+  letter-spacing:2px;
+  font-size:17px;
 }
 
-.brand-icon {
-  width:36px;
-  height:36px;
+.brand-icon{
+  width:35px;
+  height:35px;
   display:grid;
   place-items:center;
-  border-radius:12px;
-  background:linear-gradient(145deg,#a5e8d2,#397d69);
-  color:#101b17;
-  box-shadow:inset 0 2px 3px #ffffff55,
-             0 4px 12px #0005;
-  font-size:20px;
+  background:linear-gradient(135deg,#e34c60,#9c263c);
+  border-radius:10px;
+  color:white;
+  font-size:19px;
+  box-shadow:0 0 25px #e34c6033;
 }
 
-.brand small {
-  display:block;
-  font:9px var(--mono);
+.brand small{
   color:var(--muted);
+  font:10px var(--mono);
   letter-spacing:1px;
-  margin-top:3px;
 }
 
-.connection {
+.top-right{
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:9px;
   font:10px var(--mono);
   color:var(--muted);
 }
 
-.dot {
+.live-dot{
   width:7px;
   height:7px;
   border-radius:50%;
-  background:#6d7580;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
 }
 
-.dot.online {
-  background:#65d9a9;
-  box-shadow:0 0 10px #65d9a9;
-}
-
-main {
-  max-width:1120px;
+main{
+  max-width:1250px;
   margin:auto;
-  padding:48px 22px 70px;
+  padding:55px 25px 80px;
 }
 
-.hero {
+.hero{
   text-align:center;
-  margin-bottom:32px;
+  margin-bottom:35px;
 }
 
-.eyebrow {
-  color:var(--accent);
-  font:10px var(--mono);
+.eyebrow{
+  font:11px var(--mono);
+  color:var(--cyan);
   letter-spacing:3px;
-  margin-bottom:15px;
+  margin-bottom:18px;
 }
 
-h1 {
-  margin:0;
-  font-size:clamp(34px,6vw,55px);
+h1{
+  font-size:clamp(34px,6vw,65px);
   font-weight:900;
-  letter-spacing:-2.5px;
+  letter-spacing:-3px;
+  margin:0;
+  line-height:1.05;
 }
 
-h1 span {color:var(--accent)}
+h1 span{
+  color:transparent;
+  -webkit-text-stroke:1px #e34c60;
+}
 
-.subtitle {
-  max-width:500px;
-  margin:13px auto;
+.subtitle{
   color:var(--muted);
-  font-size:12px;
+  font-size:13px;
   line-height:1.8;
+  margin:17px auto 0;
+  max-width:510px;
 }
 
-.search-panel {
-  max-width:740px;
-  margin:30px auto 12px;
-  padding:7px;
+.search-box{
+  max-width:680px;
+  margin:35px auto 15px;
   display:flex;
-  gap:8px;
-  border-radius:15px;
-  background:var(--panel);
-  border:1px solid #414650;
-  box-shadow:inset 0 2px 5px #0006,
-             0 12px 35px #0004;
+  align-items:center;
+  background:#12151c;
+  border:1px solid #343946;
+  padding:7px;
+  border-radius:13px;
+  transition:.25s;
+  box-shadow:0 15px 50px #0005;
 }
 
-.search-panel input {
+.search-box:focus-within{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #54d9e812,0 15px 50px #0005;
+}
+
+.search-icon{
+  padding:0 14px;
+  color:var(--muted);
+  font-size:18px;
+}
+
+.search-box input{
   flex:1;
   min-width:0;
-  background:transparent;
+  background:none;
   border:0;
-  padding:13px;
-  color:white;
   outline:0;
-  font-size:13px;
+  color:white;
+  font-size:14px;
+  padding:13px 3px;
 }
 
-.search-panel button {
+.search-box input::placeholder{color:#666d7c}
+
+.search-btn{
+  background:var(--red);
+  color:white;
   border:0;
-  border-radius:10px;
-  padding:0 22px;
-  background:var(--accent);
-  color:#10221b;
-  font-size:11px;
-  font-weight:900;
+  padding:13px 23px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.5px;
   transition:.2s;
 }
 
-.search-panel button:hover {
-  background:#c1f5e3;
+.search-btn:hover{
+  background:#f16b7d;
   transform:translateY(-1px);
 }
 
-.search-panel button:disabled {
+.search-btn:disabled{
   opacity:.5;
   cursor:wait;
+  transform:none;
 }
 
-.options {
-  max-width:740px;
-  margin:0 auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-}
-
-.mode {
-  display:flex;
-  background:var(--panel);
-  padding:4px;
-  border:1px solid var(--line);
-  border-radius:9px;
-}
-
-.mode button {
-  border:0;
-  background:none;
-  color:var(--muted);
-  padding:8px 13px;
-  border-radius:6px;
-  font-size:10px;
-}
-
-.mode button.active {
-  background:var(--panel2);
-  color:var(--accent);
-}
-
-.hint {
-  color:#737b88;
-  font:9px var(--mono);
-}
-
-.api-key {
-  max-width:740px;
-  margin:15px auto 0;
-  padding:12px;
-  border:1px solid #3b414b;
-  border-radius:11px;
-  background:#191b20;
-}
-
-.api-key summary {
-  color:var(--muted);
+.search-hint{
+  color:#727989;
   font:10px var(--mono);
-  cursor:pointer;
-}
-
-.api-key input {
-  width:100%;
-  margin-top:12px;
-  padding:11px;
-  background:#101216;
-  border:1px solid var(--line);
-  border-radius:7px;
-  color:white;
-  outline:0;
-  font-size:11px;
-}
-
-.api-warning {
-  color:#a9aeb9;
-  font-size:10px;
-  line-height:1.7;
-  margin-top:9px;
-}
-
-.status {
-  min-height:30px;
   text-align:center;
-  margin:16px 0;
-  font:10px var(--mono);
-  color:var(--muted);
 }
 
-.status.error {color:var(--danger)}
-.status.success {color:var(--accent)}
-
-.workspace {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 285px;
-  gap:17px;
-  align-items:start;
-  margin-top:25px;
-}
-
-.panel {
-  background:linear-gradient(145deg,#1d2026,#16181d);
-  border:1px solid var(--line);
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:inset 0 1px 0 #ffffff0a,
-             0 12px 30px #0003;
-}
-
-.panel-head {
-  padding:16px 19px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-}
-
-.panel-title {
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.panel-meta {
-  font:9px var(--mono);
-  color:var(--muted);
-}
-
-.viewport {
-  position:relative;
-  height:490px;
-  background:
-    radial-gradient(ellipse at 50% 55%,#a5e8d20d,transparent 60%),
-    linear-gradient(145deg,#16191f,#101216);
-  overflow:hidden;
-  touch-action:none;
-}
-
-.viewport canvas {
-  display:block;
-  width:100%;
-  height:100%;
-  outline:0;
-}
-
-.viewport-overlay {
-  position:absolute;
-  top:15px;
-  left:15px;
-  font:9px var(--mono);
-  color:#9da5af;
-  pointer-events:none;
-}
-
-.viewport-bottom {
-  position:absolute;
-  bottom:14px;
-  left:0;
-  right:0;
+.status{
+  min-height:25px;
   text-align:center;
-  color:#858d98;
-  font:9px var(--mono);
-  pointer-events:none;
-}
-
-.empty {
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:25px;
-  pointer-events:none;
-}
-
-.empty-icon {
-  width:75px;
-  height:75px;
-  display:grid;
-  place-items:center;
-  border:1px solid #ffffff17;
-  background:#ffffff06;
-  border-radius:24px;
-  color:var(--accent);
-  font-size:35px;
-  margin-bottom:18px;
-  box-shadow:inset 0 2px 5px #ffffff09;
-}
-
-.empty strong {
-  font-size:13px;
-}
-
-.empty p {
+  font:11px var(--mono);
+  margin:14px 0;
   color:var(--muted);
-  font-size:10px;
-  line-height:1.8;
-  max-width:280px;
-}
-
-.viewport-controls {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  padding:13px;
-  border-top:1px solid var(--line);
-}
-
-.small-btn {
-  background:var(--panel2);
-  color:#d7dbe2;
-  border:1px solid #414650;
-  padding:9px 14px;
-  border-radius:8px;
-  font-size:10px;
-  transition:.2s;
-  box-shadow:inset 0 1px 0 #ffffff0b;
-}
-
-.small-btn:hover {
-  border-color:var(--accent);
-  color:var(--accent);
-}
-
-.small-btn.primary {
-  background:linear-gradient(145deg,#b2f0db,#69bda0);
-  color:#10251d;
-  border-color:#a5e8d2;
-  font-weight:900;
-}
-
-.small-btn:disabled {
-  opacity:.45;
-  cursor:not-allowed;
-}
-
-.info-body {
-  padding:18px;
-}
-
-.avatar-info {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-bottom:20px;
-}
-
-.avatar-info img {
-  width:56px;
-  height:56px;
-  border-radius:13px;
-  border:1px solid var(--line);
-  background:#242730;
-  object-fit:cover;
-}
-
-.avatar-info strong {
-  font-size:13px;
-  display:block;
   overflow-wrap:anywhere;
 }
 
-.avatar-info small {
-  display:block;
-  margin-top:5px;
-  color:var(--muted);
-  font:9px var(--mono);
-}
+.status.error{color:#ff7788}
+.status.success{color:var(--green)}
 
-.info-item {
-  padding:12px 0;
-  border-top:1px solid #ffffff0c;
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-}
-
-.info-item span:first-child {
-  color:var(--muted);
-  font-size:10px;
-}
-
-.info-item span:last-child {
-  color:#e6e8ed;
-  font:10px var(--mono);
-  text-align:right;
-  overflow-wrap:anywhere;
-}
-
-.export-section {
-  padding:16px;
-  border-top:1px solid var(--line);
-}
-
-.export-section h3 {
-  font-size:10px;
-  letter-spacing:1px;
-  margin:0 0 12px;
-}
-
-.export-section button {
-  width:100%;
-  margin-bottom:8px;
-}
-
-.export-note {
-  color:#828995;
-  font-size:9px;
-  line-height:1.7;
-  margin-top:8px;
-}
-
-.loader {
+.loader{
+  display:inline-block;
   width:12px;
   height:12px;
-  border:2px solid #ffffff35;
-  border-top-color:var(--accent);
+  border:2px solid #ffffff33;
+  border-top-color:var(--cyan);
   border-radius:50%;
-  display:inline-block;
   animation:spin .7s linear infinite;
   vertical-align:middle;
   margin-right:7px;
 }
 
-@keyframes spin {
+@keyframes spin{
   to{transform:rotate(360deg)}
 }
 
-footer {
-  text-align:center;
-  padding:23px;
-  border-top:1px solid var(--line);
-  color:#727987;
+@keyframes enter{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  gap:20px;
+  margin-top:30px;
+  align-items:start;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 20px;
+  border-bottom:1px solid var(--line);
+}
+
+.panel-title{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.3px;
+}
+
+.panel-meta{
   font:9px var(--mono);
+  color:var(--muted);
+}
+
+.panel-body{padding:20px}
+
+.preview-wrap{
+  background:#080a0e;
+  padding:25px;
+  border-radius:10px;
+  border:1px solid #252a35;
+  background-image:
+    linear-gradient(#ffffff07 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff07 1px,transparent 1px);
+  background-size:22px 22px;
+}
+
+.profile-card{
+  --card-accent:#e34c60;
+  --card-bg:#15171e;
+  position:relative;
+  max-width:650px;
+  width:100%;
+  margin:auto;
+  overflow:hidden;
+  border-radius:13px;
+  background:var(--card-bg);
+  border:1px solid #ffffff1b;
+  box-shadow:0 20px 70px #0009;
+  color:#f5f5f7;
+}
+
+.card-banner{
+  height:145px;
+  background:
+    radial-gradient(circle at 80% 20%,#ffffff25,transparent 25%),
+    linear-gradient(120deg,#32121c,#191a26 55%,#102b32);
+  position:relative;
+  overflow:hidden;
+}
+
+.card-banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    135deg,transparent 0 16px,#ffffff09 17px 18px
+  );
+}
+
+.card-banner::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:30px;
+  top:-85px;
+  box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04;
+}
+
+.banner-label{
+  position:absolute;
+  left:18px;
+  top:16px;
+  font:9px var(--mono);
+  color:#ffffff99;
+  letter-spacing:2px;
+}
+
+.banner-id{
+  position:absolute;
+  right:18px;
+  bottom:15px;
+  font:10px var(--mono);
+  color:#ffffff99;
+}
+
+.card-main{padding:0 22px 22px}
+
+.avatar-row{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-top:-53px;
+  position:relative;
+  z-index:2;
+}
+
+.avatar-frame{
+  width:112px;
+  height:112px;
+  background:#171923;
+  border:4px solid var(--card-bg);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 25px #0008;
+}
+
+.avatar-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.verified{
+  border:1px solid #ffffff24;
+  padding:7px 10px;
+  border-radius:5px;
+  color:var(--card-accent);
+  background:#ffffff08;
+  font:9px var(--mono);
+  letter-spacing:1px;
+  margin-bottom:9px;
+}
+
+.name-area{margin-top:17px}
+
+.display-name{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.8px;
+  overflow-wrap:anywhere;
+}
+
+.username{
+  font:11px var(--mono);
+  color:#a1a5b2;
+  margin-top:6px;
+}
+
+.description{
+  font-size:11px;
+  color:#b4b7c2;
+  line-height:1.7;
+  margin-top:17px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.card-divider{
+  height:1px;
+  background:#ffffff17;
+  margin:19px 0;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.stat{
+  background:#ffffff08;
+  border:1px solid #ffffff0c;
+  padding:12px 9px;
+  border-radius:7px;
+}
+
+.stat-value{
+  font-size:19px;
+  font-weight:800;
+}
+
+.stat-label{
+  font:8px var(--mono);
+  color:#9298a6;
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+.card-footer{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-top:18px;
+  font:8px var(--mono);
+  color:#8c929f;
+  letter-spacing:.8px;
+}
+
+.card-footer strong{color:var(--card-accent)}
+
+.card-watermark{
+  position:absolute;
+  right:15px;
+  bottom:55px;
+  font-size:70px;
+  font-weight:900;
+  opacity:.025;
+  pointer-events:none;
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.action-btn{
+  flex:1;
+  min-width:115px;
+  border:1px solid var(--line);
+  background:#181b23;
+  color:#e8e9ed;
+  padding:12px 10px;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.action-btn:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+.action-btn.primary{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+
+.action-btn:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+
+.editor-section{margin-bottom:23px}
+
+.editor-label{
+  font:10px var(--mono);
+  color:var(--muted);
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+  display:block;
+}
+
+.control{
+  width:100%;
+  height:39px;
+  background:#191c25;
+  color:white;
+  border:1px solid #343946;
+  border-radius:6px;
+  padding:0 10px;
+  outline:0;
+  font-size:11px;
+}
+
+.control:focus{border-color:var(--cyan)}
+
+.color-control{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  color:#b6bac4;
+  font-size:11px;
+}
+
+input[type=color]{
+  width:37px;
+  height:32px;
+  border:1px solid var(--line);
+  background:transparent;
+  border-radius:5px;
+  cursor:pointer;
+  padding:2px;
+}
+
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.theme-btn{
+  border:1px solid var(--line);
+  background:#191c25;
+  color:#bfc3cd;
+  border-radius:7px;
+  padding:10px 5px;
+  font-size:9px;
+  font-weight:700;
+}
+
+.theme-btn.active{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:#54d9e810;
+}
+
+.toggle-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  color:#bfc3cd;
+  font-size:11px;
+}
+
+.toggle-row input{
+  accent-color:var(--cyan);
+  width:17px;
+  height:17px;
+}
+
+.editor-note{
+  color:#6e7585;
+  font:9px var(--mono);
+  line-height:1.7;
+  margin-top:12px;
+}
+
+.empty-state{
+  padding:30px 15px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.empty-icon{
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.empty-state strong{
+  display:block;
+  color:#dce0e8;
+  font-size:13px;
+}
+
+.empty-state p{
+  font-size:11px;
+  line-height:1.8;
+}
+
+.hidden{display:none!important}
+
+footer{
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:25px;
+  font:9px var(--mono);
+  color:#737a89;
   letter-spacing:1px;
 }
 
-footer strong {color:var(--accent)}
+footer span{color:var(--red)}
 
-@media(max-width:800px) {
-  .workspace {grid-template-columns:1fr}
-  .viewport {height:420px}
+@media(max-width:850px){
+  .workspace{grid-template-columns:1fr}
+  .editor-panel{order:2}
 }
 
-@media(max-width:500px) {
-  main {padding:35px 13px 55px}
-  .topbar {padding:0 15px}
-  .connection {font-size:8px}
-  .search-panel button {padding:0 12px}
-  .viewport {height:370px}
-  .options {align-items:flex-start}
+@media(max-width:520px){
+  main{padding:38px 14px 55px}
+  .topbar{padding:0 16px;height:62px}
+  .brand{font-size:14px}
+  .top-right{font-size:8px}
+  h1{letter-spacing:-2px}
+  .search-box{margin-top:25px}
+  .search-btn{padding:12px 13px;font-size:10px}
+  .search-icon{padding:0 8px}
+  .preview-wrap{padding:10px}
+  .card-banner{height:120px}
+  .card-main{padding:0 15px 17px}
+  .avatar-frame{width:90px;height:90px}
+  .avatar-row{margin-top:-43px}
+  .display-name{font-size:21px}
+  .panel-body{padding:13px}
 }
 </style>
 </head>
@@ -551,395 +658,436 @@ footer strong {color:var(--accent)}
 
 <header class="topbar">
   <div class="brand">
-    <div class="brand-icon">◇</div>
+    <div class="brand-icon">R</div>
     <div>
-      AVATAR VIEWER
-      <small>ROBLOX CHARACTER INSPECTOR</small>
+      ROSTER
+      <small style="display:block">IDENTITY SYSTEM</small>
     </div>
   </div>
 
-  <div class="connection">
-    <span class="dot" id="connectionDot"></span>
-    <span id="connectionText">AWAITING CONNECTION</span>
+  <div class="top-right">
+    <span class="live-dot"></span>
+    PUBLIC API ROUTE
   </div>
 </header>
 
 <main>
 
-<section class="hero">
-  <div class="eyebrow">3D CHARACTER EXTRACTION / 001</div>
-  <h1>YOUR AVATAR<span>.</span></h1>
-  <p class="subtitle">
-    Find a Roblox player, inspect their actual 3D character
-    and export the model with its available textures.
-  </p>
-</section>
+  <section class="hero">
+    <div class="eyebrow">◈ PLAYER INTELLIGENCE / 001</div>
 
-<form class="search-panel" id="searchForm">
-  <input
-    id="searchInput"
-    type="text"
-    placeholder="Enter Roblox username or User ID..."
-    autocomplete="off"
-    spellcheck="false"
-    required
-  >
-  <button id="searchButton" type="submit">SEARCH ↗</button>
-</form>
+    <h1>KNOW YOUR <span>PLAYER.</span></h1>
 
-<div class="options">
-  <div class="mode">
-    <button class="active" data-mode="username" type="button">
-      USERNAME
-    </button>
-    <button data-mode="id" type="button">
-      USER ID
-    </button>
-  </div>
-
-  <div class="hint">PUBLIC PROFILE / 3D MODEL</div>
-</div>
-
-<details class="api-key">
-  <summary>OPEN CLOUD AUTHENTICATION / OPTIONAL KEY</summary>
-  <input
-    id="apiKey"
-    type="password"
-    placeholder="Enter your Roblox Open Cloud API key"
-    autocomplete="off"
-  >
-  <div class="api-warning">
-    Roblox requires authentication for its 3D avatar endpoint.
-    The key is held in memory only and is not saved to storage.
-    Do not enter a key on an untrusted website or publish a
-    website with your key embedded.
-  </div>
-</details>
-
-<div class="status" id="status">
-  READY // WAITING FOR PLAYER
-</div>
-
-<div class="workspace">
-
-  <section class="panel">
-    <div class="panel-head">
-      <span class="panel-title">3D MODEL VIEWPORT</span>
-      <span class="panel-meta" id="modelState">NO MODEL</span>
-    </div>
-
-    <div class="viewport" id="viewport">
-
-      <div class="viewport-overlay">
-        PERSPECTIVE VIEW / REAL-TIME RENDER
-      </div>
-
-      <div class="empty" id="emptyState">
-        <div class="empty-icon">◇</div>
-        <strong>NO AVATAR LOADED</strong>
-        <p>
-          Search for a Roblox player to retrieve their
-          actual character model.
-        </p>
-      </div>
-
-      <div class="viewport-bottom">
-        DRAG TO ROTATE · SCROLL TO ZOOM
-      </div>
-    </div>
-
-    <div class="viewport-controls">
-      <button class="small-btn" id="rotateBtn">ROTATE: ON</button>
-      <button class="small-btn" id="resetCamera">RESET CAMERA</button>
-      <button class="small-btn" id="frontCamera">FRONT VIEW</button>
-    </div>
+    <p class="subtitle">
+      A custom Roblox identity explorer. Find an account,
+      inspect its public profile and create your own
+      personalized player card.
+    </p>
   </section>
 
-  <aside class="panel">
+  <form class="search-box" id="searchForm">
+    <span class="search-icon">⌕</span>
 
-    <div class="panel-head">
-      <span class="panel-title">PLAYER INFORMATION</span>
-      <span class="panel-meta">PROFILE</span>
-    </div>
+    <input
+      id="usernameInput"
+      type="text"
+      placeholder="Enter a Roblox username..."
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="20"
+      aria-label="Roblox username"
+      required
+    >
 
-    <div class="info-body">
+    <button class="search-btn" id="searchButton" type="submit">
+      SEARCH PLAYER ↗
+    </button>
+  </form>
 
-      <div class="avatar-info">
-        <img id="headshot" alt="Roblox avatar headshot">
-        <div>
-          <strong id="displayName">No player</strong>
-          <small id="username">@username</small>
+  <div class="search-hint">
+    USERNAME LOOKUP // NO LOGIN REQUIRED // PUBLIC DATA ONLY
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite">
+    WAITING FOR INPUT...
+  </div>
+
+  <div id="workspace" class="workspace hidden">
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">PLAYER CARD / LIVE PREVIEW</span>
+        <span class="panel-meta">RENDER_ENGINE_01</span>
+      </div>
+
+      <div class="panel-body">
+
+        <div class="preview-wrap">
+
+          <article class="profile-card" id="profileCard">
+
+            <div class="card-banner" id="cardBanner">
+              <div class="banner-label">
+                ROSTER // PLAYER IDENTITY
+              </div>
+
+              <div class="banner-id" id="bannerId">
+                ID: —
+              </div>
+            </div>
+
+            <div class="card-main">
+
+              <div class="avatar-row">
+
+                <div class="avatar-frame">
+                  <img
+                    id="avatar"
+                    alt="Roblox avatar"
+                    crossorigin="anonymous"
+                    src=""
+                  >
+                </div>
+
+                <div class="verified" id="verifiedLabel">
+                  ◈ ROBLOX PLAYER
+                </div>
+
+              </div>
+
+              <div class="name-area">
+                <div class="display-name" id="displayName">
+                  Player Name
+                </div>
+
+                <div class="username" id="username">
+                  @username
+                </div>
+              </div>
+
+              <div class="description" id="description">
+                Player profile description.
+              </div>
+
+              <div class="card-divider"></div>
+
+              <div class="stats">
+
+                <div class="stat">
+                  <div class="stat-value" id="friends">—</div>
+                  <div class="stat-label">FRIENDS</div>
+                </div>
+
+                <div class="stat">
+                  <div class="stat-value" id="followers">—</div>
+                  <div class="stat-label">FOLLOWERS</div>
+                </div>
+
+                <div class="stat">
+                  <div class="stat-value" id="following">—</div>
+                  <div class="stat-label">FOLLOWING</div>
+                </div>
+
+              </div>
+
+              <div class="card-footer">
+                <span id="created">ACCOUNT CREATED: —</span>
+                <strong>ROSTER®</strong>
+              </div>
+
+            </div>
+
+            <div class="card-watermark">R</div>
+
+          </article>
+
         </div>
+
+        <div class="actions">
+
+          <button class="action-btn primary" id="downloadBtn" type="button">
+            ↓ EXPORT PNG
+          </button>
+
+          <button class="action-btn" id="copyBtn" type="button">
+            COPY USER ID
+          </button>
+
+          <button class="action-btn" id="openBtn" type="button">
+            ↗ ROBLOX PROFILE
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+    <aside class="panel editor-panel">
+
+      <div class="panel-head">
+        <span class="panel-title">CARD CONFIGURATION</span>
+        <span class="panel-meta">EDITOR_02</span>
       </div>
 
-      <div class="info-item">
-        <span>USER ID</span>
-        <span id="userId">—</span>
-      </div>
+      <div class="panel-body">
 
-      <div class="info-item">
-        <span>ACCOUNT</span>
-        <span id="accountDate">—</span>
-      </div>
+        <div class="editor-section">
+          <label class="editor-label">01 / THEMES</label>
 
-      <div class="info-item">
-        <span>RIG / MODEL</span>
-        <span id="rigType">—</span>
-      </div>
+          <div class="theme-grid">
+            <button type="button" class="theme-btn active" data-theme="obsidian">OBSIDIAN</button>
+            <button type="button" class="theme-btn" data-theme="crimson">CRIMSON</button>
+            <button type="button" class="theme-btn" data-theme="cyber">CYBER</button>
+            <button type="button" class="theme-btn" data-theme="roblox">ROBLOX</button>
+            <button type="button" class="theme-btn" data-theme="silver">SILVER</button>
+            <button type="button" class="theme-btn" data-theme="forest">FOREST</button>
+          </div>
+        </div>
 
-      <div class="info-item">
-        <span>GEOMETRY</span>
-        <span id="geometryState">—</span>
-      </div>
+        <div class="editor-section">
+          <label class="editor-label">02 / CUSTOM COLOURS</label>
 
-      <div class="info-item">
-        <span>TEXTURES</span>
-        <span id="textureState">—</span>
-      </div>
+          <div class="color-control">
+            Accent colour
+            <input type="color" id="accentColor" value="#e34c60">
+          </div>
 
-      <div class="info-item">
-        <span>EXPORT FORMAT</span>
-        <span>GLB / GLTF</span>
-      </div>
+          <div class="color-control">
+            Card background
+            <input type="color" id="backgroundColor" value="#15171e">
+          </div>
 
+          <div class="color-control">
+            Banner colour
+            <input type="color" id="bannerColor" value="#32121c">
+          </div>
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label" for="customTitle">
+            03 / CARD TITLE
+          </label>
+
+          <input
+            class="control"
+            id="customTitle"
+            value="ROSTER // PLAYER IDENTITY"
+            maxlength="35"
+          >
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label" for="customFooter">
+            04 / SIGNATURE
+          </label>
+
+          <input
+            class="control"
+            id="customFooter"
+            value="ROSTER®"
+            maxlength="25"
+          >
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label">05 / VISIBILITY</label>
+
+          <div class="toggle-row">
+            Account description
+            <input type="checkbox" id="showDescription" checked>
+          </div>
+
+          <div class="toggle-row">
+            Player statistics
+            <input type="checkbox" id="showStats" checked>
+          </div>
+
+          <div class="toggle-row">
+            Account creation date
+            <input type="checkbox" id="showCreated" checked>
+          </div>
+
+          <div class="toggle-row">
+            Player ID
+            <input type="checkbox" id="showId" checked>
+          </div>
+
+          <div class="toggle-row">
+            Roblox player label
+            <input type="checkbox" id="showLabel" checked>
+          </div>
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label" for="avatarStyle">
+            06 / AVATAR DISPLAY
+          </label>
+
+          <select class="control" id="avatarStyle">
+            <option value="headshot">Avatar Headshot</option>
+            <option value="full">Full Avatar</option>
+            <option value="bust">Avatar Bust</option>
+          </select>
+        </div>
+
+        <button class="action-btn" id="resetBtn" type="button" style="width:100%">
+          ↺ RESET CUSTOMIZATION
+        </button>
+
+        <p class="editor-note">
+          CONFIGURATION IS LOCAL. YOUR SETTINGS DO NOT CHANGE
+          THE ACTUAL ROBLOX ACCOUNT.
+        </p>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <section
+    class="panel"
+    id="welcomePanel"
+    style="max-width:680px;margin:35px auto 0"
+  >
+    <div class="panel-body empty-state">
+      <div class="empty-icon">◇</div>
+
+      <strong>NO PLAYER SELECTED</strong>
+
+      <p>
+        Enter a Roblox username above to generate a profile.
+        Your custom card editor will appear after a successful lookup.
+      </p>
     </div>
-
-    <div class="export-section">
-      <h3>EXPORT MODEL</h3>
-
-      <button class="small-btn primary" id="exportBtn" disabled>
-        ↓ DOWNLOAD GLB
-      </button>
-
-      <button class="small-btn" id="robloxBtn" disabled>
-        OPEN ROBLOX PROFILE ↗
-      </button>
-
-      <div class="export-note">
-        GLB export includes loaded geometry and supported
-        material textures. Unsupported materials or
-        missing resources may affect the result.
-      </div>
-    </div>
-
-  </aside>
-
-</div>
+  </section>
 
 </main>
 
 <footer>
-  INDEPENDENT COMMUNITY TOOL ·
-  <strong>© 2026 PEPPERMINTGRAVE</strong>
+  ROSTER <span>◆</span> ROBLOX IDENTITY SYSTEM
+  <br><br>
+  AN INDEPENDENT COMMUNITY TOOL. NOT AFFILIATED WITH ROBLOX CORPORATION.
 </footer>
 
-<script type="module">
-
-import * as THREE from "three";
-
-import { OrbitControls } from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
-
-import { OBJLoader } from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/OBJLoader.js";
-
-import { MTLLoader } from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/MTLLoader.js";
-
-import { GLTFExporter } from
-"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/exporters/GLTFExporter.js";
-
-
+<script>
 "use strict";
 
-/* APPLICATION STATE */
-
-const $ = id => document.getElementById(id);
-
-let searchMode = "username";
-let currentPlayer = null;
-let currentModel = null;
-let isRotating = true;
-let textureCount = 0;
+/* ROSTER // API CONFIGURATION */
 
 const API = {
   users: "https://users.roblox.com",
-  thumbnails: "https://thumbnails.roblox.com"
+  thumbnails: "https://thumbnails.roblox.com",
+  friends: "https://friends.roblox.com"
 };
 
+const CORS_PROXY = "https://proxy.cors.dev/";
 
-/* THREE.JS SCENE */
+let currentPlayer = null;
+let currentAvatarImages = {};
+let currentTheme = "obsidian";
+let searchController = null;
 
-const viewport = $("viewport");
+const $ = id => document.getElementById(id);
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color("#14171c");
+/* CORS PROXY */
 
-const camera = new THREE.PerspectiveCamera(
-  38,
-  1,
-  0.01,
-  10000
-);
+function proxiedURL(url) {
+  if (!url) return null;
 
-camera.position.set(0, 4, 11);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias:true,
-  alpha:false,
-  preserveDrawingBuffer:true
-});
-
-renderer.setPixelRatio(
-  Math.min(window.devicePixelRatio,2)
-);
-
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.15;
-
-renderer.shadowMap.enabled = true;
-
-viewport.insertBefore(
-  renderer.domElement,
-  viewport.children[1]
-);
-
-const controls = new OrbitControls(
-  camera,
-  renderer.domElement
-);
-
-controls.enableDamping = true;
-controls.dampingFactor = 0.065;
-controls.enablePan = true;
-controls.minDistance = 2;
-controls.maxDistance = 35;
-controls.target.set(0,2.5,0);
-
-scene.add(new THREE.HemisphereLight(
-  0xffffff,
-  0x46505b,
-  2.1
-));
-
-const keyLight = new THREE.DirectionalLight(
-  0xffffff,
-  3
-);
-
-keyLight.position.set(5,9,7);
-scene.add(keyLight);
-
-const fillLight = new THREE.DirectionalLight(
-  0xa5e8d2,
-  1.3
-);
-
-fillLight.position.set(-6,4,-5);
-scene.add(fillLight);
-
-const rimLight = new THREE.DirectionalLight(
-  0xffffff,
-  1.5
-);
-
-rimLight.position.set(0,6,-8);
-scene.add(rimLight);
-
-const floor = new THREE.GridHelper(
-  20,
-  30,
-  0x43534d,
-  0x30363d
-);
-
-floor.position.y = -0.025;
-scene.add(floor);
-
-
-/* RESPONSIVE VIEWPORT */
-
-function resizeRenderer() {
-
-  const width = viewport.clientWidth;
-  const height = viewport.clientHeight;
-
-  if (!width || !height) return;
-
-  camera.aspect = width / height;
-  camera.updateProjectionMatrix();
-
-  renderer.setSize(width,height,false);
-}
-
-const resizeObserver = new ResizeObserver(
-  resizeRenderer
-);
-
-resizeObserver.observe(viewport);
-resizeRenderer();
-
-
-/* RENDER LOOP */
-
-function animate() {
-
-  requestAnimationFrame(animate);
-
-  if (currentModel && isRotating) {
-    currentModel.rotation.y += 0.0025;
+  if (url.startsWith(CORS_PROXY)) {
+    return url;
   }
 
-  controls.update();
-  renderer.render(scene,camera);
+  return CORS_PROXY + url;
 }
 
-animate();
+/* UNIVERSAL GET REQUEST */
 
+async function request(url, signal) {
+  const target = proxiedURL(url);
 
-/* UI HELPERS */
+  let response;
 
-function status(message,type="") {
+  try {
+    response = await fetch(target, {
+      method: "GET",
+      credentials: "omit",
+      headers: {
+        Accept: "application/json"
+      },
+      signal
+    });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw error;
+    }
 
-  $("status").textContent = message;
-  $("status").className = "status " + type;
+    throw new Error(
+      "Could not connect to the public API gateway. Check your internet connection or try again."
+    );
+  }
+
+  if (!response.ok) {
+    const proxyError = response.headers.get("X-Cors-Error");
+
+    if (response.status === 429) {
+      throw new Error(
+        "API RATE LIMIT REACHED. Please wait before searching again."
+      );
+    }
+
+    throw new Error(
+      `API REQUEST FAILED: HTTP ${response.status}` +
+      (proxyError ? ` (${proxyError})` : "")
+    );
+  }
+
+  try {
+    return await response.json();
+  } catch {
+    throw new Error("The API returned an invalid JSON response.");
+  }
 }
 
-function setConnection(connected) {
+/* OPTIONAL API REQUEST */
 
-  $("connectionDot").classList.toggle(
-    "online",
-    connected
-  );
+async function optionalRequest(url, signal) {
+  try {
+    return await request(url, signal);
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw error;
+    }
 
-  $("connectionText").textContent =
-    connected ? "API READY" : "AWAITING CONNECTION";
+    console.warn("Optional API unavailable:", url, error);
+    return null;
+  }
 }
 
-function setLoading(active) {
+/* STATUS */
 
-  $("searchButton").disabled = active;
-
-  $("searchButton").innerHTML = active
-    ? '<span class="loader"></span>'
-    : 'SEARCH ↗';
+function setStatus(message, type = "") {
+  const el = $("status");
+  el.className = "status " + type;
+  el.textContent = message;
 }
 
-function setModelState(message) {
-  $("modelState").textContent = message;
-}
+/* NUMBER FORMAT */
 
 function numberFormat(value) {
+  if (value === null || value === undefined) {
+    return "—";
+  }
 
-  if (value == null) return "—";
-
-  return new Intl.NumberFormat().format(value);
+  return new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1
+  }).format(value);
 }
 
-function safeDate(value) {
+/* DATE FORMAT */
 
+function formatDate(value) {
   if (!value) return "UNKNOWN";
 
   const date = new Date(value);
@@ -948,730 +1096,593 @@ function safeDate(value) {
     return "UNKNOWN";
   }
 
-  return date.toLocaleDateString();
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  }).toUpperCase();
 }
 
+/* USERNAME LOOKUP - GET METHOD */
 
-/* API REQUESTS */
+async function usernameLookup(username, signal) {
+  const url =
+    `${API.users}/v1/users/search?keyword=${encodeURIComponent(username)}&limit=10`;
 
-async function request(url,options={}) {
+  const result = await request(url, signal);
 
-  const response = await fetch(url,{
-    ...options,
-    headers:{
-      Accept:"application/json",
-      ...options.headers
-    }
-  });
-
-  if (!response.ok) {
-
-    let message = "";
-
-    try {
-      const body = await response.json();
-      message = body.errors?.[0]?.message || "";
-    } catch {}
-
-    if (response.status === 401) {
-      throw new Error(
-        "Authentication required. Check your Open Cloud API key."
-      );
-    }
-
-    if (response.status === 403) {
-      throw new Error(
-        "Access denied. Check API key permissions."
-      );
-    }
-
-    if (response.status === 429) {
-      throw new Error(
-        "Rate limit reached. Please wait before retrying."
-      );
-    }
-
-    throw new Error(
-      message || "HTTP " + response.status
-    );
+  if (!Array.isArray(result.data)) {
+    throw new Error("Unexpected username search response.");
   }
 
-  return response.json();
-}
-
-
-/* USERNAME LOOKUP */
-
-async function findUser(input) {
-
-  if (searchMode === "id") {
-
-    if (!/^\d+$/.test(input)) {
-      throw new Error("Enter a valid numeric User ID.");
-    }
-
-    return Number(input);
-  }
-
-  const result = await request(
-    API.users + "/v1/usernames/users",
-    {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        usernames:[input],
-        excludeBannedUsers:false
-      })
-    }
-  );
-
-  if (!result.data?.length) {
-    throw new Error("No Roblox user found.");
-  }
-
-  return result.data[0].id;
-}
-
-
-/* PROFILE INFORMATION */
-
-async function getProfile(id) {
-
-  const profile = await request(
-    API.users + "/v1/users/" + id
-  );
-
-  const thumb = await request(
-    API.thumbnails +
-    "/v1/users/avatar-headshot?userIds=" +
-    id +
-    "&size=150x150&format=Png&isCircular=false"
+  const matches = result.data.filter(user =>
+    user.name?.toLowerCase() === username.toLowerCase()
   );
 
   return {
-    id:profile.id,
-    name:profile.name,
-    displayName:profile.displayName,
-    created:profile.created,
-    banned:profile.isBanned,
-    headshot:thumb.data?.[0]?.imageUrl || ""
+    data: matches
   };
 }
 
+/* ROBLOX PLAYER LOOKUP */
 
-/* ROBLOX AVATAR 3D ENDPOINT */
+async function getPlayer(username, signal) {
+  const lookup = await usernameLookup(username, signal);
 
-async function getAvatar3D(id) {
-
-  const key = $("apiKey").value.trim();
-
-  if (!key) {
+  if (!lookup.data.length) {
     throw new Error(
-      "Enter an Open Cloud API key with thumbnails read permission to retrieve the 3D avatar."
+      "No exact Roblox username match found. Check the spelling."
     );
   }
 
-  return request(
-    API.thumbnails +
-    "/v1/users/avatar-3d?userId=" + id,
-    {
-      headers:{
-        "x-api-key":key
-      }
-    }
-  );
-}
+  const result = lookup.data[0];
+  const id = result.id;
 
-
-/* ROBLOX CDN RESOURCE RESOLUTION */
-
-function getCDN(hash) {
-
-  let value = 31;
-
-  for (let i=0;i<hash.length;i++) {
-    value ^= hash.charCodeAt(i);
+  if (!id) {
+    throw new Error("Roblox returned an invalid user ID.");
   }
 
-  const bucket = (value >>> 0) % 8;
+  /* Fetch public profile, avatar renders and social counts */
 
-  return `https://t${bucket}.rbxcdn.com/${hash}`;
-}
+  const [
+    profile,
+    headshot,
+    fullAvatar,
+    bust,
+    friends,
+    followers,
+    following
+  ] = await Promise.all([
 
+    optionalRequest(
+      `${API.users}/v1/users/${id}`,
+      signal
+    ),
 
-/* RESOURCE MANAGER */
+    optionalRequest(
+      `${API.thumbnails}/v1/users/avatar-headshot?userIds=${id}&size=420x420&format=Png&isCircular=false`,
+      signal
+    ),
 
-function createResourceManager(resourceHashes) {
+    optionalRequest(
+      `${API.thumbnails}/v1/users/avatar?userIds=${id}&size=720x720&format=Png&isCircular=false`,
+      signal
+    ),
 
-  const manager = new THREE.LoadingManager();
+    optionalRequest(
+      `${API.thumbnails}/v1/users/avatar-bust?userIds=${id}&size=420x420&format=Png&isCircular=false`,
+      signal
+    ),
 
-  const hashMap = new Map();
+    optionalRequest(
+      `${API.friends}/v1/users/${id}/friends/count`,
+      signal
+    ),
 
-  for (const hash of resourceHashes) {
-    hashMap.set(hash.toLowerCase(),getCDN(hash));
-  }
+    optionalRequest(
+      `${API.friends}/v1/users/${id}/followers/count`,
+      signal
+    ),
 
-  manager.setURLModifier(url => {
+    optionalRequest(
+      `${API.friends}/v1/users/${id}/followings/count`,
+      signal
+    )
 
-    if (url.startsWith("data:") ||
-        url.startsWith("blob:")) {
-      return url;
-    }
-
-    let decoded = url;
-
-    try {
-      decoded = decodeURIComponent(url);
-    } catch {}
-
-    const clean = decoded.split(/[?#]/)[0];
-
-    const filename = clean.split("/").pop();
-
-    const match = hashMap.get(filename.toLowerCase());
-
-    if (match) return match;
-
-    return url;
-  });
-
-  return manager;
-}
-
-
-/* WAIT FOR ALL MATERIAL TEXTURES */
-
-function waitForManager(manager) {
-
-  return new Promise((resolve,reject) => {
-
-    const timeout = setTimeout(() => {
-      reject(new Error(
-        "Timed out while downloading avatar textures."
-      ));
-    },45000);
-
-    manager.onLoad = () => {
-      clearTimeout(timeout);
-      resolve();
-    };
-
-    manager.onError = url => {
-      console.error("Texture failed:",url);
-    };
-  });
-}
-
-
-/* MODEL LOADER */
-
-async function loadAvatarModel(data) {
-
-  const response = data.response;
-
-  if (!response?.obj || !response?.mtl) {
-    throw new Error(
-      "Roblox returned incomplete 3D model data."
-    );
-  }
-
-  const hashes = [
-    response.obj,
-    response.mtl,
-    ...(response.textures || [])
-  ];
-
-  const manager = createResourceManager(hashes);
-
-  const objUrl = getCDN(response.obj);
-  const mtlUrl = getCDN(response.mtl);
-
-  status("DOWNLOADING MODEL MATERIALS...");
-
-  const [objResponse,mtlResponse] = await Promise.all([
-    fetch(objUrl),
-    fetch(mtlUrl)
   ]);
 
-  if (!objResponse.ok || !mtlResponse.ok) {
-    throw new Error(
-      "Could not retrieve the model files from Roblox CDN."
-    );
+  function getImage(data) {
+    const imageUrl = data?.data?.[0]?.imageUrl;
+    return imageUrl ? proxiedURL(imageUrl) : null;
   }
 
-  const [objText,mtlText] = await Promise.all([
-    objResponse.text(),
-    mtlResponse.text()
-  ]);
-
-  status("LOADING MATERIALS AND TEXTURES...");
-
-  const mtlLoader = new MTLLoader(manager);
-
-  const materials = mtlLoader.parse(
-    mtlText,
-    getCDN(response.mtl).replace(/[^/]+$/,"")
-  );
-
-  materials.preload();
-
-  await waitForManager(manager);
-
-  const loader = new OBJLoader(manager);
-
-  loader.setMaterials(materials);
-
-  status("BUILDING 3D AVATAR...");
-
-  const model = loader.parse(objText);
-
-  let meshCount = 0;
-  let textures = new Set();
-
-  model.traverse(object => {
-
-    if (!object.isMesh) return;
-
-    meshCount++;
-
-    object.castShadow = true;
-    object.receiveShadow = true;
-
-    const materialList = Array.isArray(object.material)
-      ? object.material
-      : [object.material];
-
-    for (const material of materialList) {
-
-      if (!material) continue;
-
-      for (const property of Object.keys(material)) {
-
-        const value = material[property];
-
-        if (value?.isTexture) {
-          textures.add(value);
-        }
-      }
-    }
-  });
-
-  if (!meshCount) {
-    throw new Error("The downloaded model contains no mesh geometry.");
-  }
+  const data = profile || result;
 
   return {
-    model,
-    meshCount,
-    textures
+    id: id,
+
+    name: data.name || result.name || username,
+
+    displayName:
+      data.displayName ||
+      result.displayName ||
+      result.name ||
+      username,
+
+    description: data.description || "",
+
+    created: data.created || null,
+
+    banned: data.isBanned === true,
+
+    friends: friends?.count ?? null,
+
+    followers: followers?.count ?? null,
+
+    following: following?.count ?? null,
+
+    headshot: getImage(headshot),
+
+    fullAvatar: getImage(fullAvatar),
+
+    bust: getImage(bust)
   };
 }
 
+/* SEARCH ENGINE */
 
-/* CAMERA FRAMING */
-
-function frameModel(model) {
-
-  const bounds = new THREE.Box3().setFromObject(model);
-
-  const center = bounds.getCenter(new THREE.Vector3());
-  const size = bounds.getSize(new THREE.Vector3());
-
-  model.position.sub(center);
-
-  const height = Math.max(size.y,1);
-
-  controls.target.set(0,0,0);
-
-  const distance = height * 2.15;
-
-  camera.position.set(
-    distance * 0.15,
-    height * 0.15,
-    distance
-  );
-
-  camera.near = Math.max(height / 1000,0.001);
-  camera.far = height * 100;
-  camera.updateProjectionMatrix();
-
-  controls.minDistance = height * 0.35;
-  controls.maxDistance = height * 8;
-
-  controls.update();
-}
-
-
-/* PLAYER RENDERING */
-
-function renderPlayer(player) {
-
-  $("displayName").textContent =
-    player.displayName;
-
-  $("username").textContent =
-    "@" + player.name;
-
-  $("userId").textContent =
-    player.id;
-
-  $("accountDate").textContent =
-    safeDate(player.created);
-
-  $("headshot").src =
-    player.headshot;
-
-  $("robloxBtn").disabled = false;
-
-  currentPlayer = player;
-}
-
-
-/* MODEL CLEANUP */
-
-function clearModel() {
-
-  if (!currentModel) return;
-
-  scene.remove(currentModel);
-
-  currentModel.traverse(object => {
-
-    if (!object.isMesh) return;
-
-    object.geometry?.dispose();
-
-    const materials = Array.isArray(object.material)
-      ? object.material
-      : [object.material];
-
-    materials.forEach(material => {
-
-      if (!material) return;
-
-      for (const property of Object.keys(material)) {
-
-        const value = material[property];
-
-        if (value?.isTexture) {
-          value.dispose();
-        }
-      }
-
-      material.dispose();
-    });
-  });
-
-  currentModel = null;
-  textureCount = 0;
-
-  $("exportBtn").disabled = true;
-}
-
-
-/* SEARCH */
-
-let searchSequence = 0;
-
-$("searchForm").addEventListener("submit",async event => {
-
+$("searchForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  const input = $("searchInput").value.trim();
+  const username = $("usernameInput").value.trim();
 
-  if (!input) return;
+  if (!username) {
+    setStatus("ENTER A ROBLOX USERNAME FIRST.", "error");
+    return;
+  }
 
-  const sequence = ++searchSequence;
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    setStatus("INVALID USERNAME FORMAT.", "error");
+    return;
+  }
 
-  clearModel();
+  /* Cancel previous search if necessary */
 
-  currentPlayer = null;
+  if (searchController) {
+    searchController.abort();
+  }
 
-  $("exportBtn").disabled = true;
-  $("robloxBtn").disabled = true;
+  searchController = new AbortController();
 
-  $("geometryState").textContent = "—";
-  $("textureState").textContent = "—";
-  $("rigType").textContent = "—";
+  const signal = searchController.signal;
 
-  setLoading(true);
-  setConnection(false);
+  $("searchButton").disabled = true;
 
-  $("emptyState").style.display = "flex";
+  $("searchButton").innerHTML =
+    '<span class="loader"></span>';
+
+  setStatus("CONNECTING TO ROBLOX API GATEWAY...");
 
   try {
+    const player = await getPlayer(username, signal);
 
-    status("SEARCHING FOR PLAYER...");
+    if (signal.aborted) return;
 
-    const id = await findUser(input);
+    currentPlayer = player;
 
-    if (sequence !== searchSequence) return;
-
-    status("RETRIEVING PLAYER PROFILE...");
-
-    const player = await getProfile(id);
-
-    if (sequence !== searchSequence) return;
+    currentAvatarImages = {
+      headshot: player.headshot,
+      full: player.fullAvatar,
+      bust: player.bust
+    };
 
     renderPlayer(player);
 
-    setConnection(true);
+    $("workspace").classList.remove("hidden");
+    $("welcomePanel").classList.add("hidden");
 
-    status("PLAYER FOUND // ID " + id,"success");
+    $("workspace").style.animation = "enter .4s ease";
 
-    status("REQUESTING 3D AVATAR...");
-
-    const avatarData = await getAvatar3D(id);
-
-    if (sequence !== searchSequence) return;
-
-    const loaded = await loadAvatarModel(avatarData);
-
-    if (sequence !== searchSequence) return;
-
-    currentModel = loaded.model;
-
-    scene.add(currentModel);
-
-    frameModel(currentModel);
-
-    textureCount = loaded.textures.size;
-
-    $("emptyState").style.display = "none";
-
-    $("geometryState").textContent =
-      loaded.meshCount + " MESHES";
-
-    $("textureState").textContent =
-      textureCount + " TEXTURES";
-
-    $("rigType").textContent =
-      "ROBLOX 3D";
-
-    $("exportBtn").disabled = false;
-
-    setModelState("MODEL LOADED");
-
-    status(
-      "AVATAR LOADED SUCCESSFULLY.",
+    setStatus(
+      "PLAYER FOUND // ID " + player.id,
       "success"
     );
 
-  } catch(error) {
+  } catch (error) {
+    if (error.name === "AbortError") return;
 
-    console.error(error);
+    console.error("ROSTER lookup error:", error);
 
-    if (sequence !== searchSequence) return;
+    let message = error.message || "Unknown error.";
 
-    const message = error.message || "Unknown error.";
-
-    if (error instanceof TypeError) {
-
-      status(
-        "NETWORK / CORS ERROR. CHECK YOUR CONNECTION OR API ACCESS.",
-        "error"
-      );
-
-    } else {
-
-      status(message.toUpperCase(),"error");
-    }
-
-    setModelState("LOAD FAILED");
+    setStatus(message.toUpperCase(), "error");
 
   } finally {
-
-    if (sequence === searchSequence) {
-      setLoading(false);
+    if (searchController?.signal === signal) {
+      $("searchButton").disabled = false;
+      $("searchButton").textContent = "SEARCH PLAYER ↗";
     }
   }
 });
 
+/* PROFILE RENDERING */
 
-/* SEARCH MODE */
+function renderPlayer(player) {
+  $("displayName").textContent = player.displayName;
 
-document.querySelectorAll("[data-mode]").forEach(button => {
+  $("username").textContent = "@" + player.name;
 
-  button.addEventListener("click",() => {
+  $("description").textContent =
+    player.description ||
+    "This player has no public description.";
 
-    searchMode = button.dataset.mode;
+  $("bannerId").textContent = "ID: " + player.id;
 
-    document.querySelectorAll("[data-mode]").forEach(item => {
-      item.classList.toggle("active",item === button);
-    });
+  $("friends").textContent =
+    numberFormat(player.friends);
 
-    $("searchInput").placeholder =
-      searchMode === "username"
-        ? "Enter Roblox username..."
-        : "Enter Roblox User ID...";
+  $("followers").textContent =
+    numberFormat(player.followers);
+
+  $("following").textContent =
+    numberFormat(player.following);
+
+  $("created").textContent =
+    "ACCOUNT CREATED: " + formatDate(player.created);
+
+  $("verifiedLabel").textContent =
+    player.banned
+      ? "◈ MODERATED ACCOUNT"
+      : "◈ ROBLOX PLAYER";
+
+  $("verifiedLabel").style.color =
+    player.banned ? "#ff7788" : "var(--card-accent)";
+
+  applyAvatarStyle();
+  applyVisibility();
+}
+
+/* AVATAR RENDERING */
+
+function applyAvatarStyle() {
+  if (!currentPlayer) return;
+
+  const style = $("avatarStyle").value;
+
+  const image = currentAvatarImages[style];
+
+  const fallback = currentAvatarImages.headshot;
+
+  const avatar = $("avatar");
+
+  avatar.onerror = function() {
+    if (this.dataset.fallbackUsed !== "true" && fallback) {
+      this.dataset.fallbackUsed = "true";
+      this.src = fallback;
+    } else {
+      this.removeAttribute("src");
+    }
+  };
+
+  avatar.dataset.fallbackUsed = "false";
+
+  if (image) {
+    avatar.src = image;
+  } else if (fallback) {
+    avatar.src = fallback;
+
+    setStatus(
+      "SELECTED AVATAR RENDER UNAVAILABLE. USING HEADSHOT.",
+      "error"
+    );
+  } else {
+    avatar.removeAttribute("src");
+
+    setStatus(
+      "AVATAR IMAGE UNAVAILABLE.",
+      "error"
+    );
+  }
+}
+
+$("avatarStyle").addEventListener(
+  "change",
+  applyAvatarStyle
+);
+
+/* THEMES */
+
+const themes = {
+  obsidian: {
+    accent:"#e34c60",
+    bg:"#15171e",
+    banner:"#32121c"
+  },
+
+  crimson: {
+    accent:"#ff526c",
+    bg:"#1b1017",
+    banner:"#66192c"
+  },
+
+  cyber: {
+    accent:"#54d9e8",
+    bg:"#101b23",
+    banner:"#123c48"
+  },
+
+  roblox: {
+    accent:"#ef4545",
+    bg:"#171719",
+    banner:"#3e1515"
+  },
+
+  silver: {
+    accent:"#c6d0df",
+    bg:"#171b23",
+    banner:"#384150"
+  },
+
+  forest: {
+    accent:"#58e0b0",
+    bg:"#101d19",
+    banner:"#123e32"
+  }
+};
+
+/* SET THEME */
+
+function setTheme(name) {
+  const theme = themes[name];
+
+  if (!theme) return;
+
+  currentTheme = name;
+
+  $("accentColor").value = theme.accent;
+  $("backgroundColor").value = theme.bg;
+  $("bannerColor").value = theme.banner;
+
+  applyColors();
+
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.theme === name
+    );
+  });
+}
+
+/* APPLY CUSTOM COLORS */
+
+function applyColors() {
+  const card = $("profileCard");
+
+  const accent = $("accentColor").value;
+  const bg = $("backgroundColor").value;
+  const banner = $("bannerColor").value;
+
+  card.style.setProperty("--card-accent", accent);
+  card.style.setProperty("--card-bg", bg);
+
+  $("cardBanner").style.background =
+    `radial-gradient(circle at 80% 20%,#ffffff25,transparent 25%),
+    linear-gradient(120deg,${banner},#191a26 65%,#102b32)`;
+
+  $("verifiedLabel").style.color = accent;
+}
+
+/* THEME BUTTONS */
+
+document.querySelectorAll(".theme-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    setTheme(button.dataset.theme);
   });
 });
 
+/* COLOR INPUTS */
 
-/* ROTATION */
-
-$("rotateBtn").addEventListener("click",() => {
-
-  isRotating = !isRotating;
-
-  $("rotateBtn").textContent =
-    "ROTATE: " + (isRotating ? "ON" : "OFF");
+[
+  "accentColor",
+  "backgroundColor",
+  "bannerColor"
+].forEach(id => {
+  $(id).addEventListener("input", applyColors);
 });
 
+/* CARD TITLE */
 
-/* CAMERA CONTROLS */
+$("customTitle").addEventListener("input", event => {
+  $("cardBanner").querySelector(
+    ".banner-label"
+  ).textContent = event.target.value;
+});
 
-$("resetCamera").addEventListener("click",() => {
+/* CARD SIGNATURE */
 
-  if (currentModel) {
-    frameModel(currentModel);
+$("customFooter").addEventListener("input", event => {
+  $("profileCard").querySelector(
+    ".card-footer strong"
+  ).textContent = event.target.value;
+});
+
+/* VISIBILITY SETTINGS */
+
+function applyVisibility() {
+  $("description").style.display =
+    $("showDescription").checked ? "" : "none";
+
+  $("profileCard").querySelector(
+    ".stats"
+  ).style.display =
+    $("showStats").checked ? "" : "none";
+
+  $("created").style.display =
+    $("showCreated").checked ? "" : "none";
+
+  $("bannerId").style.display =
+    $("showId").checked ? "" : "none";
+
+  $("verifiedLabel").style.display =
+    $("showLabel").checked ? "" : "none";
+}
+
+[
+  "showDescription",
+  "showStats",
+  "showCreated",
+  "showId",
+  "showLabel"
+].forEach(id => {
+  $(id).addEventListener("change", applyVisibility);
+});
+
+/* PNG EXPORT */
+
+$("downloadBtn").addEventListener("click", async () => {
+  if (!currentPlayer) return;
+
+  if (typeof html2canvas !== "function") {
+    setStatus(
+      "PNG EXPORT LIBRARY COULD NOT LOAD.",
+      "error"
+    );
+    return;
+  }
+
+  const button = $("downloadBtn");
+
+  button.disabled = true;
+  button.textContent = "RENDERING...";
+
+  try {
+    const avatar = $("avatar");
+
+    if (avatar.src && !avatar.complete) {
+      await new Promise((resolve, reject) => {
+        avatar.onload = resolve;
+        avatar.onerror = reject;
+      });
+    }
+
+    const canvas = await html2canvas(
+      $("profileCard"),
+      {
+        scale: 3,
+        backgroundColor: null,
+        useCORS: true,
+        allowTaint: false,
+        logging: false
+      }
+    );
+
+    const link = document.createElement("a");
+
+    link.download =
+      "ROSTER-" +
+      currentPlayer.name +
+      "-" +
+      currentPlayer.id +
+      ".png";
+
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+    setStatus(
+      "PROFILE CARD EXPORTED SUCCESSFULLY.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("PNG export error:", error);
+
+    setStatus(
+      "EXPORT FAILED. CHECK IMAGE ACCESS AND BROWSER PERMISSIONS.",
+      "error"
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↓ EXPORT PNG";
   }
 });
 
-$("frontCamera").addEventListener("click",() => {
+/* COPY USER ID */
 
-  if (!currentModel) return;
+$("copyBtn").addEventListener("click", async () => {
+  if (!currentPlayer) return;
 
-  const bounds = new THREE.Box3().setFromObject(currentModel);
+  try {
+    await navigator.clipboard.writeText(
+      String(currentPlayer.id)
+    );
 
-  const size = bounds.getSize(new THREE.Vector3());
+    setStatus(
+      "USER ID COPIED TO CLIPBOARD.",
+      "success"
+    );
 
-  const distance = Math.max(size.y * 2.15,4);
+  } catch (error) {
+    console.error(error);
 
-  camera.position.set(0,size.y * 0.12,distance);
-
-  controls.target.set(0,0,0);
-  controls.update();
+    setStatus(
+      "CLIPBOARD ACCESS UNAVAILABLE.",
+      "error"
+    );
+  }
 });
 
+/* OPEN ROBLOX PROFILE */
 
-/* PROFILE LINK */
-
-$("robloxBtn").addEventListener("click",() => {
-
+$("openBtn").addEventListener("click", () => {
   if (!currentPlayer) return;
 
   window.open(
-    "https://www.roblox.com/users/" +
-    currentPlayer.id +
-    "/profile",
+    `https://www.roblox.com/users/${currentPlayer.id}/profile`,
     "_blank",
     "noopener,noreferrer"
   );
 });
 
+/* RESET CUSTOMIZATION */
 
-/* GLB EXPORT */
+$("resetBtn").addEventListener("click", () => {
+  setTheme("obsidian");
 
-$("exportBtn").addEventListener("click",async() => {
+  $("customTitle").value =
+    "ROSTER // PLAYER IDENTITY";
 
-  if (!currentModel || !currentPlayer) return;
+  $("customFooter").value = "ROSTER®";
 
-  const button = $("exportBtn");
+  $("showDescription").checked = true;
+  $("showStats").checked = true;
+  $("showCreated").checked = true;
+  $("showId").checked = true;
+  $("showLabel").checked = true;
 
-  button.disabled = true;
-  button.textContent = "PREPARING GLB...";
+  $("avatarStyle").value = "headshot";
 
-  try {
+  $("customTitle").dispatchEvent(
+    new Event("input")
+  );
 
-    status("PACKAGING MODEL AND TEXTURES...");
+  $("customFooter").dispatchEvent(
+    new Event("input")
+  );
 
-    const exporter = new GLTFExporter();
+  applyVisibility();
+  applyAvatarStyle();
 
-    const exportScene = new THREE.Scene();
-
-    const clone = currentModel.clone(true);
-
-    clone.position.set(0,0,0);
-    clone.rotation.copy(currentModel.rotation);
-
-    exportScene.add(clone);
-
-    exportScene.add(
-      new THREE.HemisphereLight(
-        0xffffff,
-        0x777777,
-        1.5
-      )
-    );
-
-    const exportLight = new THREE.DirectionalLight(
-      0xffffff,
-      2
-    );
-
-    exportLight.position.set(5,10,7);
-    exportScene.add(exportLight);
-
-    const result = await exporter.parseAsync(
-      exportScene,
-      {
-        binary:true,
-        trs:false,
-        onlyVisible:true,
-        embedImages:true,
-        maxTextureSize:4096
-      }
-    );
-
-    if (!(result instanceof ArrayBuffer)) {
-      throw new Error(
-        "GLB exporter did not return binary data."
-      );
-    }
-
-    const blob = new Blob(
-      [result],
-      {type:"model/gltf-binary"}
-    );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-
-    link.download =
-      "Roblox-" +
-      currentPlayer.name +
-      "-" +
-      currentPlayer.id +
-      ".glb";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url),30000);
-
-    status(
-      "GLB EXPORTED SUCCESSFULLY.",
-      "success"
-    );
-
-  } catch(error) {
-
-    console.error(error);
-
-    status(
-      "EXPORT ERROR: " + error.message,
-      "error"
-    );
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "↓ DOWNLOAD GLB";
-  }
+  setStatus(
+    "CUSTOMIZATION RESET.",
+    "success"
+  );
 });
 
+/* INITIALIZE */
 
-/* INITIALIZATION */
-
-setConnection(false);
-setModelState("NO MODEL");
+setTheme("obsidian");
 
 </script>
 </body>
