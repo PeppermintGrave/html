@@ -4,10 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roblox Profile Card Studio — PeppermintGrave</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    @font-face {
+      font-family: "Roblox Classic Merged";
+      src: url("./fonts/MergedFont.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root { --font-ui: "Roblox Classic Merged", sans-serif; --font-mono: "Roblox Classic Merged", sans-serif; }
+    *, *::before, *::after { font-family: "Roblox Classic Merged", sans-serif !important; }
+
     :root {
       --bg-page: #ece8e0;
       --bg-surface: #f7f4ee;
@@ -47,8 +54,8 @@
       --radius-md: 13px;
       --radius-sm: 10px;
       --radius-pill: 999px;
-      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-ui: 'Roblox Classic Merged', sans-serif;
+      --font-mono: 'Roblox Classic Merged', sans-serif;
     }
 
     body.dark-studio {
@@ -963,9 +970,34 @@
       font-weight: 700;
       letter-spacing: -0.01em;
     }
+
+    /* PEPPERMINTGRAVE: BLACK / VIOLET STUDIO SKIN */
+    :root {
+      --bg-page:#09080d; --bg-surface:#17141e; --bg-well:#0c0a12;
+      --bg-well-focus:#21182d; --bg-stage:#0a0810; --border-soft:#393047;
+      --border-strong:#79618f; --text-primary:#f5f0fb; --text-secondary:#b7a8c9;
+      --text-muted:#8d7da2; --accent:#b98aff; --accent-hover:#d0a8ff;
+      --accent-light:rgba(185,138,255,.22); --accent-text:#fff;
+      --shadow-bevel:0 5px 18px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 0 rgba(0,0,0,.42);
+      --shadow-bevel-sm:0 3px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06), inset 0 -1px 0 rgba(0,0,0,.45);
+      --shadow-bevel-accent:0 0 18px rgba(168,105,255,.28), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.35);
+      --shadow-recessed:inset 0 2px 6px rgba(0,0,0,.48), 0 1px 0 rgba(255,255,255,.04);
+    }
+    html,body { background-color:#09080d; }
+    body { background-image:radial-gradient(ellipse at 12% 0%,rgba(125,78,177,.12),transparent 45%),radial-gradient(ellipse at 100% 30%,rgba(87,45,130,.10),transparent 50%); }
+    .panel { background:linear-gradient(145deg,#191520,#121019); border-color:#393047; }
+    .preview-mat { background-color:#09080d; background-image:radial-gradient(rgba(173,135,214,.15) 1px,transparent 1px),linear-gradient(135deg,rgba(147,97,198,.04),transparent 50%); background-size:18px 18px,auto; border-color:#393047; }
+    .brand-mark,.btn-primary,.option-pill.active { background:linear-gradient(135deg,#9b6bd3,#68438e); }
+    .btn-primary { border-color:#76539a; }
+    .preset-card,.chip-btn,.btn,.tab-btn.active,.scale-btn.active { backdrop-filter:blur(8px); }
+    .preset-card.active { border-color:#bb8bfa; box-shadow:0 0 0 2px rgba(187,139,250,.2),var(--shadow-bevel-sm); }
+    .input-well:focus-within,.text-input:focus,.select-input:focus,.textarea-input:focus { border-color:#b98aff; box-shadow:0 0 0 2px rgba(185,138,255,.12),var(--shadow-recessed); }
+    .status-dot { background:#b98aff; }
+    .site-footer { color:#88799b; }
+
   </style>
 </head>
-<body>
+<body class="dark-studio">
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
@@ -1258,16 +1290,6 @@
         </div>
 
         <div class="control-section">
-          <h2 class="section-title">Card Typography</h2>
-          <div class="pill-group" id="fontGroup">
-            <button type="button" class="option-pill active" data-font="Plus Jakarta Sans">Jakarta</button>
-            <button type="button" class="option-pill" data-font="Space Grotesk">Grotesk</button>
-            <button type="button" class="option-pill" data-font="DM Serif Display">Editorial Serif</button>
-            <button type="button" class="option-pill" data-font="JetBrains Mono">Mono</button>
-          </div>
-        </div>
-
-        <div class="control-section">
           <h2 class="section-title">Frame Accents</h2>
           <div class="toggle-grid">
             <label class="toggle-row">
@@ -1498,6 +1520,12 @@
       // --- 12 Curated Non-Generic Card Presets ---
       const PRESETS = [
         {
+          id: 'grave', name: 'PeppermintGrave', bgMode: 'gradient',
+          bg1: '#08070d', bg2: '#21162d', surface: '#17121f',
+          accent: '#b98aff', text: '#f5f0fb', muted: '#aa96c2',
+          pattern: 'diagonal', patternOpacity: 20, gradAngle: 145, gloss: 45
+        },
+        {
           id: 'porcelain',
           name: 'Porcelain',
           bgMode: 'gradient',
@@ -1681,18 +1709,18 @@
 
       // --- App State ---
       const defaultStyle = {
-        presetId: 'porcelain',
+        presetId: 'grave',
         bgMode: 'gradient',
-        bg1: '#f7f4ee',
-        bg2: '#dce8e4',
-        surface: '#ffffff',
-        accent: '#21705d',
-        text: '#1c201e',
-        muted: '#5c6661',
-        gradAngle: 135,
-        gloss: 35,
-        pattern: 'studs',
-        patternOpacity: 14,
+        bg1: '#08070d',
+        bg2: '#21162d',
+        surface: '#17121f',
+        accent: '#b98aff',
+        text: '#f5f0fb',
+        muted: '#aa96c2',
+        gradAngle: 145,
+        gloss: 45,
+        pattern: 'diagonal',
+        patternOpacity: 20,
         patternScale: 1.0,
         layout: 'classic',       // classic, vertical, compact, banner, tcg
         pose: 'headshot',        // headshot, bust, full
@@ -1703,7 +1731,7 @@
         bevel: 70,
         border: 3,
         nameScale: 100,
-        font: 'Plus Jakarta Sans',
+        font: 'Roblox Classic Merged',
         showCardShadow: true,
         showBrackets: false,
         showAvatarRing: true,
@@ -2516,8 +2544,8 @@
         drawPattern(g, W, H, s.pattern, s.patternOpacity, s.bg1, s.patternScale);
 
         // 3. Shared Helpers for Card Interior
-        const fontMain = `'${s.font}', 'Plus Jakarta Sans', sans-serif`;
-        const fontMono = `'JetBrains Mono', monospace`;
+        const fontMain = `'Roblox Classic Merged', sans-serif`;
+        const fontMono = `'Roblox Classic Merged', sans-serif`;
         const darkSurface = isColorDark(s.surface);
         const subtleBorder = darkSurface ? 'rgba(255,255,255,0.13)' : 'rgba(24,28,26,0.11)';
         const activeAvatar = state.customAvatarImg || state.avatarImg;
@@ -3311,9 +3339,6 @@
         document.querySelectorAll('#statStyleGroup .option-pill').forEach(el => {
           el.classList.toggle('active', el.dataset.statstyle === s.statStyle);
         });
-        document.querySelectorAll('#fontGroup .option-pill').forEach(el => {
-          el.classList.toggle('active', el.dataset.font === s.font);
-        });
 
         const colorMap = [
           ['colBg1', 'hexBg1', s.bg1],
@@ -3484,13 +3509,6 @@
         });
       });
 
-      document.querySelectorAll('#fontGroup .option-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.style.font = btn.dataset.font;
-          syncControlsFromStyle();
-          renderCard();
-        });
-      });
 
       // Color inputs
       [
@@ -3787,12 +3805,17 @@
       buildPresetGrid();
       syncControlsFromStyle();
       syncManualFieldsFromProfile();
-      renderCard();
 
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => renderCard());
-      }
-      lookupPlayer('1', true);
+      const mergedFontReady = document.fonts
+        ? document.fonts.load('16px "Roblox Classic Merged"').then(() => document.fonts.ready)
+        : Promise.resolve();
+      mergedFontReady.then(() => {
+        renderCard();
+        lookupPlayer('1', true);
+      }).catch(() => {
+        renderCard();
+        lookupPlayer('1', true);
+      });
     })();
   </script>
 </body>
