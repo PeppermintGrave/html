@@ -108,7 +108,7 @@
     /* Top Header */
     .topbar {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 18px 20px 10px;
       display: flex;
@@ -221,17 +221,17 @@
     /* Main Workspace Grid */
     .workspace {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 8px 20px 28px;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(330px, 0.92fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(340px, 0.94fr);
       gap: 20px;
       align-items: start;
       flex: 1;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .workspace {
         grid-template-columns: 1fr;
         padding: 8px 14px 24px;
@@ -269,7 +269,7 @@
     .input-well {
       position: relative;
       flex: 1;
-      min-width: 180px;
+      min-width: 200px;
       display: flex;
       align-items: center;
       background: var(--bg-well);
@@ -287,13 +287,17 @@
 
     .input-prefix {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin-right: 8px;
+      margin-right: 9px;
       user-select: none;
       white-space: nowrap;
       flex-shrink: 0;
+      background: var(--bg-surface);
+      padding: 3px 7px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-bevel-sm);
     }
 
     .input-well input {
@@ -302,7 +306,7 @@
       background: transparent;
       color: var(--text-primary);
       font-family: var(--font-mono);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       padding: 11px 0;
       outline: none;
@@ -311,6 +315,8 @@
     .input-well input::placeholder {
       color: var(--text-muted);
       font-weight: 400;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
     }
 
     .lookup-meta {
@@ -404,20 +410,21 @@
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       box-shadow: var(--shadow-recessed);
-      padding: 26px 20px;
+      padding: 24px 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 320px;
+      min-height: 330px;
       overflow: hidden;
     }
 
     #cardCanvas {
       max-width: 100%;
+      max-height: 540px;
+      width: auto;
       height: auto;
       display: block;
       border-radius: 6px;
-      filter: drop-shadow(0 16px 28px rgba(18, 16, 12, 0.18));
       transition: transform 0.2s ease;
     }
 
@@ -512,7 +519,7 @@
     .tab-pane {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     .tab-pane.active {
@@ -522,11 +529,11 @@
     .control-section {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .section-title {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -552,12 +559,12 @@
       border: 1px solid var(--border-soft);
       background: var(--bg-surface);
       border-radius: 12px;
-      padding: 7px;
+      padding: 6px;
       box-shadow: var(--shadow-bevel-sm);
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       text-align: left;
       transition: transform 0.1s ease, border-color 0.15s ease;
     }
@@ -573,9 +580,9 @@
     }
 
     .preset-swatch {
-      height: 26px;
+      height: 22px;
       width: 100%;
-      border-radius: 7px;
+      border-radius: 6px;
       border: 1px solid rgba(0, 0, 0, 0.1);
       position: relative;
       overflow: hidden;
@@ -584,17 +591,17 @@
     .preset-swatch::after {
       content: '';
       position: absolute;
-      right: 5px;
-      bottom: 5px;
-      width: 10px;
-      height: 10px;
+      right: 4px;
+      bottom: 4px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--swatch-accent, #21705d);
       box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65);
     }
 
     .preset-name {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
@@ -615,9 +622,9 @@
       background: var(--bg-surface);
       color: var(--text-secondary);
       font-family: var(--font-ui);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       box-shadow: var(--shadow-bevel-sm);
       cursor: pointer;
@@ -639,7 +646,7 @@
     .color-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      gap: 8px;
     }
 
     .color-item {
@@ -651,11 +658,11 @@
       border: 1px solid var(--border-soft);
       border-radius: 11px;
       box-shadow: var(--shadow-recessed);
-      padding: 7px 10px;
+      padding: 6px 10px;
     }
 
     .color-item label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
@@ -668,7 +675,7 @@
 
     .color-hex {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
       text-transform: uppercase;
     }
@@ -697,24 +704,36 @@
     }
 
     /* Sliders */
+    .slider-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .slider-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .slider-row {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .slider-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--text-secondary);
     }
 
     .slider-val {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-primary);
       background: var(--bg-well);
       padding: 2px 7px;
@@ -736,8 +755,8 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background: var(--bg-surface);
       border: 1.5px solid var(--accent);
@@ -772,21 +791,21 @@
       border: 1px solid var(--border-soft);
       border-radius: 11px;
       box-shadow: var(--shadow-recessed);
-      padding: 8px 11px;
+      padding: 7px 10px;
       cursor: pointer;
       user-select: none;
     }
 
     .toggle-row span {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-primary);
     }
 
     .switch {
       position: relative;
-      width: 36px;
-      height: 20px;
+      width: 34px;
+      height: 19px;
       flex-shrink: 0;
     }
 
@@ -810,8 +829,8 @@
       position: absolute;
       left: 2px;
       top: 2px;
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: var(--bg-surface);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
@@ -823,7 +842,7 @@
     }
 
     .switch input:checked + .switch-track::before {
-      transform: translateX(16px);
+      transform: translateX(15px);
     }
 
     /* Form Fields in Content/Manual Tabs */
@@ -852,7 +871,7 @@
     }
 
     .field-group label {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--text-secondary);
     }
@@ -865,9 +884,9 @@
       box-shadow: var(--shadow-recessed);
       color: var(--text-primary);
       font-family: var(--font-ui);
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 500;
-      padding: 8px 11px;
+      padding: 8px 10px;
       outline: none;
       transition: border-color 0.15s ease;
     }
@@ -878,7 +897,7 @@
 
     .textarea-input {
       resize: vertical;
-      min-height: 64px;
+      min-height: 60px;
       line-height: 1.45;
     }
 
@@ -926,7 +945,7 @@
     /* Footer */
     .site-footer {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 14px 20px 24px;
       display: flex;
@@ -959,7 +978,7 @@
       </div>
       <div class="brand-text">
         <h1>Roblox Profile Card Studio</h1>
-        <span>Live User ID lookup &amp; crisp PNG card export</span>
+        <span>Username or User ID lookup &amp; collector-grade PNG export</span>
       </div>
     </div>
     <div class="topbar-actions">
@@ -982,8 +1001,8 @@
       <div class="panel">
         <form class="lookup-form" id="lookupForm" autocomplete="off">
           <div class="input-well">
-            <span class="input-prefix">ID #</span>
-            <input type="text" id="userIdInput" inputmode="numeric" pattern="[0-9]*" value="1" placeholder="Enter Roblox User ID (e.g. 156)" aria-label="Roblox User ID" />
+            <span class="input-prefix">PLAYER</span>
+            <input type="text" id="userQueryInput" value="Roblox" placeholder="Username, User ID, or profile URL (e.g. Builderman or 156)" aria-label="Roblox Username or User ID" />
           </div>
           <button type="submit" class="btn btn-primary" id="btnFetch">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -992,10 +1011,11 @@
         </form>
         <div class="lookup-meta">
           <div class="quick-ids">
-            <span class="quick-label">Try ID:</span>
-            <button type="button" class="chip-btn quick-id" data-id="1">1 · Roblox</button>
-            <button type="button" class="chip-btn quick-id" data-id="156">156 · Builderman</button>
-            <button type="button" class="chip-btn quick-id" data-id="261">261 · Shedletsky</button>
+            <span class="quick-label">Try:</span>
+            <button type="button" class="chip-btn quick-query" data-query="Roblox">Roblox</button>
+            <button type="button" class="chip-btn quick-query" data-query="Builderman">Builderman</button>
+            <button type="button" class="chip-btn quick-query" data-query="261">Shedletsky (#261)</button>
+            <button type="button" class="chip-btn quick-query" data-query="Linkmon99">Linkmon99</button>
           </div>
           <div class="status-pill" id="apiStatusPill">
             <span class="status-dot" id="apiStatusDot"></span>
@@ -1006,7 +1026,7 @@
 
       <div class="panel">
         <div class="preview-mat">
-          <canvas id="cardCanvas" width="1200" height="720" aria-label="Roblox profile card preview"></canvas>
+          <canvas id="cardCanvas" width="1920" height="1120" aria-label="Roblox profile card preview"></canvas>
         </div>
 
         <div class="stage-footer" style="margin-top: 14px;">
@@ -1055,11 +1075,12 @@
             <button type="button" class="option-pill" data-bgmode="solid">Solid</button>
             <button type="button" class="option-pill active" data-bgmode="gradient">Gradient</button>
             <button type="button" class="option-pill" data-bgmode="split">Split Band</button>
+            <button type="button" class="option-pill" data-bgmode="radial">Radial Glow</button>
           </div>
         </div>
 
         <div class="control-section">
-          <h2 class="section-title">Colors</h2>
+          <h2 class="section-title">Palette</h2>
           <div class="color-grid">
             <div class="color-item">
               <label for="colBg1">Base 1</label>
@@ -1106,12 +1127,22 @@
           </div>
         </div>
 
-        <div class="slider-row" id="gradientAngleRow">
-          <div class="slider-header">
-            <label for="rangeGradAngle">Gradient Angle</label>
-            <span class="slider-val" id="valGradAngle">135°</span>
+        <div class="slider-grid-2">
+          <div class="slider-row" id="gradientAngleRow">
+            <div class="slider-header">
+              <label for="rangeGradAngle">Gradient Angle</label>
+              <span class="slider-val" id="valGradAngle">135°</span>
+            </div>
+            <input type="range" id="rangeGradAngle" min="0" max="360" step="5" value="135" />
           </div>
-          <input type="range" id="rangeGradAngle" min="0" max="360" step="5" value="135" />
+
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangeGloss">Foil / Gloss Sheen</label>
+              <span class="slider-val" id="valGloss">35%</span>
+            </div>
+            <input type="range" id="rangeGloss" min="0" max="100" step="5" value="35" />
+          </div>
         </div>
 
         <div class="control-section">
@@ -1123,15 +1154,26 @@
             <button type="button" class="option-pill" data-pattern="dots">Dots</button>
             <button type="button" class="option-pill" data-pattern="diagonal">Diagonal</button>
             <button type="button" class="option-pill" data-pattern="rings">Rings</button>
+            <button type="button" class="option-pill" data-pattern="hex">Hex</button>
+            <button type="button" class="option-pill" data-pattern="waves">Waves</button>
           </div>
         </div>
 
-        <div class="slider-row">
-          <div class="slider-header">
-            <label for="rangePatternOpacity">Pattern Subtlety</label>
-            <span class="slider-val" id="valPatternOpacity">14%</span>
+        <div class="slider-grid-2">
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangePatternOpacity">Pattern Opacity</label>
+              <span class="slider-val" id="valPatternOpacity">14%</span>
+            </div>
+            <input type="range" id="rangePatternOpacity" min="0" max="45" step="1" value="14" />
           </div>
-          <input type="range" id="rangePatternOpacity" min="0" max="45" step="1" value="14" />
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangePatternScale">Pattern Scale</label>
+              <span class="slider-val" id="valPatternScale">1.0x</span>
+            </div>
+            <input type="range" id="rangePatternScale" min="0.6" max="1.8" step="0.1" value="1.0" />
+          </div>
         </div>
       </div>
 
@@ -1144,6 +1186,7 @@
             <button type="button" class="option-pill" data-layout="vertical">Vertical Collector</button>
             <button type="button" class="option-pill" data-layout="compact">Compact Pass</button>
             <button type="button" class="option-pill" data-layout="banner">Banner Header</button>
+            <button type="button" class="option-pill" data-layout="tcg">Collector TCG</button>
           </div>
         </div>
 
@@ -1157,37 +1200,61 @@
         </div>
 
         <div class="control-section">
-          <h2 class="section-title">Avatar Frame Shape</h2>
+          <h2 class="section-title">Avatar Frame &amp; Backdrop</h2>
           <div class="pill-group" id="avatarShapeGroup">
             <button type="button" class="option-pill active" data-shape="squircle">Squircle</button>
             <button type="button" class="option-pill" data-shape="circle">Circle</button>
             <button type="button" class="option-pill" data-shape="hex">Hexagon</button>
             <button type="button" class="option-pill" data-shape="rounded">Tile</button>
+            <button type="button" class="option-pill" data-shape="diamond">Diamond</button>
+          </div>
+          <div class="pill-group" id="avatarBgGroup" style="margin-top:4px;">
+            <button type="button" class="option-pill active" data-avbg="spotlight">Spotlight</button>
+            <button type="button" class="option-pill" data-avbg="tint">Soft Tint</button>
+            <button type="button" class="option-pill" data-avbg="gradient">Accent Grad</button>
+            <button type="button" class="option-pill" data-avbg="studs">Stud Pedestal</button>
           </div>
         </div>
 
-        <div class="slider-row">
-          <div class="slider-header">
-            <label for="rangeRadius">Corner Radius</label>
-            <span class="slider-val" id="valRadius">26px</span>
+        <div class="control-section">
+          <h2 class="section-title">Stat Tile Style</h2>
+          <div class="pill-group" id="statStyleGroup">
+            <button type="button" class="option-pill active" data-statstyle="bevel">Bevelled</button>
+            <button type="button" class="option-pill" data-statstyle="outline">Outlined</button>
+            <button type="button" class="option-pill" data-statstyle="accent">Accent Tint</button>
+            <button type="button" class="option-pill" data-statstyle="minimal">Clean Dividers</button>
           </div>
-          <input type="range" id="rangeRadius" min="0" max="44" step="2" value="26" />
         </div>
 
-        <div class="slider-row">
-          <div class="slider-header">
-            <label for="rangeBevel">Bevel Depth</label>
-            <span class="slider-val" id="valBevel">70%</span>
+        <div class="slider-grid-2">
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangeRadius">Corner Radius</label>
+              <span class="slider-val" id="valRadius">26px</span>
+            </div>
+            <input type="range" id="rangeRadius" min="0" max="44" step="2" value="26" />
           </div>
-          <input type="range" id="rangeBevel" min="0" max="100" step="5" value="70" />
-        </div>
-
-        <div class="slider-row">
-          <div class="slider-header">
-            <label for="rangeBorder">Outer Frame Border</label>
-            <span class="slider-val" id="valBorder">3px</span>
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangeBevel">Bevel Depth</label>
+              <span class="slider-val" id="valBevel">70%</span>
+            </div>
+            <input type="range" id="rangeBevel" min="0" max="100" step="5" value="70" />
           </div>
-          <input type="range" id="rangeBorder" min="0" max="10" step="1" value="3" />
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangeBorder">Frame Border</label>
+              <span class="slider-val" id="valBorder">3px</span>
+            </div>
+            <input type="range" id="rangeBorder" min="0" max="10" step="1" value="3" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-header">
+              <label for="rangeNameScale">Name Scale</label>
+              <span class="slider-val" id="valNameScale">100%</span>
+            </div>
+            <input type="range" id="rangeNameScale" min="75" max="125" step="5" value="100" />
+          </div>
         </div>
 
         <div class="control-section">
@@ -1197,6 +1264,28 @@
             <button type="button" class="option-pill" data-font="Space Grotesk">Grotesk</button>
             <button type="button" class="option-pill" data-font="DM Serif Display">Editorial Serif</button>
             <button type="button" class="option-pill" data-font="JetBrains Mono">Mono</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h2 class="section-title">Frame Accents</h2>
+          <div class="toggle-grid">
+            <label class="toggle-row">
+              <span>Card Drop Shadow</span>
+              <span class="switch"><input type="checkbox" id="togCardShadow" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Corner Brackets</span>
+              <span class="switch"><input type="checkbox" id="togBrackets" /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Avatar Ring</span>
+              <span class="switch"><input type="checkbox" id="togAvatarRing" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Avatar Shadow</span>
+              <span class="switch"><input type="checkbox" id="togAvatarShadow" checked /><span class="switch-track"></span></span>
+            </label>
           </div>
         </div>
       </div>
@@ -1235,24 +1324,55 @@
               <span class="switch"><input type="checkbox" id="togAge" checked /><span class="switch-track"></span></span>
             </label>
             <label class="toggle-row">
+              <span>Veteran Tier</span>
+              <span class="switch"><input type="checkbox" id="togVeteran" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
               <span>Primary Group</span>
               <span class="switch"><input type="checkbox" id="togGroup" checked /><span class="switch-track"></span></span>
             </label>
             <label class="toggle-row">
-              <span>Avatar Ring</span>
-              <span class="switch"><input type="checkbox" id="togAvatarRing" checked /><span class="switch-track"></span></span>
+              <span>Past Usernames</span>
+              <span class="switch"><input type="checkbox" id="togPastNames" checked /><span class="switch-track"></span></span>
             </label>
             <label class="toggle-row">
               <span>ID Barcode</span>
               <span class="switch"><input type="checkbox" id="togBarcode" checked /><span class="switch-track"></span></span>
             </label>
+            <label class="toggle-row">
+              <span>Accent Header Bar</span>
+              <span class="switch"><input type="checkbox" id="togHeaderBar" checked /><span class="switch-track"></span></span>
+            </label>
           </div>
         </div>
 
         <div class="field-stack">
-          <div class="field-group">
-            <label for="inputCustomTag">Custom Role / Status Pill (Optional)</label>
-            <input type="text" id="inputCustomTag" class="text-input" maxlength="28" placeholder="e.g. Builder, Scripter, Verified Dev" />
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="inputCardHeader">Header Label</label>
+              <input type="text" id="inputCardHeader" class="text-input" maxlength="26" value="ROBLOX PLAYER PASS" placeholder="ROBLOX PLAYER PASS" />
+            </div>
+            <div class="field-group">
+              <label for="selectStatusDot">Presence Status</label>
+              <select id="selectStatusDot" class="select-input">
+                <option value="none">Hidden</option>
+                <option value="online" selected>Online (Teal)</option>
+                <option value="ingame">In Experience (Green)</option>
+                <option value="studio">In Studio (Amber)</option>
+                <option value="offline">Offline (Slate)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="inputCustomTag">Role Tags (comma-separated)</label>
+              <input type="text" id="inputCustomTag" class="text-input" maxlength="44" placeholder="e.g. Builder, Scripter" />
+            </div>
+            <div class="field-group">
+              <label for="inputFeaturedGame">Featured Game / Handle</label>
+              <input type="text" id="inputFeaturedGame" class="text-input" maxlength="32" placeholder="e.g. Playing: Doors" />
+            </div>
           </div>
 
           <div class="field-row-2">
@@ -1289,7 +1409,7 @@
             </select>
           </div>
           <p class="helper-note">
-            Fetches live profile, headshot/bust/full-body thumbnail, friends, followers, following, and primary group directly from Roblox public endpoints in your browser.
+            Supports searching by <strong>Username</strong>, numeric <strong>User ID</strong>, or pasting a <strong>roblox.com/users/...</strong> link. Fetches profile, avatar pose, social counts, primary group, and username history in-browser.
           </p>
         </div>
 
@@ -1349,6 +1469,11 @@
               </div>
             </div>
 
+            <div class="field-group">
+              <label for="editPastNames">Past Usernames (comma-separated)</label>
+              <input type="text" id="editPastNames" class="text-input" placeholder="None" />
+            </div>
+
             <label class="toggle-row">
               <span>Account Has Verified Badge</span>
               <span class="switch"><input type="checkbox" id="editVerified" /><span class="switch-track"></span></span>
@@ -1370,49 +1495,52 @@
     (function () {
       'use strict';
 
-      // --- Curated Non-Generic Card Presets ---
+      // --- 12 Curated Non-Generic Card Presets ---
       const PRESETS = [
         {
           id: 'porcelain',
           name: 'Porcelain',
           bgMode: 'gradient',
           bg1: '#f7f4ee',
-          bg2: '#e4ece9',
+          bg2: '#dce8e4',
           surface: '#ffffff',
           accent: '#21705d',
           text: '#1c201e',
           muted: '#5c6661',
           pattern: 'studs',
           patternOpacity: 14,
-          gradAngle: 135
+          gradAngle: 135,
+          gloss: 35
         },
         {
           id: 'peppermint',
           name: 'Peppermint',
           bgMode: 'gradient',
           bg1: '#163d34',
-          bg2: '#0f2722',
+          bg2: '#0e241f',
           surface: '#1d4c41',
           accent: '#6ee0be',
           text: '#f1faf7',
           muted: '#a2cabd',
           pattern: 'studs',
           patternOpacity: 16,
-          gradAngle: 145
+          gradAngle: 145,
+          gloss: 45
         },
         {
           id: 'obsidian',
           name: 'Obsidian',
-          bgMode: 'gradient',
-          bg1: '#1a1c1e',
-          bg2: '#272b2f',
-          surface: '#23272b',
+          bgMode: 'radial',
+          bg1: '#191c1f',
+          bg2: '#2d3338',
+          surface: '#22262a',
           accent: '#e8a848',
           text: '#f4f5f6',
           muted: '#9ba3ab',
           pattern: 'grid',
-          patternOpacity: 16,
-          gradAngle: 120
+          patternOpacity: 15,
+          gradAngle: 120,
+          gloss: 50
         },
         {
           id: 'classic-brick',
@@ -1426,35 +1554,38 @@
           muted: '#665f59',
           pattern: 'studs',
           patternOpacity: 18,
-          gradAngle: 135
+          gradAngle: 135,
+          gloss: 30
         },
         {
           id: 'cobalt',
           name: 'Cobalt',
           bgMode: 'gradient',
           bg1: '#1c335e',
-          bg2: '#12213d',
+          bg2: '#111f3b',
           surface: '#233f73',
           accent: '#7ab3ff',
           text: '#f3f7ff',
           muted: '#a7bee3',
           pattern: 'dots',
           patternOpacity: 20,
-          gradAngle: 150
+          gradAngle: 150,
+          gloss: 40
         },
         {
           id: 'matcha',
           name: 'Matcha',
           bgMode: 'gradient',
           bg1: '#eef3e6',
-          bg2: '#d7e2c8',
+          bg2: '#d4e0c4',
           surface: '#fafcf7',
           accent: '#4a6b38',
           text: '#232b1e',
           muted: '#5e6b54',
           pattern: 'rings',
           patternOpacity: 14,
-          gradAngle: 130
+          gradAngle: 130,
+          gloss: 25
         },
         {
           id: 'clay',
@@ -1468,7 +1599,8 @@
           muted: '#73584d',
           pattern: 'diagonal',
           patternOpacity: 13,
-          gradAngle: 140
+          gradAngle: 140,
+          gloss: 30
         },
         {
           id: 'terminal',
@@ -1481,8 +1613,69 @@
           text: '#e6edf3',
           muted: '#8494a4',
           pattern: 'grid',
-          patternOpacity: 20,
-          gradAngle: 90
+          patternOpacity: 18,
+          gradAngle: 90,
+          gloss: 25
+        },
+        {
+          id: 'gold-foil',
+          name: 'Gold Foil',
+          bgMode: 'gradient',
+          bg1: '#2b2416',
+          bg2: '#17130c',
+          surface: '#262016',
+          accent: '#f0c259',
+          text: '#fcf6e8',
+          muted: '#c2b28f',
+          pattern: 'hex',
+          patternOpacity: 16,
+          gradAngle: 135,
+          gloss: 65
+        },
+        {
+          id: 'sakura',
+          name: 'Sakura',
+          bgMode: 'gradient',
+          bg1: '#f9ecef',
+          bg2: '#efd5dd',
+          surface: '#fffbfc',
+          accent: '#c44d6d',
+          text: '#2d1c22',
+          muted: '#7a5964',
+          pattern: 'waves',
+          patternOpacity: 14,
+          gradAngle: 140,
+          gloss: 35
+        },
+        {
+          id: 'blueprint',
+          name: 'Blueprint',
+          bgMode: 'solid',
+          bg1: '#143b6b',
+          bg2: '#0f2d52',
+          surface: '#194780',
+          accent: '#8ad4ff',
+          text: '#f2f8ff',
+          muted: '#a4c8e8',
+          pattern: 'grid',
+          patternOpacity: 24,
+          gradAngle: 135,
+          gloss: 20
+        },
+        {
+          id: 'cyber-mint',
+          name: 'Cyber Mint',
+          bgMode: 'radial',
+          bg1: '#0f171a',
+          bg2: '#163038',
+          surface: '#172227',
+          accent: '#3be8b0',
+          text: '#eefcfb',
+          muted: '#8eb5b0',
+          pattern: 'hex',
+          patternOpacity: 18,
+          gradAngle: 145,
+          gloss: 55
         }
       ];
 
@@ -1491,21 +1684,30 @@
         presetId: 'porcelain',
         bgMode: 'gradient',
         bg1: '#f7f4ee',
-        bg2: '#e4ece9',
+        bg2: '#dce8e4',
         surface: '#ffffff',
         accent: '#21705d',
         text: '#1c201e',
         muted: '#5c6661',
         gradAngle: 135,
+        gloss: 35,
         pattern: 'studs',
         patternOpacity: 14,
-        layout: 'classic', // classic, vertical, compact, banner
-        pose: 'headshot',  // headshot, bust, full
-        avatarShape: 'squircle', // squircle, circle, hex, rounded
+        patternScale: 1.0,
+        layout: 'classic',       // classic, vertical, compact, banner, tcg
+        pose: 'headshot',        // headshot, bust, full
+        avatarShape: 'squircle', // squircle, circle, hex, rounded, diamond
+        avatarBg: 'spotlight',   // spotlight, tint, gradient, studs
+        statStyle: 'bevel',      // bevel, outline, accent, minimal
         radius: 26,
         bevel: 70,
         border: 3,
+        nameScale: 100,
         font: 'Plus Jakarta Sans',
+        showCardShadow: true,
+        showBrackets: false,
+        showAvatarRing: true,
+        showAvatarShadow: true,
         showUsername: true,
         showUserId: true,
         showVerified: true,
@@ -1513,10 +1715,15 @@
         showStats: true,
         showJoinDate: true,
         showAge: true,
+        showVeteran: true,
         showGroup: true,
-        showAvatarRing: true,
+        showPastNames: true,
         showBarcode: true,
+        showHeaderBar: true,
+        cardHeaderLabel: 'ROBLOX PLAYER PASS',
+        presenceStatus: 'online',
         customTag: '',
+        featuredGame: '',
         statFormat: 'compact',
         cardCredit: 'none'
       };
@@ -1534,6 +1741,7 @@
           followersCount: 0,
           followingCount: 0,
           primaryGroup: 'Roblox',
+          pastUsernames: [],
           avatarUrl: null
         },
         style: Object.assign({}, defaultStyle),
@@ -1548,9 +1756,8 @@
 
       // --- DOM References ---
       const canvas = document.getElementById('cardCanvas');
-      const ctx = canvas.getContext('2d');
       const lookupForm = document.getElementById('lookupForm');
-      const userIdInput = document.getElementById('userIdInput');
+      const userQueryInput = document.getElementById('userQueryInput');
       const btnFetch = document.getElementById('btnFetch');
       const apiStatusDot = document.getElementById('apiStatusDot');
       const apiStatusText = document.getElementById('apiStatusText');
@@ -1564,7 +1771,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastEl.classList.remove('show');
-        }, 2600);
+        }, 2800);
       }
 
       function setApiStatus(mode, text) {
@@ -1572,7 +1779,7 @@
         apiStatusText.textContent = text;
       }
 
-      // --- Color Helpers ---
+      // --- Color & Format Helpers ---
       function hexToRgb(hex) {
         const clean = (hex || '#000000').replace('#', '');
         const num = parseInt(clean.length === 3
@@ -1598,7 +1805,7 @@
 
       function formatNumber(n) {
         const num = Number(n);
-        if (!Number.isFinite(num) || num < 0) return '—';
+        if (n === null || n === undefined || !Number.isFinite(num) || num < 0) return '—';
         if (state.style.statFormat === 'exact') {
           return Math.round(num).toLocaleString('en-US');
         }
@@ -1609,16 +1816,16 @@
       }
 
       function formatJoinDate(iso) {
-        if (!iso) return { label: 'Unknown', age: '' };
+        if (!iso) return { label: 'Unknown', age: '', years: 0, tier: '' };
         const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return { label: String(iso).slice(0, 10), age: '' };
+        if (Number.isNaN(d.getTime())) return { label: String(iso).slice(0, 10), age: '', years: 0, tier: '' };
         const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const label = `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
         const now = new Date();
         const diffDays = Math.max(0, Math.floor((now - d) / 86400000));
+        const yrs = Math.floor(diffDays / 365.25);
         let age = '';
         if (diffDays >= 365) {
-          const yrs = Math.floor(diffDays / 365.25);
           age = `${yrs} yr${yrs === 1 ? '' : 's'}`;
         } else if (diffDays >= 30) {
           const mos = Math.floor(diffDays / 30);
@@ -1626,10 +1833,16 @@
         } else {
           age = `${diffDays}d`;
         }
-        return { label, age };
+        let tier = '';
+        if (d.getUTCFullYear() <= 2008) tier = `OG ${d.getUTCFullYear()}`;
+        else if (yrs >= 10) tier = `${yrs}Y Veteran`;
+        else if (yrs >= 5) tier = `${yrs}Y Classic`;
+        else if (yrs >= 1) tier = `${yrs}Y Member`;
+        else tier = 'Newcomer';
+        return { label, age, years: yrs, tier };
       }
 
-      // --- Client-Side Multi-Relay Roblox API Fetcher ---
+      // --- Client-Side Multi-Relay Roblox API Fetcher (GET + POST) ---
       function buildRelayUrls(subdomain, path) {
         const directRoblox = `https://${subdomain}.roblox.com${path}`;
         const roproxy = `https://${subdomain}.roproxy.com${path}`;
@@ -1642,14 +1855,31 @@
         return [roproxy, corsproxy, allorigins];
       }
 
-      async function fetchRobloxJson(subdomain, path, timeoutMs = 8500) {
-        const urls = buildRelayUrls(subdomain, path);
+      async function fetchRobloxJson(subdomain, path, options = {}, timeoutMs = 8500) {
+        const method = (options.method || 'GET').toUpperCase();
+        let urls = buildRelayUrls(subdomain, path);
+        // AllOrigins raw only supports GET reliably
+        if (method !== 'GET') {
+          urls = urls.filter(u => !u.includes('allorigins.win'));
+        }
+
         let lastErr = null;
         for (const url of urls) {
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), timeoutMs);
           try {
-            const res = await fetch(url, { signal: controller.signal });
+            const fetchOpts = {
+              method,
+              signal: controller.signal
+            };
+            if (options.body) {
+              fetchOpts.headers = {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              };
+              fetchOpts.body = JSON.stringify(options.body);
+            }
+            const res = await fetch(url, fetchOpts);
             clearTimeout(timer);
             if (!res.ok) {
               lastErr = new Error(`HTTP ${res.status}`);
@@ -1668,6 +1898,56 @@
           }
         }
         throw lastErr || new Error('Network request failed');
+      }
+
+      async function resolveUsernameToId(username) {
+        const cleanName = username.replace(/^@+/, '').trim();
+        // 1. Try official POST /v1/usernames/users (exact match)
+        try {
+          const res = await fetchRobloxJson('users', '/v1/usernames/users', {
+            method: 'POST',
+            body: { usernames: [cleanName], excludeBannedUsers: false }
+          });
+          if (res && Array.isArray(res.data) && res.data.length > 0 && res.data[0].id) {
+            return res.data[0].id;
+          }
+        } catch (_) {
+          // Fall through to GET search
+        }
+
+        // 2. Fallback to GET /v1/users/search (works on GET-only relays too)
+        const searchRes = await fetchRobloxJson(
+          'users',
+          `/v1/users/search?keyword=${encodeURIComponent(cleanName)}&limit=10`
+        );
+        if (searchRes && Array.isArray(searchRes.data) && searchRes.data.length > 0) {
+          const exact = searchRes.data.find(
+            u => u.name && u.name.toLowerCase() === cleanName.toLowerCase()
+          );
+          return (exact || searchRes.data[0]).id;
+        }
+        throw new Error('HTTP 404');
+      }
+
+      function parsePlayerQuery(rawInput) {
+        const trimmed = String(rawInput || '').trim();
+        if (!trimmed) return null;
+
+        // Check if user pasted a roblox.com/users/<id>/profile URL
+        const urlMatch = trimmed.match(/roblox\.com\/users\/(\d+)/i);
+        if (urlMatch) {
+          return { type: 'id', value: urlMatch[1] };
+        }
+
+        // Purely numeric => User ID
+        if (/^\d+$/.test(trimmed)) {
+          return { type: 'id', value: trimmed };
+        }
+
+        // Otherwise treat as Username (strip leading @)
+        const cleanUser = trimmed.replace(/^@+/, '').trim();
+        if (!cleanUser) return null;
+        return { type: 'username', value: cleanUser };
       }
 
       async function loadImageSafeForCanvas(imageUrl) {
@@ -1735,26 +2015,29 @@
               renderCard();
             }
           }
-        } catch (_) {
-          // Keep fallback silhouette if thumbnail fetch fails
-        }
+        } catch (_) {}
       }
 
-      async function lookupUserById(rawId, silent = false) {
-        const cleanId = String(rawId || '').replace(/[^0-9]/g, '');
-        if (!cleanId) {
-          if (!silent) showToast('Enter a valid numeric Roblox User ID');
+      async function lookupPlayer(rawQuery, silent = false) {
+        const parsed = parsePlayerQuery(rawQuery);
+        if (!parsed) {
+          if (!silent) showToast('Enter a Roblox Username, User ID, or profile URL');
           return;
         }
 
         state.isFetching = true;
         btnFetch.disabled = true;
-        setApiStatus('loading', `Fetching #${cleanId}...`);
+        setApiStatus('loading', parsed.type === 'id' ? `Fetching #${parsed.value}...` : `Looking up @${parsed.value}...`);
 
         try {
-          const user = await fetchRobloxJson('users', `/v1/users/${cleanId}`);
+          let targetId = parsed.value;
+          if (parsed.type === 'username') {
+            targetId = await resolveUsernameToId(parsed.value);
+          }
+
+          const user = await fetchRobloxJson('users', `/v1/users/${targetId}`);
           if (!user || !user.id) {
-            throw new Error('User not found');
+            throw new Error('HTTP 404');
           }
 
           state.profile.id = user.id;
@@ -1768,18 +2051,19 @@
           state.profile.followersCount = null;
           state.profile.followingCount = null;
           state.profile.primaryGroup = '';
+          state.profile.pastUsernames = [];
           state.avatarImg = null;
 
           syncManualFieldsFromProfile();
           renderCard();
 
-          // Fetch thumbnail, social counts, and groups in parallel
-          const [thumbRes, friendsRes, followersRes, followingRes, groupsRes] = await Promise.allSettled([
-            fetchRobloxJson('thumbnails', getThumbnailPath(cleanId, state.style.pose)),
-            fetchRobloxJson('friends', `/v1/users/${cleanId}/friends/count`),
-            fetchRobloxJson('friends', `/v1/users/${cleanId}/followers/count`),
-            fetchRobloxJson('friends', `/v1/users/${cleanId}/followings/count`),
-            fetchRobloxJson('groups', `/v2/users/${cleanId}/groups/roles`)
+          const [thumbRes, friendsRes, followersRes, followingRes, groupsRes, historyRes] = await Promise.allSettled([
+            fetchRobloxJson('thumbnails', getThumbnailPath(user.id, state.style.pose)),
+            fetchRobloxJson('friends', `/v1/users/${user.id}/friends/count`),
+            fetchRobloxJson('friends', `/v1/users/${user.id}/followers/count`),
+            fetchRobloxJson('friends', `/v1/users/${user.id}/followings/count`),
+            fetchRobloxJson('groups', `/v2/users/${user.id}/groups/roles`),
+            fetchRobloxJson('users', `/v1/users/${user.id}/username-history?limit=10&sortOrder=Desc`)
           ]);
 
           if (friendsRes.status === 'fulfilled' && typeof friendsRes.value.count === 'number') {
@@ -1797,13 +2081,19 @@
               state.profile.primaryGroup = topGroup.group.name;
             }
           }
+          if (historyRes.status === 'fulfilled' && Array.isArray(historyRes.value.data)) {
+            state.profile.pastUsernames = historyRes.value.data
+              .map(item => item && item.name)
+              .filter(Boolean)
+              .slice(0, 3);
+          }
 
           if (thumbRes.status === 'fulfilled' && thumbRes.value && thumbRes.value.data && thumbRes.value.data[0]) {
             const imgUrl = thumbRes.value.data[0].imageUrl;
             state.profile.avatarUrl = imgUrl;
             const img = await loadImageSafeForCanvas(imgUrl);
             if (img) {
-              state.poseCache[`${cleanId}:${state.style.pose}`] = img;
+              state.poseCache[`${user.id}:${state.style.pose}`] = img;
               state.avatarImg = img;
             }
           }
@@ -1814,10 +2104,10 @@
           if (!silent) showToast(`Loaded ${state.profile.displayName} (#${state.profile.id})`);
         } catch (err) {
           const notFound = err && String(err.message).includes('404');
-          setApiStatus('error', notFound ? 'User ID not found' : 'API unavailable · Editable');
+          setApiStatus('error', notFound ? 'Player not found' : 'API unavailable · Editable');
           if (!silent) {
             showToast(notFound
-              ? `No Roblox account found for ID #${cleanId}`
+              ? `No Roblox player found for "${parsed.value}"`
               : 'Live API relay unreachable — edit fields manually in Data & API tab');
           }
           renderCard();
@@ -1851,6 +2141,15 @@
         c.closePath();
       }
 
+      function diamondPath(c, cx, cy, r) {
+        c.beginPath();
+        c.moveTo(cx, cy - r);
+        c.lineTo(cx + r, cy);
+        c.lineTo(cx, cy + r);
+        c.lineTo(cx - r, cy);
+        c.closePath();
+      }
+
       function clipAvatarShape(c, x, y, size, shape) {
         if (shape === 'circle') {
           c.beginPath();
@@ -1858,57 +2157,56 @@
           c.closePath();
         } else if (shape === 'hex') {
           hexPath(c, x + size / 2, y + size / 2, size / 2);
+        } else if (shape === 'diamond') {
+          diamondPath(c, x + size / 2, y + size / 2, size / 2);
         } else if (shape === 'rounded') {
           roundRectPath(c, x, y, size, size, size * 0.14);
         } else {
-          // squircle-like generous radius
           roundRectPath(c, x, y, size, size, size * 0.28);
         }
       }
 
       function drawFallbackAvatar(c, x, y, size, accent, surface) {
         const dark = isColorDark(surface);
-        c.fillStyle = dark ? rgba('#ffffff', 0.08) : rgba('#000000', 0.05);
+        c.fillStyle = dark ? rgba('#ffffff', 0.05) : rgba('#000000', 0.03);
         c.fillRect(x, y, size, size);
 
-        // Classic blocky Roblox-inspired silhouette
         const cx = x + size / 2;
         const headSize = size * 0.28;
-        const headY = y + size * 0.22;
+        const headY = y + size * 0.21;
 
-        c.fillStyle = rgba(accent, 0.85);
-        roundRectPath(c, cx - headSize / 2, headY, headSize, headSize, headSize * 0.24);
+        c.fillStyle = rgba(accent, 0.9);
+        roundRectPath(c, cx - headSize / 2, headY, headSize, headSize, headSize * 0.26);
         c.fill();
 
-        // Torso
         const torsoW = size * 0.44;
         const torsoH = size * 0.36;
         const torsoY = headY + headSize + size * 0.05;
-        c.fillStyle = rgba(accent, 0.65);
+        c.fillStyle = rgba(accent, 0.68);
         roundRectPath(c, cx - torsoW / 2, torsoY, torsoW, torsoH, size * 0.08);
         c.fill();
 
-        // Subtle face smile
         c.fillStyle = '#ffffff';
         c.beginPath();
-        c.arc(cx - headSize * 0.18, headY + headSize * 0.42, headSize * 0.06, 0, Math.PI * 2);
-        c.arc(cx + headSize * 0.18, headY + headSize * 0.42, headSize * 0.06, 0, Math.PI * 2);
+        c.arc(cx - headSize * 0.18, headY + headSize * 0.42, headSize * 0.065, 0, Math.PI * 2);
+        c.arc(cx + headSize * 0.18, headY + headSize * 0.42, headSize * 0.065, 0, Math.PI * 2);
         c.fill();
       }
 
-      function drawPattern(c, w, h, pattern, opacityPct, baseHex) {
+      function drawPattern(c, w, h, pattern, opacityPct, baseHex, scaleMult = 1.0) {
         if (pattern === 'none' || opacityPct <= 0) return;
         const alpha = (opacityPct / 100) * 0.85;
         const dark = isColorDark(baseHex);
         const ink = dark ? `rgba(255,255,255,${alpha})` : `rgba(20,24,22,${alpha})`;
         const hi = dark ? `rgba(255,255,255,${alpha * 0.45})` : `rgba(255,255,255,${alpha * 0.9})`;
+        const sc = Math.max(0.5, scaleMult || 1.0);
 
         c.save();
         if (pattern === 'studs') {
-          const step = 42;
-          const r = 10;
-          for (let y = 20; y < h + step; y += step) {
-            for (let x = 20; x < w + step; x += step) {
+          const step = 42 * sc;
+          const r = 10 * sc;
+          for (let y = 20 * sc; y < h + step; y += step) {
+            for (let x = 20 * sc; x < w + step; x += step) {
               c.beginPath();
               c.arc(x, y, r, 0, Math.PI * 2);
               c.strokeStyle = ink;
@@ -1916,14 +2214,14 @@
               c.stroke();
 
               c.beginPath();
-              c.arc(x - 1.5, y - 1.5, r * 0.68, Math.PI * 1.1, Math.PI * 1.85);
+              c.arc(x - 1.5 * sc, y - 1.5 * sc, r * 0.68, Math.PI * 1.1, Math.PI * 1.85);
               c.strokeStyle = hi;
               c.lineWidth = 1.4;
               c.stroke();
             }
           }
         } else if (pattern === 'grid') {
-          const step = 32;
+          const step = 32 * sc;
           c.strokeStyle = ink;
           c.lineWidth = 1;
           c.beginPath();
@@ -1937,17 +2235,17 @@
           }
           c.stroke();
         } else if (pattern === 'dots') {
-          const step = 24;
+          const step = 24 * sc;
           c.fillStyle = ink;
-          for (let y = 12; y < h; y += step) {
-            for (let x = 12; x < w; x += step) {
+          for (let y = 12 * sc; y < h; y += step) {
+            for (let x = 12 * sc; x < w; x += step) {
               c.beginPath();
-              c.arc(x, y, 2.2, 0, Math.PI * 2);
+              c.arc(x, y, 2.2 * sc, 0, Math.PI * 2);
               c.fill();
             }
           }
         } else if (pattern === 'diagonal') {
-          const step = 22;
+          const step = 22 * sc;
           c.strokeStyle = ink;
           c.lineWidth = 1.5;
           c.beginPath();
@@ -1959,31 +2257,66 @@
         } else if (pattern === 'rings') {
           c.strokeStyle = ink;
           c.lineWidth = 1.6;
-          for (let r = 60; r < Math.max(w, h) * 1.1; r += 58) {
+          for (let r = 60 * sc; r < Math.max(w, h) * 1.15; r += 56 * sc) {
             c.beginPath();
             c.arc(w * 0.86, h * 0.18, r, 0, Math.PI * 2);
+            c.stroke();
+          }
+        } else if (pattern === 'hex') {
+          const r = 22 * sc;
+          const dx = r * 1.5;
+          const dy = r * Math.sqrt(3);
+          c.strokeStyle = ink;
+          c.lineWidth = 1.2;
+          for (let col = -1; col * dx < w + r; col++) {
+            for (let row = -1; row * dy < h + r; row++) {
+              const cx = col * dx;
+              const cy = row * dy + (col % 2 !== 0 ? dy / 2 : 0);
+              hexPath(c, cx, cy, r * 0.88);
+              c.stroke();
+            }
+          }
+        } else if (pattern === 'waves') {
+          const stepY = 26 * sc;
+          const amp = 7 * sc;
+          const freq = 0.032 / sc;
+          c.strokeStyle = ink;
+          c.lineWidth = 1.4;
+          for (let y = 0; y < h + stepY; y += stepY) {
+            c.beginPath();
+            for (let x = 0; x <= w; x += 12) {
+              const wy = y + Math.sin(x * freq) * amp;
+              if (x === 0) c.moveTo(x, wy);
+              else c.lineTo(x, wy);
+            }
             c.stroke();
           }
         }
         c.restore();
       }
 
-      function drawBevelSurface(c, x, y, w, h, r, fill, bevelStrength, borderHex) {
+      function drawBevelSurface(c, x, y, w, h, r, fill, bevelStrength, borderHex, dropShadow = false) {
         c.save();
+        if (dropShadow) {
+          c.shadowColor = 'rgba(12, 16, 15, 0.16)';
+          c.shadowBlur = 24;
+          c.shadowOffsetY = 10;
+        }
         roundRectPath(c, x, y, w, h, r);
         c.fillStyle = fill;
         c.fill();
+        c.shadowColor = 'transparent';
+        c.shadowBlur = 0;
+        c.shadowOffsetY = 0;
 
         if (bevelStrength > 0) {
           const s = bevelStrength / 100;
           c.clip();
-          // Top bevel highlight
-          c.strokeStyle = `rgba(255,255,255,${0.55 * s})`;
+          c.strokeStyle = `rgba(255,255,255,${0.58 * s})`;
           c.lineWidth = 3 * s + 1;
           roundRectPath(c, x + 1, y + 1.5, w - 2, h - 2, Math.max(0, r - 1));
           c.stroke();
 
-          // Bottom bevel shade
           c.strokeStyle = `rgba(0,0,0,${0.18 * s})`;
           c.lineWidth = 3.5 * s + 1;
           roundRectPath(c, x + 1, y - 1.5, w - 2, h - 1, Math.max(0, r - 1));
@@ -2001,18 +2334,16 @@
         }
       }
 
-      function drawVerifiedBadge(c, cx, cy, r, accentHex) {
+      function drawVerifiedBadge(c, cx, cy, r) {
         c.save();
-        // Classic blue-or-accent verified rosette circle
         c.beginPath();
         c.arc(cx, cy, r, 0, Math.PI * 2);
         c.fillStyle = '#0066ff';
         c.fill();
-        c.strokeStyle = 'rgba(255,255,255,0.75)';
+        c.strokeStyle = 'rgba(255,255,255,0.8)';
         c.lineWidth = 1.6;
         c.stroke();
 
-        // Checkmark
         c.beginPath();
         c.moveTo(cx - r * 0.42, cy + r * 0.02);
         c.lineTo(cx - r * 0.1, cy + r * 0.34);
@@ -2044,6 +2375,23 @@
         c.restore();
       }
 
+      function drawCornerBrackets(c, x, y, w, h, accentHex) {
+        const len = 20;
+        c.save();
+        c.strokeStyle = rgba(accentHex, 0.72);
+        c.lineWidth = 3;
+        c.lineCap = 'round';
+        // TL
+        c.beginPath(); c.moveTo(x, y + len); c.lineTo(x, y); c.lineTo(x + len, y); c.stroke();
+        // TR
+        c.beginPath(); c.moveTo(x + w - len, y); c.lineTo(x + w, y); c.lineTo(x + w, y + len); c.stroke();
+        // BL
+        c.beginPath(); c.moveTo(x, y + h - len); c.lineTo(x, y + h); c.lineTo(x + len, y + h); c.stroke();
+        // BR
+        c.beginPath(); c.moveTo(x + w - len, y + h); c.lineTo(x + w, y + h); c.lineTo(x + w, y + h - len); c.stroke();
+        c.restore();
+      }
+
       function wrapTextLines(c, text, maxWidth, maxLines) {
         const clean = String(text || '').replace(/\s+/g, ' ').trim();
         if (!clean) return [];
@@ -2059,7 +2407,6 @@
             if (current) lines.push(current);
             current = words[i];
             if (lines.length === maxLines - 1) {
-              // Gather remaining and ellipsis if needed
               const rest = [current].concat(words.slice(i + 1)).join(' ');
               let clipped = rest;
               while (clipped.length > 3 && c.measureText(clipped + '…').width > maxWidth) {
@@ -2075,13 +2422,14 @@
       }
 
       function getLayoutDimensions(layout) {
-        if (layout === 'vertical') return { w: 640, h: 900 };
-        if (layout === 'compact') return { w: 860, h: 360 };
-        if (layout === 'banner') return { w: 960, h: 620 };
-        return { w: 960, h: 560 }; // classic
+        if (layout === 'vertical') return { w: 660, h: 940 };
+        if (layout === 'compact') return { w: 880, h: 370 };
+        if (layout === 'banner') return { w: 980, h: 640 };
+        if (layout === 'tcg') return { w: 680, h: 960 };
+        return { w: 980, h: 580 }; // classic
       }
 
-      // --- Core Card Renderer (Used for both Live Preview & Export) ---
+      // --- Core Card Renderer ---
       function renderCardToCanvas(targetCanvas, scaleMultiplier) {
         const s = state.style;
         const p = state.profile;
@@ -2095,8 +2443,6 @@
         const g = targetCanvas.getContext('2d');
         g.save();
         g.scale(scaleMultiplier, scaleMultiplier);
-
-        // Clear transparent outside rounded corners
         g.clearRect(0, 0, W, H);
 
         // Clip outer rounded card
@@ -2112,11 +2458,20 @@
           g.fillStyle = s.bg2;
           g.fillRect(0, 0, W, H);
           g.fillStyle = s.bg1;
-          if (s.layout === 'vertical' || s.layout === 'banner') {
+          if (s.layout === 'vertical' || s.layout === 'banner' || s.layout === 'tcg') {
             g.fillRect(0, 0, W, H * 0.34);
           } else {
             g.fillRect(0, 0, W * 0.34, H);
           }
+        } else if (s.bgMode === 'radial') {
+          g.fillStyle = s.bg1;
+          g.fillRect(0, 0, W, H);
+          const rg = g.createRadialGradient(W * 0.25, H * 0.22, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+          rg.addColorStop(0, rgba(s.accent, 0.34));
+          rg.addColorStop(0.55, s.bg2);
+          rg.addColorStop(1, s.bg1);
+          g.fillStyle = rg;
+          g.fillRect(0, 0, W, H);
         } else {
           const rad = (s.gradAngle * Math.PI) / 180;
           const cx = W / 2;
@@ -2134,7 +2489,7 @@
           g.fillRect(0, 0, W, H);
         }
 
-        // Custom banner image (if uploaded)
+        // Custom banner image
         if (state.customBannerImg) {
           g.save();
           const img = state.customBannerImg;
@@ -2148,7 +2503,7 @@
             g.clip();
             g.drawImage(img, (W - dw) / 2, (bh - dh) / 2, dw, dh);
           } else {
-            g.globalAlpha = 0.24;
+            g.globalAlpha = 0.26;
             const scale = Math.max(W / img.width, H / img.height);
             const dw = img.width * scale;
             const dh = img.height * scale;
@@ -2158,23 +2513,67 @@
         }
 
         // 2. Surface Pattern
-        drawPattern(g, W, H, s.pattern, s.patternOpacity, s.bg1);
+        drawPattern(g, W, H, s.pattern, s.patternOpacity, s.bg1, s.patternScale);
 
-        // 3. Layout-specific Composition
+        // 3. Shared Helpers for Card Interior
         const fontMain = `'${s.font}', 'Plus Jakarta Sans', sans-serif`;
         const fontMono = `'JetBrains Mono', monospace`;
         const darkSurface = isColorDark(s.surface);
-        const subtleBorder = darkSurface ? 'rgba(255,255,255,0.12)' : 'rgba(24,28,26,0.11)';
+        const subtleBorder = darkSurface ? 'rgba(255,255,255,0.13)' : 'rgba(24,28,26,0.11)';
         const activeAvatar = state.customAvatarImg || state.avatarImg;
         const joinInfo = formatJoinDate(p.created);
+        const nameScaleFactor = (s.nameScale || 100) / 100;
+
+        const STATUS_COLORS = {
+          online: '#00b4d8',
+          ingame: '#2ecc71',
+          studio: '#f39c12',
+          offline: '#8a949e'
+        };
 
         function drawAvatarBlock(ax, ay, aSize) {
-          // Avatar bevelled backing
           g.save();
+          if (s.showAvatarShadow) {
+            g.shadowColor = 'rgba(0, 0, 0, 0.18)';
+            g.shadowBlur = 16;
+            g.shadowOffsetY = 6;
+          }
           clipAvatarShape(g, ax, ay, aSize, s.avatarShape);
-          g.fillStyle = darkSurface ? rgba('#ffffff', 0.07) : rgba(s.accent, 0.08);
+          g.fillStyle = s.surface;
           g.fill();
+          g.shadowColor = 'transparent';
+          g.shadowBlur = 0;
+          g.shadowOffsetY = 0;
+
           g.clip();
+
+          // Avatar backdrop
+          if (s.avatarBg === 'gradient') {
+            const ag = g.createLinearGradient(ax, ay, ax + aSize, ay + aSize);
+            ag.addColorStop(0, rgba(s.accent, 0.35));
+            ag.addColorStop(1, rgba(s.bg2, 0.7));
+            g.fillStyle = ag;
+            g.fillRect(ax, ay, aSize, aSize);
+          } else if (s.avatarBg === 'studs') {
+            g.fillStyle = darkSurface ? rgba('#ffffff', 0.06) : rgba(s.accent, 0.08);
+            g.fillRect(ax, ay, aSize, aSize);
+            drawPattern(g, ax + aSize, ay + aSize, 'studs', 20, s.surface, 0.75);
+          } else if (s.avatarBg === 'tint') {
+            g.fillStyle = darkSurface ? rgba('#ffffff', 0.07) : rgba(s.accent, 0.09);
+            g.fillRect(ax, ay, aSize, aSize);
+          } else {
+            // spotlight
+            g.fillStyle = darkSurface ? rgba('#000000', 0.25) : rgba(s.accent, 0.07);
+            g.fillRect(ax, ay, aSize, aSize);
+            const sg = g.createRadialGradient(
+              ax + aSize / 2, ay + aSize * 0.44, aSize * 0.05,
+              ax + aSize / 2, ay + aSize / 2, aSize * 0.62
+            );
+            sg.addColorStop(0, rgba(s.accent, 0.28));
+            sg.addColorStop(1, 'rgba(0,0,0,0)');
+            g.fillStyle = sg;
+            g.fillRect(ax, ay, aSize, aSize);
+          }
 
           if (activeAvatar) {
             const scale = Math.max(aSize / activeAvatar.width, aSize / activeAvatar.height);
@@ -2194,20 +2593,56 @@
             g.stroke();
             g.restore();
           }
+
+          // Presence status indicator
+          if (s.presenceStatus && s.presenceStatus !== 'none' && STATUS_COLORS[s.presenceStatus]) {
+            const dotR = Math.max(9, aSize * 0.075);
+            const dx = ax + aSize - dotR * 1.4;
+            const dy = ay + aSize - dotR * 1.4;
+            g.save();
+            g.beginPath();
+            g.arc(dx, dy, dotR + 3.5, 0, Math.PI * 2);
+            g.fillStyle = s.surface;
+            g.fill();
+
+            g.beginPath();
+            g.arc(dx, dy, dotR, 0, Math.PI * 2);
+            g.fillStyle = STATUS_COLORS[s.presenceStatus];
+            g.fill();
+            g.restore();
+          }
         }
 
-        function drawPill(px, py, text, bgHex, txtHex, mono = false) {
+        function drawPill(px, py, text, bgHex, txtHex, mono = false, ph = 29) {
           g.save();
-          g.font = `700 14px ${mono ? fontMono : fontMain}`;
+          g.font = `700 13px ${mono ? fontMono : fontMain}`;
           const tw = g.measureText(text).width;
-          const pw = tw + 22;
-          const ph = 30;
-          drawBevelSurface(g, px, py, pw, ph, 15, bgHex, s.bevel * 0.5, rgba(txtHex, 0.14));
+          const pw = tw + 20;
+          drawBevelSurface(g, px, py, pw, ph, ph / 2, bgHex, s.bevel * 0.45, rgba(txtHex, 0.16));
           g.fillStyle = txtHex;
           g.textBaseline = 'middle';
-          g.fillText(text, px + 11, py + ph / 2 + 0.5);
+          g.fillText(text, px + 10, py + ph / 2 + 0.5);
           g.restore();
           return pw;
+        }
+
+        function collectMetaPills() {
+          const list = [];
+          if (s.showUserId) list.push({ t: `ID #${p.id}`, bg: rgba(s.accent, 0.14), fg: s.accent, m: true });
+          if (s.showVeteran && joinInfo.tier) list.push({ t: joinInfo.tier, bg: rgba(s.text, 0.07), fg: s.text, m: false });
+          if (s.showGroup && p.primaryGroup) {
+            const grp = p.primaryGroup.length > 18 ? p.primaryGroup.slice(0, 17) + '…' : p.primaryGroup;
+            list.push({ t: grp, bg: rgba(s.text, 0.07), fg: s.text, m: false });
+          }
+          if (s.customTag.trim()) {
+            s.customTag.split(',').map(x => x.trim()).filter(Boolean).slice(0, 3).forEach(tag => {
+              list.push({ t: tag.slice(0, 18), bg: s.accent, fg: '#ffffff', m: false });
+            });
+          }
+          if (s.featuredGame.trim()) {
+            list.push({ t: s.featuredGame.trim(), bg: rgba(s.accent, 0.16), fg: s.accent, m: false });
+          }
+          return list;
         }
 
         function drawStatTiles(sx, sy, sw, sh) {
@@ -2218,42 +2653,97 @@
           ];
           const gap = 12;
           const tileW = (sw - gap * 2) / 3;
-          const tileFill = darkSurface ? rgba('#ffffff', 0.05) : rgba('#000000', 0.035);
+
+          if (s.statStyle === 'minimal') {
+            stats.forEach((st, idx) => {
+              const tx = sx + idx * (tileW + gap);
+              if (idx > 0) {
+                g.fillStyle = subtleBorder;
+                g.fillRect(tx - gap / 2, sy + 10, 1.5, sh - 20);
+              }
+              g.fillStyle = s.text;
+              g.font = `800 ${sh > 72 ? 26 : 22}px ${fontMain}`;
+              g.textBaseline = 'top';
+              g.fillText(formatNumber(st.val), tx + 8, sy + (sh > 72 ? 12 : 8));
+              g.fillStyle = s.muted;
+              g.font = `700 11px ${fontMono}`;
+              g.fillText(st.label, tx + 8, sy + sh - 20);
+            });
+            return;
+          }
+
+          let tileFill = darkSurface ? rgba('#ffffff', 0.055) : rgba('#000000', 0.035);
+          let tileBorder = subtleBorder;
+          let bevelAmt = s.bevel * 0.45;
+          if (s.statStyle === 'outline') {
+            tileFill = 'transparent';
+            tileBorder = rgba(s.accent, 0.4);
+            bevelAmt = 0;
+          } else if (s.statStyle === 'accent') {
+            tileFill = rgba(s.accent, darkSurface ? 0.18 : 0.1);
+            tileBorder = rgba(s.accent, 0.28);
+          }
 
           stats.forEach((st, idx) => {
             const tx = sx + idx * (tileW + gap);
-            drawBevelSurface(g, tx, sy, tileW, sh, 14, tileFill, s.bevel * 0.45, subtleBorder);
+            drawBevelSurface(g, tx, sy, tileW, sh, 14, tileFill, bevelAmt, tileBorder);
 
             g.fillStyle = s.text;
             g.font = `800 ${sh > 72 ? 25 : 21}px ${fontMain}`;
             g.textBaseline = 'top';
-            g.fillText(formatNumber(st.val), tx + 16, sy + (sh > 72 ? 15 : 11));
+            g.fillText(formatNumber(st.val), tx + 16, sy + (sh > 72 ? 14 : 10));
 
-            g.fillStyle = s.muted;
+            g.fillStyle = s.statStyle === 'accent' ? s.accent : s.muted;
             g.font = `700 11px ${fontMono}`;
-            g.fillText(st.label, tx + 16, sy + sh - 22);
+            g.fillText(st.label, tx + 16, sy + sh - 21);
           });
         }
 
+        // --- LAYOUT 1: HORIZONTAL CLASSIC ---
         if (s.layout === 'classic') {
-          const pad = 34;
+          const pad = 32;
           const cardX = pad;
           const cardY = pad;
           const cardW = W - pad * 2;
           const cardH = H - pad * 2;
+          const innerR = Math.max(10, s.radius - 4);
 
-          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, innerR, s.surface, s.bevel, subtleBorder, s.showCardShadow);
 
-          // Left column: Avatar + ID + Barcode
-          const avSize = 212;
+          // Optional top accent bar inside inner card
+          let topOffset = 0;
+          if (s.showHeaderBar) {
+            topOffset = 38;
+            g.save();
+            roundRectPath(g, cardX, cardY, cardW, innerR * 2, innerR);
+            g.clip();
+            g.fillStyle = rgba(s.accent, darkSurface ? 0.22 : 0.11);
+            g.fillRect(cardX, cardY, cardW, topOffset);
+            g.restore();
+
+            g.fillStyle = s.accent;
+            g.font = `700 11px ${fontMono}`;
+            g.textBaseline = 'middle';
+            g.fillText((s.cardHeaderLabel || 'ROBLOX PLAYER PASS').toUpperCase(), cardX + 34, cardY + topOffset / 2);
+
+            if (s.showJoinDate && s.showAge && joinInfo.age) {
+              g.textAlign = 'right';
+              g.fillStyle = s.muted;
+              g.fillText(`${joinInfo.age} ON ROBLOX`, cardX + cardW - 34, cardY + topOffset / 2);
+              g.textAlign = 'left';
+            }
+          }
+
+          // Left column
+          const avSize = 204;
           const avX = cardX + 34;
-          const avY = cardY + 36;
+          const avY = cardY + topOffset + 28;
           drawAvatarBlock(avX, avY, avSize);
 
-          let leftY = avY + avSize + 20;
+          let leftY = avY + avSize + 18;
           if (s.showUserId) {
             drawPill(avX, leftY, `ID #${p.id}`, rgba(s.accent, 0.14), s.accent, true);
-            leftY += 42;
+            leftY += 38;
           }
           if (s.showJoinDate) {
             g.fillStyle = s.muted;
@@ -2261,28 +2751,28 @@
             g.textBaseline = 'top';
             g.fillText(`Joined ${joinInfo.label}`, avX + 2, leftY);
             leftY += 20;
-            if (s.showAge && joinInfo.age) {
-              g.fillStyle = s.accent;
-              g.font = `700 12px ${fontMono}`;
-              g.fillText(`${joinInfo.age} on Roblox`, avX + 2, leftY);
-              leftY += 22;
-            }
+          }
+          if (s.showPastNames && p.pastUsernames && p.pastUsernames.length > 0) {
+            g.fillStyle = rgba(s.muted, 0.85);
+            g.font = `500 11.5px ${fontMono}`;
+            const aka = `aka ${p.pastUsernames.slice(0, 2).join(', ')}`;
+            g.fillText(aka.length > 26 ? aka.slice(0, 25) + '…' : aka, avX + 2, leftY);
           }
           if (s.showBarcode) {
-            drawBarcode(g, avX + 2, cardY + cardH - 54, avSize - 4, 24, p.id, rgba(s.text, 0.25));
+            drawBarcode(g, avX + 2, cardY + cardH - 44, avSize - 4, 20, p.id, rgba(s.text, 0.25));
           }
 
-          // Right column: Name, Handle, Tags, Bio, Stats
-          const rx = avX + avSize + 38;
+          // Right column
+          const rx = avX + avSize + 36;
           const rw = cardX + cardW - rx - 34;
-          let ry = cardY + 36;
+          let ry = cardY + topOffset + 28;
 
-          // Display Name + Verified
+          const nameSize = Math.round(37 * nameScaleFactor);
           g.fillStyle = s.text;
-          g.font = `800 38px ${fontMain}`;
+          g.font = `800 ${nameSize}px ${fontMain}`;
           g.textBaseline = 'top';
           let dispName = p.displayName || p.name || 'Roblox';
-          const maxNameW = rw - (s.showVerified && p.hasVerifiedBadge ? 42 : 0);
+          const maxNameW = rw - (s.showVerified && p.hasVerifiedBadge ? 40 : 0);
           while (dispName.length > 3 && g.measureText(dispName).width > maxNameW) {
             dispName = dispName.slice(0, -1);
           }
@@ -2291,160 +2781,164 @@
 
           if (s.showVerified && p.hasVerifiedBadge) {
             const nw = g.measureText(dispName).width;
-            drawVerifiedBadge(g, rx + nw + 22, ry + 21, 13, s.accent);
+            drawVerifiedBadge(g, rx + nw + 20, ry + nameSize * 0.54, 13);
           }
-          ry += 46;
+          ry += nameSize + 8;
 
-          // @Username + Custom Tag + Primary Group pills
-          let pillX = rx;
           if (s.showUsername) {
             g.fillStyle = s.muted;
-            g.font = `600 18px ${fontMono}`;
-            const handle = `@${p.name}`;
-            g.fillText(handle, pillX, ry + 4);
-            pillX += g.measureText(handle).width + 14;
+            g.font = `600 17px ${fontMono}`;
+            g.fillText(`@${p.name}`, rx, ry);
+            ry += 28;
           }
-          if (s.customTag.trim()) {
-            const pw = drawPill(pillX, ry - 1, s.customTag.trim(), s.accent, '#ffffff', false);
-            pillX += pw + 10;
-          }
-          if (s.showGroup && p.primaryGroup) {
-            const grpLabel = p.primaryGroup.length > 18 ? p.primaryGroup.slice(0, 17) + '…' : p.primaryGroup;
-            if (pillX + 120 < rx + rw) {
-              drawPill(pillX, ry - 1, grpLabel, rgba(s.text, 0.08), s.text, false);
-            }
-          }
-          ry += 48;
 
-          // Divider
+          // Wrapping pills row
+          const pills = collectMetaPills().filter(x => !x.t.startsWith('ID #'));
+          if (pills.length) {
+            let px = rx;
+            pills.forEach(item => {
+              g.font = `700 13px ${item.m ? fontMono : fontMain}`;
+              const estW = g.measureText(item.t).width + 20;
+              if (px + estW > rx + rw) {
+                px = rx;
+                ry += 35;
+              }
+              px += drawPill(px, ry, item.t, item.bg, item.fg, item.m) + 8;
+            });
+            ry += 40;
+          } else {
+            ry += 10;
+          }
+
           g.fillStyle = subtleBorder;
           g.fillRect(rx, ry, rw, 1.5);
-          ry += 20;
+          ry += 16;
 
-          // Bio
           if (s.showBio) {
             g.fillStyle = s.muted;
-            g.font = `500 16px ${fontMain}`;
+            g.font = `500 15.5px ${fontMain}`;
             const bioText = (p.description || '').trim() || 'No bio set on this Roblox profile.';
-            const lines = wrapTextLines(g, bioText, rw, 4);
-            lines.forEach((line, i) => {
-              g.fillText(line, rx, ry + i * 24);
-            });
-            ry += Math.max(lines.length * 24, 48) + 22;
+            const lines = wrapTextLines(g, bioText, rw, 3);
+            lines.forEach((line, i) => g.fillText(line, rx, ry + i * 23));
           }
 
-          // Stats anchored near bottom of inner panel
           if (s.showStats) {
-            const statH = 82;
-            const statY = cardY + cardH - statH - 30;
-            drawStatTiles(rx, statY, rw, statH);
+            drawStatTiles(rx, cardY + cardH - 106, rw, 78);
           }
+          if (s.showBrackets) {
+            drawCornerBrackets(g, cardX + 14, cardY + 14, cardW - 28, cardH - 28, s.accent);
+          }
+
+        // --- LAYOUT 2: VERTICAL COLLECTOR ---
         } else if (s.layout === 'vertical') {
           const pad = 32;
           const cardX = pad;
           const cardY = pad;
           const cardW = W - pad * 2;
           const cardH = H - pad * 2;
+          const innerR = Math.max(10, s.radius - 4);
 
-          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, innerR, s.surface, s.bevel, subtleBorder, s.showCardShadow);
 
-          // Top Accent Header Band inside card
           g.save();
-          roundRectPath(g, cardX, cardY, cardW, 170, Math.max(10, s.radius - 4));
+          roundRectPath(g, cardX, cardY, cardW, 178, innerR);
           g.clip();
           g.fillStyle = rgba(s.accent, 0.16);
-          g.fillRect(cardX, cardY, cardW, 170);
+          g.fillRect(cardX, cardY, cardW, 178);
           g.restore();
 
-          // Centered Avatar
-          const avSize = 200;
+          if (s.showHeaderBar) {
+            g.fillStyle = s.accent;
+            g.font = `700 11px ${fontMono}`;
+            g.textAlign = 'center';
+            g.textBaseline = 'top';
+            g.fillText((s.cardHeaderLabel || 'ROBLOX PLAYER PASS').toUpperCase(), W / 2, cardY + 20);
+            g.textAlign = 'left';
+          }
+
+          const avSize = 196;
           const avX = W / 2 - avSize / 2;
           const avY = cardY + 62;
           drawAvatarBlock(avX, avY, avSize);
 
-          let cy = avY + avSize + 26;
-
-          // Display Name centered
+          let cy = avY + avSize + 24;
+          const nameSize = Math.round(36 * nameScaleFactor);
           g.fillStyle = s.text;
-          g.font = `800 36px ${fontMain}`;
+          g.font = `800 ${nameSize}px ${fontMain}`;
           g.textAlign = 'center';
           g.textBaseline = 'top';
           const dName = p.displayName || p.name;
           g.fillText(dName, W / 2 - (s.showVerified && p.hasVerifiedBadge ? 14 : 0), cy);
           if (s.showVerified && p.hasVerifiedBadge) {
             const nw = g.measureText(dName).width;
-            drawVerifiedBadge(g, W / 2 + nw / 2 + 6, cy + 20, 12, s.accent);
+            drawVerifiedBadge(g, W / 2 + nw / 2 + 6, cy + nameSize * 0.54, 12);
           }
-          cy += 44;
+          cy += nameSize + 8;
 
           if (s.showUsername) {
             g.fillStyle = s.muted;
             g.font = `600 17px ${fontMono}`;
             g.fillText(`@${p.name}`, W / 2, cy);
-            cy += 34;
+            cy += 32;
           }
 
-          // Centered pills row
           g.textAlign = 'left';
-          const pills = [];
-          if (s.showUserId) pills.push({ t: `ID #${p.id}`, bg: rgba(s.accent, 0.14), fg: s.accent, m: true });
-          if (s.customTag.trim()) pills.push({ t: s.customTag.trim(), bg: s.accent, fg: '#ffffff', m: false });
-          if (s.showGroup && p.primaryGroup) pills.push({ t: p.primaryGroup.slice(0, 18), bg: rgba(s.text, 0.08), fg: s.text, m: false });
-
+          const pills = collectMetaPills().slice(0, 4);
           if (pills.length) {
             let totalW = 0;
             const widths = pills.map(item => {
-              g.font = `700 14px ${item.m ? fontMono : fontMain}`;
-              const w = g.measureText(item.t).width + 22;
+              g.font = `700 13px ${item.m ? fontMono : fontMain}`;
+              const w = g.measureText(item.t).width + 20;
               totalW += w;
               return w;
             });
-            totalW += (pills.length - 1) * 10;
-            let px = W / 2 - totalW / 2;
-            pills.forEach((item, i) => {
-              drawPill(px, cy, item.t, item.bg, item.fg, item.m);
-              px += widths[i] + 10;
-            });
-            cy += 46;
+            totalW += (pills.length - 1) * 8;
+            if (totalW <= cardW - 60) {
+              let px = W / 2 - totalW / 2;
+              pills.forEach((item, i) => {
+                drawPill(px, cy, item.t, item.bg, item.fg, item.m);
+                px += widths[i] + 8;
+              });
+              cy += 44;
+            }
           }
 
-          // Bio centered
-          const innerPad = 42;
+          const innerPad = 40;
           if (s.showBio) {
             g.fillStyle = s.muted;
-            g.font = `500 16px ${fontMain}`;
+            g.font = `500 15.5px ${fontMain}`;
             g.textAlign = 'center';
             const lines = wrapTextLines(g, (p.description || '').trim() || 'No bio set on this Roblox profile.', cardW - innerPad * 2, 4);
-            lines.forEach((line, i) => {
-              g.fillText(line, W / 2, cy + i * 24);
-            });
-            cy += Math.max(lines.length * 24, 32) + 22;
+            lines.forEach((line, i) => g.fillText(line, W / 2, cy + i * 23));
             g.textAlign = 'left';
           }
 
-          // Stats
           if (s.showStats) {
-            drawStatTiles(cardX + innerPad, cardY + cardH - 186, cardW - innerPad * 2, 82);
+            drawStatTiles(cardX + innerPad, cardY + cardH - 182, cardW - innerPad * 2, 80);
           }
 
-          // Footer row inside card
-          const footY = cardY + cardH - 74;
+          const footY = cardY + cardH - 70;
           if (s.showJoinDate) {
             g.fillStyle = s.muted;
-            g.font = `600 14px ${fontMain}`;
+            g.font = `600 13.5px ${fontMain}`;
             g.textBaseline = 'top';
-            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, cardX + innerPad, footY + 6);
+            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, cardX + innerPad, footY + 4);
           }
           if (s.showBarcode) {
-            drawBarcode(g, cardX + cardW - innerPad - 150, footY + 2, 150, 24, p.id, rgba(s.text, 0.28));
+            drawBarcode(g, cardX + cardW - innerPad - 144, footY, 144, 22, p.id, rgba(s.text, 0.28));
           }
+          if (s.showBrackets) {
+            drawCornerBrackets(g, cardX + 14, cardY + 14, cardW - 28, cardH - 28, s.accent);
+          }
+
+        // --- LAYOUT 3: COMPACT PASS ---
         } else if (s.layout === 'compact') {
           const pad = 24;
           const cardX = pad;
           const cardY = pad;
           const cardW = W - pad * 2;
           const cardH = H - pad * 2;
-          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder, s.showCardShadow);
 
           const avSize = 180;
           const avX = cardX + 30;
@@ -2453,60 +2947,63 @@
 
           const rx = avX + avSize + 30;
           const rw = cardX + cardW - rx - 30;
-          let ry = cardY + 32;
+          let ry = cardY + 30;
 
+          const nameSize = Math.round(33 * nameScaleFactor);
           g.fillStyle = s.text;
-          g.font = `800 34px ${fontMain}`;
+          g.font = `800 ${nameSize}px ${fontMain}`;
           g.textBaseline = 'top';
           g.fillText(p.displayName || p.name, rx, ry);
           if (s.showVerified && p.hasVerifiedBadge) {
             const nw = g.measureText(p.displayName || p.name).width;
-            drawVerifiedBadge(g, rx + nw + 20, ry + 18, 12, s.accent);
+            drawVerifiedBadge(g, rx + nw + 20, ry + nameSize * 0.54, 12);
           }
-          ry += 42;
+          ry += nameSize + 8;
 
           let px = rx;
           if (s.showUsername) {
             g.fillStyle = s.muted;
             g.font = `600 16px ${fontMono}`;
             g.fillText(`@${p.name}`, px, ry + 4);
-            px += g.measureText(`@${p.name}`).width + 14;
+            px += g.measureText(`@${p.name}`).width + 12;
           }
-          if (s.showUserId) {
-            px += drawPill(px, ry - 2, `#${p.id}`, rgba(s.accent, 0.14), s.accent, true) + 8;
-          }
-          if (s.customTag.trim()) {
-            drawPill(px, ry - 2, s.customTag.trim(), s.accent, '#ffffff', false);
-          }
-          ry += 46;
+          const pills = collectMetaPills().slice(0, 2);
+          pills.forEach(item => {
+            g.font = `700 13px ${item.m ? fontMono : fontMain}`;
+            const w = g.measureText(item.t).width + 20;
+            if (px + w <= rx + rw) {
+              px += drawPill(px, ry - 2, item.t, item.bg, item.fg, item.m) + 8;
+            }
+          });
+          ry += 44;
 
           if (s.showStats) {
             drawStatTiles(rx, ry, rw, 70);
-            ry += 86;
           }
 
           if (s.showJoinDate) {
             g.fillStyle = s.muted;
             g.font = `600 13px ${fontMain}`;
-            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, rx, cardY + cardH - 38);
+            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, rx, cardY + cardH - 36);
           }
           if (s.showBarcode) {
-            drawBarcode(g, cardX + cardW - 170, cardY + cardH - 42, 140, 20, p.id, rgba(s.text, 0.25));
+            drawBarcode(g, cardX + cardW - 168, cardY + cardH - 40, 138, 19, p.id, rgba(s.text, 0.25));
           }
-        } else {
-          // Banner Header Layout
+
+        // --- LAYOUT 4: BANNER HEADER ---
+        } else if (s.layout === 'banner') {
           const pad = 28;
           const cardX = pad;
           const cardY = pad;
           const cardW = W - pad * 2;
           const cardH = H - pad * 2;
+          const innerR = Math.max(10, s.radius - 4);
 
-          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, innerR, s.surface, s.bevel, subtleBorder, s.showCardShadow);
 
-          // Top Banner Strip
-          const bannerH = 162;
+          const bannerH = 166;
           g.save();
-          roundRectPath(g, cardX, cardY, cardW, bannerH, Math.max(10, s.radius - 4));
+          roundRectPath(g, cardX, cardY, cardW, bannerH, innerR);
           g.clip();
           const bGrad = g.createLinearGradient(cardX, cardY, cardX + cardW, cardY + bannerH);
           bGrad.addColorStop(0, s.accent);
@@ -2520,54 +3017,61 @@
             const dh = img.height * scale;
             g.drawImage(img, cardX + (cardW - dw) / 2, cardY + (bannerH - dh) / 2, dw, dh);
           } else {
-            drawPattern(g, cardW, bannerH, s.pattern, Math.max(14, s.patternOpacity), s.accent);
+            drawPattern(g, cardW, bannerH, s.pattern, Math.max(14, s.patternOpacity), s.accent, s.patternScale);
           }
           g.restore();
 
-          // Overlapping Avatar
-          const avSize = 166;
+          if (s.showHeaderBar) {
+            g.fillStyle = 'rgba(255,255,255,0.85)';
+            g.font = `700 11px ${fontMono}`;
+            g.textAlign = 'right';
+            g.textBaseline = 'top';
+            g.fillText((s.cardHeaderLabel || 'ROBLOX PLAYER PASS').toUpperCase(), cardX + cardW - 24, cardY + 18);
+            g.textAlign = 'left';
+          }
+
+          const avSize = 168;
           const avX = cardX + 36;
           const avY = cardY + bannerH - 88;
           drawAvatarBlock(avX, avY, avSize);
 
-          // Name beside avatar
           const nx = avX + avSize + 26;
-          let ny = cardY + bannerH + 16;
+          const ny = cardY + bannerH + 16;
+          const nameSize = Math.round(34 * nameScaleFactor);
           g.fillStyle = s.text;
-          g.font = `800 34px ${fontMain}`;
+          g.font = `800 ${nameSize}px ${fontMain}`;
           g.textBaseline = 'top';
           g.fillText(p.displayName || p.name, nx, ny);
           if (s.showVerified && p.hasVerifiedBadge) {
             const nw = g.measureText(p.displayName || p.name).width;
-            drawVerifiedBadge(g, nx + nw + 20, ny + 18, 12, s.accent);
+            drawVerifiedBadge(g, nx + nw + 20, ny + nameSize * 0.54, 12);
           }
 
           let subX = nx;
-          const subY = ny + 42;
+          const subY = ny + nameSize + 8;
           if (s.showUsername) {
             g.fillStyle = s.muted;
             g.font = `600 16px ${fontMono}`;
             g.fillText(`@${p.name}`, subX, subY + 4);
-            subX += g.measureText(`@${p.name}`).width + 14;
+            subX += g.measureText(`@${p.name}`).width + 12;
           }
-          if (s.showUserId) {
-            subX += drawPill(subX, subY - 2, `ID #${p.id}`, rgba(s.accent, 0.14), s.accent, true) + 8;
-          }
-          if (s.customTag.trim()) {
-            drawPill(subX, subY - 2, s.customTag.trim(), s.accent, '#ffffff', false);
-          }
+          collectMetaPills().slice(0, 3).forEach(item => {
+            g.font = `700 13px ${item.m ? fontMono : fontMain}`;
+            const w = g.measureText(item.t).width + 20;
+            if (subX + w <= cardX + cardW - 32) {
+              subX += drawPill(subX, subY - 2, item.t, item.bg, item.fg, item.m) + 8;
+            }
+          });
 
-          // Bio + Stats below
           const bodyX = cardX + 36;
           const bodyW = cardW - 72;
-          let bodyY = avY + avSize + 24;
+          const bodyY = avY + avSize + 24;
 
           if (s.showBio) {
             g.fillStyle = s.muted;
             g.font = `500 15.5px ${fontMain}`;
             const lines = wrapTextLines(g, (p.description || '').trim() || 'No bio set on this Roblox profile.', bodyW, 2);
             lines.forEach((line, i) => g.fillText(line, bodyX, bodyY + i * 22));
-            bodyY += Math.max(lines.length * 22, 26) + 18;
           }
 
           if (s.showStats) {
@@ -2577,11 +3081,122 @@
           if (s.showJoinDate) {
             g.fillStyle = s.muted;
             g.font = `600 13px ${fontMain}`;
-            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}${s.showGroup && p.primaryGroup ? ' · ' + p.primaryGroup : ''}`, bodyX, cardY + cardH - 40);
+            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, bodyX, cardY + cardH - 38);
           }
           if (s.showBarcode) {
-            drawBarcode(g, cardX + cardW - 180, cardY + cardH - 44, 144, 20, p.id, rgba(s.text, 0.25));
+            drawBarcode(g, cardX + cardW - 180, cardY + cardH - 42, 144, 20, p.id, rgba(s.text, 0.25));
           }
+
+        // --- LAYOUT 5: COLLECTOR TCG ---
+        } else {
+          const pad = 28;
+          const cardX = pad;
+          const cardY = pad;
+          const cardW = W - pad * 2;
+          const cardH = H - pad * 2;
+          const innerR = Math.max(12, s.radius - 4);
+
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, innerR, s.surface, s.bevel, rgba(s.accent, 0.45), s.showCardShadow);
+
+          // Top TCG Title Strip
+          const hdrY = cardY + 22;
+          const hdrX = cardX + 28;
+          const hdrW = cardW - 56;
+          const nameSize = Math.round(30 * nameScaleFactor);
+          g.fillStyle = s.text;
+          g.font = `800 ${nameSize}px ${fontMain}`;
+          g.textBaseline = 'top';
+          g.fillText(p.displayName || p.name, hdrX, hdrY);
+          if (s.showVerified && p.hasVerifiedBadge) {
+            const nw = g.measureText(p.displayName || p.name).width;
+            drawVerifiedBadge(g, hdrX + nw + 18, hdrY + nameSize * 0.52, 11);
+          }
+          if (s.showUserId) {
+            g.textAlign = 'right';
+            g.fillStyle = s.accent;
+            g.font = `800 18px ${fontMono}`;
+            g.fillText(`#${p.id}`, hdrX + hdrW, hdrY + 6);
+            g.textAlign = 'left';
+          }
+
+          // Framed Art Window
+          const artX = cardX + 28;
+          const artY = hdrY + nameSize + 16;
+          const artW = cardW - 56;
+          const artH = 340;
+          drawBevelSurface(g, artX, artY, artW, artH, 16, rgba(s.accent, 0.1), s.bevel * 0.5, rgba(s.accent, 0.3));
+
+          g.save();
+          roundRectPath(g, artX + 4, artY + 4, artW - 8, artH - 8, 13);
+          g.clip();
+          const artGrad = g.createLinearGradient(artX, artY, artX + artW, artY + artH);
+          artGrad.addColorStop(0, s.bg1);
+          artGrad.addColorStop(1, s.bg2);
+          g.fillStyle = artGrad;
+          g.fillRect(artX, artY, artW, artH);
+          drawPattern(g, artX + artW, artY + artH, s.pattern, Math.max(12, s.patternOpacity), s.bg1, s.patternScale);
+          g.restore();
+
+          // Avatar inside Art Window
+          const avSize = 256;
+          drawAvatarBlock(artX + (artW - avSize) / 2, artY + (artH - avSize) / 2, avSize);
+
+          // Sub-bar under art window
+          let cy = artY + artH + 18;
+          if (s.showUsername) {
+            g.fillStyle = s.muted;
+            g.font = `700 15px ${fontMono}`;
+            g.fillText(`@${p.name}`, artX, cy + 4);
+          }
+          const pills = collectMetaPills().filter(x => !x.t.startsWith('ID #')).slice(0, 2);
+          let px = artX + artW;
+          for (let i = pills.length - 1; i >= 0; i--) {
+            const item = pills[i];
+            g.font = `700 13px ${item.m ? fontMono : fontMain}`;
+            const pw = g.measureText(item.t).width + 20;
+            px -= pw;
+            drawPill(px, cy - 2, item.t, item.bg, item.fg, item.m);
+            px -= 8;
+          }
+          cy += 42;
+
+          // Lore / Bio Box
+          if (s.showBio) {
+            const loreH = 128;
+            drawBevelSurface(g, artX, cy, artW, loreH, 14, darkSurface ? rgba('#ffffff', 0.04) : rgba('#000000', 0.03), 20, subtleBorder);
+            g.fillStyle = s.muted;
+            g.font = `500 15px ${fontMain}`;
+            const lines = wrapTextLines(g, (p.description || '').trim() || 'No bio set on this Roblox profile.', artW - 32, 4);
+            lines.forEach((line, i) => g.fillText(line, artX + 16, cy + 16 + i * 23));
+          }
+
+          if (s.showStats) {
+            drawStatTiles(artX, cardY + cardH - 134, artW, 74);
+          }
+
+          if (s.showJoinDate) {
+            g.fillStyle = s.muted;
+            g.font = `600 12.5px ${fontMono}`;
+            g.fillText(`EDITION ${joinInfo.label.toUpperCase()}`, artX, cardY + cardH - 38);
+          }
+          if (s.showBarcode) {
+            drawBarcode(g, artX + artW - 140, cardY + cardH - 40, 140, 18, p.id, rgba(s.text, 0.25));
+          }
+          if (s.showBrackets) {
+            drawCornerBrackets(g, cardX + 12, cardY + 12, cardW - 24, cardH - 24, s.accent);
+          }
+        }
+
+        // 4. Optional Foil / Gloss Sheen Overlay
+        if (s.gloss > 0) {
+          const ga = (s.gloss / 100) * 0.18;
+          const sheen = g.createLinearGradient(0, 0, W * 0.85, H * 0.85);
+          sheen.addColorStop(0, `rgba(255, 255, 255, ${ga})`);
+          sheen.addColorStop(0.35, `rgba(255, 255, 255, ${ga * 0.25})`);
+          sheen.addColorStop(0.5, `rgba(255, 255, 255, 0)`);
+          sheen.addColorStop(1, `rgba(255, 255, 255, ${ga * 0.35})`);
+          g.fillStyle = sheen;
+          g.fillRect(0, 0, W, H);
         }
 
         // Optional Card Corner Stamp
@@ -2592,7 +3207,7 @@
           g.textAlign = 'right';
           g.textBaseline = 'bottom';
           const stamp = s.cardCredit === 'peppermint' ? '© 2026 PeppermintGrave' : 'ROBLOX PROFILE PASS';
-          g.fillText(stamp, W - 20, H - 11);
+          g.fillText(stamp, W - 20, H - 10);
           g.restore();
         }
 
@@ -2663,7 +3278,8 @@
           muted: pr.muted,
           pattern: pr.pattern,
           patternOpacity: pr.patternOpacity,
-          gradAngle: pr.gradAngle
+          gradAngle: pr.gradAngle,
+          gloss: pr.gloss
         });
         syncControlsFromStyle();
         renderCard();
@@ -2689,6 +3305,12 @@
         document.querySelectorAll('#avatarShapeGroup .option-pill').forEach(el => {
           el.classList.toggle('active', el.dataset.shape === s.avatarShape);
         });
+        document.querySelectorAll('#avatarBgGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.avbg === s.avatarBg);
+        });
+        document.querySelectorAll('#statStyleGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.statstyle === s.statStyle);
+        });
         document.querySelectorAll('#fontGroup .option-pill').forEach(el => {
           el.classList.toggle('active', el.dataset.font === s.font);
         });
@@ -2708,10 +3330,16 @@
 
         document.getElementById('rangeGradAngle').value = s.gradAngle;
         document.getElementById('valGradAngle').textContent = `${s.gradAngle}°`;
-        document.getElementById('gradientAngleRow').style.display = s.bgMode === 'gradient' ? 'flex' : 'none';
+        document.getElementById('gradientAngleRow').style.opacity = s.bgMode === 'gradient' ? '1' : '0.45';
+
+        document.getElementById('rangeGloss').value = s.gloss;
+        document.getElementById('valGloss').textContent = `${s.gloss}%`;
 
         document.getElementById('rangePatternOpacity').value = s.patternOpacity;
         document.getElementById('valPatternOpacity').textContent = `${s.patternOpacity}%`;
+
+        document.getElementById('rangePatternScale').value = s.patternScale;
+        document.getElementById('valPatternScale').textContent = `${Number(s.patternScale).toFixed(1)}x`;
 
         document.getElementById('rangeRadius').value = s.radius;
         document.getElementById('valRadius').textContent = `${s.radius}px`;
@@ -2722,6 +3350,14 @@
         document.getElementById('rangeBorder').value = s.border;
         document.getElementById('valBorder').textContent = `${s.border}px`;
 
+        document.getElementById('rangeNameScale').value = s.nameScale;
+        document.getElementById('valNameScale').textContent = `${s.nameScale}%`;
+
+        document.getElementById('togCardShadow').checked = s.showCardShadow;
+        document.getElementById('togBrackets').checked = s.showBrackets;
+        document.getElementById('togAvatarRing').checked = s.showAvatarRing;
+        document.getElementById('togAvatarShadow').checked = s.showAvatarShadow;
+
         document.getElementById('togUsername').checked = s.showUsername;
         document.getElementById('togUserId').checked = s.showUserId;
         document.getElementById('togVerified').checked = s.showVerified;
@@ -2729,11 +3365,16 @@
         document.getElementById('togStats').checked = s.showStats;
         document.getElementById('togJoinDate').checked = s.showJoinDate;
         document.getElementById('togAge').checked = s.showAge;
+        document.getElementById('togVeteran').checked = s.showVeteran;
         document.getElementById('togGroup').checked = s.showGroup;
-        document.getElementById('togAvatarRing').checked = s.showAvatarRing;
+        document.getElementById('togPastNames').checked = s.showPastNames;
         document.getElementById('togBarcode').checked = s.showBarcode;
+        document.getElementById('togHeaderBar').checked = s.showHeaderBar;
 
+        document.getElementById('inputCardHeader').value = s.cardHeaderLabel;
+        document.getElementById('selectStatusDot').value = s.presenceStatus;
         document.getElementById('inputCustomTag').value = s.customTag;
+        document.getElementById('inputFeaturedGame').value = s.featuredGame;
         document.getElementById('selectStatFormat').value = s.statFormat;
         document.getElementById('selectCardCredit').value = s.cardCredit;
       }
@@ -2748,20 +3389,21 @@
         document.getElementById('editFollowing').value = p.followingCount != null ? p.followingCount : '';
         document.getElementById('editJoinDate').value = p.created ? String(p.created).slice(0, 10) : '';
         document.getElementById('editGroup').value = p.primaryGroup || '';
+        document.getElementById('editPastNames').value = (p.pastUsernames || []).join(', ');
         document.getElementById('editVerified').checked = Boolean(p.hasVerifiedBadge);
       }
 
       // --- Event Listeners ---
       lookupForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        lookupUserById(userIdInput.value);
+        lookupPlayer(userQueryInput.value);
       });
 
-      document.querySelectorAll('.quick-id').forEach(btn => {
+      document.querySelectorAll('.quick-query').forEach(btn => {
         btn.addEventListener('click', () => {
-          const id = btn.dataset.id;
-          userIdInput.value = id;
-          lookupUserById(id);
+          const q = btn.dataset.query;
+          userQueryInput.value = q;
+          lookupPlayer(q);
         });
       });
 
@@ -2826,6 +3468,22 @@
         });
       });
 
+      document.querySelectorAll('#avatarBgGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.avatarBg = btn.dataset.avbg;
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('#statStyleGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.statStyle = btn.dataset.statstyle;
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
       document.querySelectorAll('#fontGroup .option-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           state.style.font = btn.dataset.font;
@@ -2859,9 +3517,21 @@
         renderCard();
       });
 
+      document.getElementById('rangeGloss').addEventListener('input', (e) => {
+        state.style.gloss = Number(e.target.value);
+        document.getElementById('valGloss').textContent = `${state.style.gloss}%`;
+        renderCard();
+      });
+
       document.getElementById('rangePatternOpacity').addEventListener('input', (e) => {
         state.style.patternOpacity = Number(e.target.value);
         document.getElementById('valPatternOpacity').textContent = `${state.style.patternOpacity}%`;
+        renderCard();
+      });
+
+      document.getElementById('rangePatternScale').addEventListener('input', (e) => {
+        state.style.patternScale = Number(e.target.value);
+        document.getElementById('valPatternScale').textContent = `${state.style.patternScale.toFixed(1)}x`;
         renderCard();
       });
 
@@ -2883,8 +3553,18 @@
         renderCard();
       });
 
-      // Content Toggles
+      document.getElementById('rangeNameScale').addEventListener('input', (e) => {
+        state.style.nameScale = Number(e.target.value);
+        document.getElementById('valNameScale').textContent = `${state.style.nameScale}%`;
+        renderCard();
+      });
+
+      // Toggles
       [
+        ['togCardShadow', 'showCardShadow'],
+        ['togBrackets', 'showBrackets'],
+        ['togAvatarRing', 'showAvatarRing'],
+        ['togAvatarShadow', 'showAvatarShadow'],
         ['togUsername', 'showUsername'],
         ['togUserId', 'showUserId'],
         ['togVerified', 'showVerified'],
@@ -2892,9 +3572,11 @@
         ['togStats', 'showStats'],
         ['togJoinDate', 'showJoinDate'],
         ['togAge', 'showAge'],
+        ['togVeteran', 'showVeteran'],
         ['togGroup', 'showGroup'],
-        ['togAvatarRing', 'showAvatarRing'],
-        ['togBarcode', 'showBarcode']
+        ['togPastNames', 'showPastNames'],
+        ['togBarcode', 'showBarcode'],
+        ['togHeaderBar', 'showHeaderBar']
       ].forEach(([elId, key]) => {
         document.getElementById(elId).addEventListener('change', (e) => {
           state.style[key] = e.target.checked;
@@ -2902,21 +3584,30 @@
         });
       });
 
+      document.getElementById('inputCardHeader').addEventListener('input', (e) => {
+        state.style.cardHeaderLabel = e.target.value;
+        renderCard();
+      });
+      document.getElementById('selectStatusDot').addEventListener('change', (e) => {
+        state.style.presenceStatus = e.target.value;
+        renderCard();
+      });
       document.getElementById('inputCustomTag').addEventListener('input', (e) => {
         state.style.customTag = e.target.value;
         renderCard();
       });
-
+      document.getElementById('inputFeaturedGame').addEventListener('input', (e) => {
+        state.style.featuredGame = e.target.value;
+        renderCard();
+      });
       document.getElementById('selectStatFormat').addEventListener('change', (e) => {
         state.style.statFormat = e.target.value;
         renderCard();
       });
-
       document.getElementById('selectCardCredit').addEventListener('change', (e) => {
         state.style.cardCredit = e.target.value;
         renderCard();
       });
-
       document.getElementById('selectRelay').addEventListener('change', (e) => {
         state.relayMode = e.target.value;
         showToast('Updated API relay strategy');
@@ -2953,6 +3644,10 @@
       });
       document.getElementById('editGroup').addEventListener('input', (e) => {
         state.profile.primaryGroup = e.target.value;
+        renderCard();
+      });
+      document.getElementById('editPastNames').addEventListener('input', (e) => {
+        state.profile.pastUsernames = e.target.value.split(',').map(x => x.trim()).filter(Boolean);
         renderCard();
       });
       document.getElementById('editVerified').addEventListener('change', (e) => {
@@ -3055,11 +3750,13 @@
       // Randomize & Reset
       document.getElementById('btnRandomStyle').addEventListener('click', () => {
         const pr = PRESETS[Math.floor(Math.random() * PRESETS.length)];
-        const shapes = ['squircle', 'circle', 'hex', 'rounded'];
-        const patterns = ['studs', 'grid', 'dots', 'diagonal', 'rings'];
+        const shapes = ['squircle', 'circle', 'hex', 'rounded', 'diamond'];
+        const patterns = ['studs', 'grid', 'dots', 'diagonal', 'rings', 'hex', 'waves'];
+        const statStyles = ['bevel', 'outline', 'accent', 'minimal'];
         applyPreset(pr.id);
         state.style.avatarShape = shapes[Math.floor(Math.random() * shapes.length)];
         state.style.pattern = patterns[Math.floor(Math.random() * patterns.length)];
+        state.style.statStyle = statStyles[Math.floor(Math.random() * statStyles.length)];
         syncControlsFromStyle();
         renderCard();
         showToast(`Applied ${pr.name} look`);
@@ -3092,11 +3789,10 @@
       syncManualFieldsFromProfile();
       renderCard();
 
-      // Wait for web fonts then re-render crisply, and attempt live fetch for ID 1
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => renderCard());
       }
-      lookupUserById(1, true);
+      lookupPlayer('1', true);
     })();
   </script>
 </body>
