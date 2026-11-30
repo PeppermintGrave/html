@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0e">
+<title>ROSTER // Roblox Identity</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+:root {
+  --bg:#090a0e;
+  --panel:#111319;
+  --panel2:#171a22;
+  --line:#292d37;
+  --text:#f1f2f5;
+  --muted:#858b9a;
+  --red:#e34c60;
+  --cyan:#54d9e8;
+  --green:#58e0b0;
+  --accent:#e34c60;
+  --mono:'DM Mono',monospace;
+  --font:'Inter',sans-serif;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 0%,#e34c6010,transparent 40%),
+    radial-gradient(ellipse at 90% 80%,#54d9e80a,transparent 45%);
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+
+::selection{background:#e34c6055}
+
+.topbar{
+  height:72px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:#090a0edc;
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter:blur(20px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:17px;
+}
+
+.brand-icon{
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#e34c60,#9c263c);
+  border-radius:10px;
+  color:white;
+  font-size:19px;
+  box-shadow:0 0 25px #e34c6033;
+}
+
+.brand small{
+  color:var(--muted);
+  font:10px var(--mono);
+  letter-spacing:1px;
+}
+
+.top-right{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font:10px var(--mono);
+  color:var(--muted);
+}
+
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+
+main{
+  max-width:1250px;
+  margin:auto;
+  padding:55px 25px 80px;
+}
+
+.hero{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.eyebrow{
+  font:11px var(--mono);
+  color:var(--cyan);
+  letter-spacing:3px;
+  margin-bottom:18px;
+}
+
+h1{
+  font-size:clamp(34px,6vw,65px);
+  font-weight:900;
+  letter-spacing:-3px;
+  margin:0;
+  line-height:1.05;
+}
+
+h1 span{
+  color:transparent;
+  -webkit-text-stroke:1px #e34c60;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin:17px auto 0;
+  max-width:510px;
+}
+
+.search-box{
+  max-width:680px;
+  margin:35px auto 15px;
+  display:flex;
+  align-items:center;
+  background:#12151c;
+  border:1px solid #343946;
+  padding:7px;
+  border-radius:13px;
+  transition:.25s;
+  box-shadow:0 15px 50px #0005;
+}
+
+.search-box:focus-within{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #54d9e812,0 15px 50px #0005;
+}
+
+.search-icon{
+  padding:0 14px;
+  color:var(--muted);
+  font-size:18px;
+}
+
+.search-box input{
+  flex:1;
+  min-width:0;
+  background:none;
+  border:0;
+  outline:0;
+  color:white;
+  font-size:14px;
+  padding:13px 3px;
+}
+
+.search-box input::placeholder{color:#666d7c}
+
+.search-btn{
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:13px 23px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.5px;
+  transition:.2s;
+}
+
+.search-btn:hover{
+  background:#f16b7d;
+  transform:translateY(-1px);
+}
+
+.search-btn:disabled{
+  opacity:.5;
+  cursor:wait;
+  transform:none;
+}
+
+.search-hint{
+  color:#727989;
+  font:10px var(--mono);
+  text-align:center;
+}
+
+.status{
+  min-height:25px;
+  text-align:center;
+  font:11px var(--mono);
+  margin:14px 0;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+.status.error{color:#ff7788}
+.status.success{color:var(--green)}
+
+.loader{
+  display:inline-block;
+  width:12px;
+  height:12px;
+  border:2px solid #ffffff33;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  vertical-align:middle;
+  margin-right:7px;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 320px;
+  gap:20px;
+  margin-top:30px;
+  align-items:start;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 20px;
+  border-bottom:1px solid var(--line);
+}
+
+.panel-title{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.3px;
+}
+
+.panel-meta{
+  font:9px var(--mono);
+  color:var(--muted);
+}
+
+.panel-body{padding:20px}
+
+.preview-wrap{
+  background:#080a0e;
+  padding:25px;
+  border-radius:10px;
+  border:1px solid #252a35;
+  background-image:
+    linear-gradient(#ffffff07 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff07 1px,transparent 1px);
+  background-size:22px 22px;
+}
+
+.profile-card{
+  --card-accent:#e34c60;
+  --card-bg:#15171e;
+  position:relative;
+  max-width:650px;
+  width:100%;
+  margin:auto;
+  overflow:hidden;
+  border-radius:13px;
+  background:var(--card-bg);
+  border:1px solid #ffffff1b;
+  box-shadow:0 20px 70px #0009;
+  color:#f5f5f7;
+}
+
+.card-banner{
+  height:145px;
+  background:
+    radial-gradient(circle at 80% 20%,#ffffff25,transparent 25%),
+    linear-gradient(120deg,#32121c,#191a26 55%,#102b32);
+  position:relative;
+  overflow:hidden;
+}
+
+.card-banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    135deg,transparent 0 16px,#ffffff09 17px 18px
+  );
+}
+
+.card-banner::after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border:1px solid #ffffff20;
+  border-radius:50%;
+  right:30px;
+  top:-85px;
+  box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04;
+}
+
+.banner-label{
+  position:absolute;
+  left:18px;
+  top:16px;
+  font:9px var(--mono);
+  color:#ffffff99;
+  letter-spacing:2px;
+}
+
+.banner-id{
+  position:absolute;
+  right:18px;
+  bottom:15px;
+  font:10px var(--mono);
+  color:#ffffff99;
+}
+
+.card-main{padding:0 22px 22px}
+
+.avatar-row{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  margin-top:-53px;
+  position:relative;
+  z-index:2;
+}
+
+.avatar-frame{
+  width:112px;
+  height:112px;
+  background:#171923;
+  border:4px solid var(--card-bg);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 25px #0008;
+}
+
+.avatar-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.verified{
+  border:1px solid #ffffff24;
+  padding:7px 10px;
+  border-radius:5px;
+  color:var(--card-accent);
+  background:#ffffff08;
+  font:9px var(--mono);
+  letter-spacing:1px;
+  margin-bottom:9px;
+}
+
+.name-area{margin-top:17px}
+
+.display-name{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.8px;
+  overflow-wrap:anywhere;
+}
+
+.username{
+  font:11px var(--mono);
+  color:#a1a5b2;
+  margin-top:6px;
+}
+
+.description{
+  font-size:11px;
+  color:#b4b7c2;
+  line-height:1.7;
+  margin-top:17px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.card-divider{
+  height:1px;
+  background:#ffffff17;
+  margin:19px 0;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.stat{
+  background:#ffffff08;
+  border:1px solid #ffffff0c;
+  padding:12px 9px;
+  border-radius:7px;
+}
+
+.stat-value{
+  font-size:19px;
+  font-weight:800;
+}
+
+.stat-label{
+  font:8px var(--mono);
+  color:#9298a6;
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+.card-footer{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  margin-top:18px;
+  font:8px var(--mono);
+  color:#8c929f;
+  letter-spacing:.8px;
+}
+
+.card-footer strong{color:var(--card-accent)}
+
+.card-watermark{
+  position:absolute;
+  right:15px;
+  bottom:55px;
+  font-size:70px;
+  font-weight:900;
+  opacity:.025;
+  pointer-events:none;
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+
+.action-btn{
+  flex:1;
+  min-width:115px;
+  border:1px solid var(--line);
+  background:#181b23;
+  color:#e8e9ed;
+  padding:12px 10px;
+  border-radius:7px;
+  font-size:10px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.action-btn:hover{
+  border-color:var(--cyan);
+  color:var(--cyan);
+}
+
+.action-btn.primary{
+  background:var(--red);
+  border-color:var(--red);
+  color:white;
+}
+
+.action-btn:disabled{
+  opacity:.5;
+  cursor:wait;
+}
+
+.editor-section{margin-bottom:23px}
+
+.editor-label{
+  font:10px var(--mono);
+  color:var(--muted);
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+  display:block;
+}
+
+.control{
+  width:100%;
+  height:39px;
+  background:#191c25;
+  color:white;
+  border:1px solid #343946;
+  border-radius:6px;
+  padding:0 10px;
+  outline:0;
+  font-size:11px;
+}
+
+.control:focus{border-color:var(--cyan)}
+
+.color-control{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+  color:#b6bac4;
+  font-size:11px;
+}
+
+input[type=color]{
+  width:37px;
+  height:32px;
+  border:1px solid var(--line);
+  background:transparent;
+  border-radius:5px;
+  cursor:pointer;
+  padding:2px;
+}
+
+.theme-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.theme-btn{
+  border:1px solid var(--line);
+  background:#191c25;
+  color:#bfc3cd;
+  border-radius:7px;
+  padding:10px 5px;
+  font-size:9px;
+  font-weight:700;
+}
+
+.theme-btn.active{
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:#54d9e810;
+}
+
+.toggle-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  color:#bfc3cd;
+  font-size:11px;
+}
+
+.toggle-row input{
+  accent-color:var(--cyan);
+  width:17px;
+  height:17px;
+}
+
+.editor-note{
+  color:#6e7585;
+  font:9px var(--mono);
+  line-height:1.7;
+  margin-top:12px;
+}
+
+.empty-state{
+  padding:30px 15px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.empty-icon{
+  font-size:35px;
+  margin-bottom:12px;
+}
+
+.empty-state strong{
+  display:block;
+  color:#dce0e8;
+  font-size:13px;
+}
+
+.empty-state p{
+  font-size:11px;
+  line-height:1.8;
+}
+
+.hidden{display:none!important}
+
+footer{
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:25px;
+  font:9px var(--mono);
+  color:#737a89;
+  letter-spacing:1px;
+}
+
+footer span{color:var(--red)}
+
+@media(max-width:850px){
+  .workspace{grid-template-columns:1fr}
+  .editor-panel{order:2}
+}
+
+@media(max-width:520px){
+  main{padding:38px 14px 55px}
+  .topbar{padding:0 16px;height:62px}
+  .brand{font-size:14px}
+  .top-right{font-size:8px}
+  h1{letter-spacing:-2px}
+  .search-box{margin-top:25px}
+  .search-btn{padding:12px 13px;font-size:10px}
+  .search-icon{padding:0 8px}
+  .preview-wrap{padding:10px}
+  .card-banner{height:120px}
+  .card-main{padding:0 15px 17px}
+  .avatar-frame{width:90px;height:90px}
+  .avatar-row{margin-top:-43px}
+  .display-name{font-size:21px}
+  .panel-body{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">R</div>
+    <div>
+      ROSTER
+      <small style="display:block">IDENTITY SYSTEM</small>
+    </div>
+  </div>
+
+  <div class="top-right">
+    <span class="live-dot"></span>
+    PUBLIC API ROUTE
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="eyebrow">◈ PLAYER INTELLIGENCE / 001</div>
+
+    <h1>KNOW YOUR <span>PLAYER.</span></h1>
+
+    <p class="subtitle">
+      A custom Roblox identity explorer. Find an account,
+      inspect its public profile and create your own
+      personalized player card.
+    </p>
+  </section>
+
+  <form class="search-box" id="searchForm">
+    <span class="search-icon">⌕</span>
+
+    <input
+      id="usernameInput"
+      type="text"
+      placeholder="Enter a Roblox username..."
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="20"
+      aria-label="Roblox username"
+      required
+    >
+
+    <button class="search-btn" id="searchButton" type="submit">
+      SEARCH PLAYER ↗
+    </button>
+  </form>
+
+  <div class="search-hint">
+    USERNAME LOOKUP // NO LOGIN REQUIRED // PUBLIC DATA ONLY
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite">
+    WAITING FOR INPUT...
+  </div>
+
+  <div id="workspace" class="workspace hidden">
+
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title">PLAYER CARD / LIVE PREVIEW</span>
+        <span class="panel-meta">RENDER_ENGINE_01</span>
+      </div>
+
+      <div class="panel-body">
+
+        <div class="preview-wrap">
+
+          <article class="profile-card" id="profileCard">
+
+            <div class="card-banner" id="cardBanner">
+              <div class="banner-label">
+                ROSTER // PLAYER IDENTITY
+              </div>
+
+              <div class="banner-id" id="bannerId">
+                ID: —
+              </div>
+            </div>
+
+            <div class="card-main">
+
+              <div class="avatar-row">
+
+                <div class="avatar-frame">
+                  <img
+                    id="avatar"
+                    alt="Roblox avatar"
+                    crossorigin="anonymous"
+                    src=""
+                  >
+                </div>
+
+                <div class="verified" id="verifiedLabel">
+                  ◈ ROBLOX PLAYER
+                </div>
+
+              </div>
+
+              <div class="name-area">
+                <div class="display-name" id="displayName">
+                  Player Name
+                </div>
+
+                <div class="username" id="username">
+                  @username
+                </div>
+              </div>
+
+              <div class="description" id="description">
+                Player profile description.
+              </div>
+
+              <div class="card-divider"></div>
+
+              <div class="stats">
+
+                <div class="stat">
+                  <div class="stat-value" id="friends">—</div>
+                  <div class="stat-label">FRIENDS</div>
+                </div>
+
+                <div class="stat">
+                  <div class="stat-value" id="followers">—</div>
+                  <div class="stat-label">FOLLOWERS</div>
+                </div>
+
+                <div class="stat">
+                  <div class="stat-value" id="following">—</div>
+                  <div class="stat-label">FOLLOWING</div>
+                </div>
+
+              </div>
+
+              <div class="card-footer">
+                <span id="created">ACCOUNT CREATED: —</span>
+                <strong>ROSTER®</strong>
+              </div>
+
+            </div>
+
+            <div class="card-watermark">R</div>
+
+          </article>
+
+        </div>
+
+        <div class="actions">
+
+          <button class="action-btn primary" id="downloadBtn" type="button">
+            ↓ EXPORT PNG
+          </button>
+
+          <button class="action-btn" id="copyBtn" type="button">
+            COPY USER ID
+          </button>
+
+          <button class="action-btn" id="openBtn" type="button">
+            ↗ ROBLOX PROFILE
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+    <aside class="panel editor-panel">
+
+      <div class="panel-head">
+        <span class="panel-title">CARD CONFIGURATION</span>
+        <span class="panel-meta">EDITOR_02</span>
+      </div>
+
+      <div class="panel-body">
+
+        <div class="editor-section">
+          <label class="editor-label">01 / THEMES</label>
+
+          <div class="theme-grid">
+            <button type="button" class="theme-btn active" data-theme="obsidian">OBSIDIAN</button>
+            <button type="button" class="theme-btn" data-theme="crimson">CRIMSON</button>
+            <button type="button" class="theme-btn" data-theme="cyber">CYBER</button>
+            <button type="button" class="theme-btn" data-theme="roblox">ROBLOX</button>
+            <button type="button" class="theme-btn" data-theme="silver">SILVER</button>
+            <button type="button" class="theme-btn" data-theme="forest">FOREST</button>
+          </div>
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label">02 / CUSTOM COLOURS</label>
+
+          <div class="color-control">
+            Accent colour
+            <input type="color" id="accentColor" value="#e34c60">
+          </div>
+
+          <div class="color-control">
+            Card background
+            <input type="color" id="backgroundColor" value="#15171e">
+          </div>
+
+          <div class="color-control">
+            Banner colour
+            <input type="color" id="bannerColor" value="#32121c">
+          </div>
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label" for="customTitle">
+            03 / CARD TITLE
+          </label>
+
+          <input
+            class="control"
+            id="customTitle"
+            value="ROSTER // PLAYER IDENTITY"
+            maxlength="35"
+          >
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label" for="customFooter">
+            04 / SIGNATURE
+          </label>
+
+          <input
+            class="control"
+            id="customFooter"
+            value="ROSTER®"
+            maxlength="25"
+          >
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label">05 / VISIBILITY</label>
+
+          <div class="toggle-row">
+            Account description
+            <input type="checkbox" id="showDescription" checked>
+          </div>
+
+          <div class="toggle-row">
+            Player statistics
+            <input type="checkbox" id="showStats" checked>
+          </div>
+
+          <div class="toggle-row">
+            Account creation date
+            <input type="checkbox" id="showCreated" checked>
+          </div>
+
+          <div class="toggle-row">
+            Player ID
+            <input type="checkbox" id="showId" checked>
+          </div>
+
+          <div class="toggle-row">
+            Roblox player label
+            <input type="checkbox" id="showLabel" checked>
+          </div>
+        </div>
+
+        <div class="editor-section">
+          <label class="editor-label" for="avatarStyle">
+            06 / AVATAR DISPLAY
+          </label>
+
+          <select class="control" id="avatarStyle">
+            <option value="headshot">Avatar Headshot</option>
+            <option value="full">Full Avatar</option>
+            <option value="bust">Avatar Bust</option>
+          </select>
+        </div>
+
+        <button class="action-btn" id="resetBtn" type="button" style="width:100%">
+          ↺ RESET CUSTOMIZATION
+        </button>
+
+        <p class="editor-note">
+          CONFIGURATION IS LOCAL. YOUR SETTINGS DO NOT CHANGE
+          THE ACTUAL ROBLOX ACCOUNT.
+        </p>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <section
+    class="panel"
+    id="welcomePanel"
+    style="max-width:680px;margin:35px auto 0"
+  >
+    <div class="panel-body empty-state">
+      <div class="empty-icon">◇</div>
+
+      <strong>NO PLAYER SELECTED</strong>
+
+      <p>
+        Enter a Roblox username above to generate a profile.
+        Your custom card editor will appear after a successful lookup.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ROSTER <span>◆</span> ROBLOX IDENTITY SYSTEM
+  <br><br>
+  AN INDEPENDENT COMMUNITY TOOL. NOT AFFILIATED WITH ROBLOX CORPORATION.
+</footer>
+
+<script>
+"use strict";
+
+/* ROSTER // API CONFIGURATION */
+
+const API = {
+  users: "https://users.roblox.com",
+  thumbnails: "https://thumbnails.roblox.com",
+  friends: "https://friends.roblox.com"
+};
+
+const CORS_PROXY = "https://proxy.cors.dev/";
+
+let currentPlayer = null;
+let currentAvatarImages = {};
+let currentTheme = "obsidian";
+let searchController = null;
+
+const $ = id => document.getElementById(id);
+
+/* CORS PROXY */
+
+function proxiedURL(url) {
+  if (!url) return null;
+
+  if (url.startsWith(CORS_PROXY)) {
+    return url;
+  }
+
+  return CORS_PROXY + url;
+}
+
+/* UNIVERSAL GET REQUEST */
+
+async function request(url, signal) {
+  const target = proxiedURL(url);
+
+  let response;
+
+  try {
+    response = await fetch(target, {
+      method: "GET",
+      credentials: "omit",
+      headers: {
+        Accept: "application/json"
+      },
+      signal
+    });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw error;
+    }
+
+    throw new Error(
+      "Could not connect to the public API gateway. Check your internet connection or try again."
+    );
+  }
+
+  if (!response.ok) {
+    const proxyError = response.headers.get("X-Cors-Error");
+
+    if (response.status === 429) {
+      throw new Error(
+        "API RATE LIMIT REACHED. Please wait before searching again."
+      );
+    }
+
+    throw new Error(
+      `API REQUEST FAILED: HTTP ${response.status}` +
+      (proxyError ? ` (${proxyError})` : "")
+    );
+  }
+
+  try {
+    return await response.json();
+  } catch {
+    throw new Error("The API returned an invalid JSON response.");
+  }
+}
+
+/* OPTIONAL API REQUEST */
+
+async function optionalRequest(url, signal) {
+  try {
+    return await request(url, signal);
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw error;
+    }
+
+    console.warn("Optional API unavailable:", url, error);
+    return null;
+  }
+}
+
+/* STATUS */
+
+function setStatus(message, type = "") {
+  const el = $("status");
+  el.className = "status " + type;
+  el.textContent = message;
+}
+
+/* NUMBER FORMAT */
+
+function numberFormat(value) {
+  if (value === null || value === undefined) {
+    return "—";
+  }
+
+  return new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1
+  }).format(value);
+}
+
+/* DATE FORMAT */
+
+function formatDate(value) {
+  if (!value) return "UNKNOWN";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "UNKNOWN";
+  }
+
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  }).toUpperCase();
+}
+
+/* USERNAME LOOKUP - GET METHOD */
+
+async function usernameLookup(username, signal) {
+  const url =
+    `${API.users}/v1/users/search?keyword=${encodeURIComponent(username)}&limit=10`;
+
+  const result = await request(url, signal);
+
+  if (!Array.isArray(result.data)) {
+    throw new Error("Unexpected username search response.");
+  }
+
+  const matches = result.data.filter(user =>
+    user.name?.toLowerCase() === username.toLowerCase()
+  );
+
+  return {
+    data: matches
+  };
+}
+
+/* ROBLOX PLAYER LOOKUP */
+
+async function getPlayer(username, signal) {
+  const lookup = await usernameLookup(username, signal);
+
+  if (!lookup.data.length) {
+    throw new Error(
+      "No exact Roblox username match found. Check the spelling."
+    );
+  }
+
+  const result = lookup.data[0];
+  const id = result.id;
+
+  if (!id) {
+    throw new Error("Roblox returned an invalid user ID.");
+  }
+
+  /* Fetch public profile, avatar renders and social counts */
+
+  const [
+    profile,
+    headshot,
+    fullAvatar,
+    bust,
+    friends,
+    followers,
+    following
+  ] = await Promise.all([
+
+    optionalRequest(
+      `${API.users}/v1/users/${id}`,
+      signal
+    ),
+
+    optionalRequest(
+      `${API.thumbnails}/v1/users/avatar-headshot?userIds=${id}&size=420x420&format=Png&isCircular=false`,
+      signal
+    ),
+
+    optionalRequest(
+      `${API.thumbnails}/v1/users/avatar?userIds=${id}&size=720x720&format=Png&isCircular=false`,
+      signal
+    ),
+
+    optionalRequest(
+      `${API.thumbnails}/v1/users/avatar-bust?userIds=${id}&size=420x420&format=Png&isCircular=false`,
+      signal
+    ),
+
+    optionalRequest(
+      `${API.friends}/v1/users/${id}/friends/count`,
+      signal
+    ),
+
+    optionalRequest(
+      `${API.friends}/v1/users/${id}/followers/count`,
+      signal
+    ),
+
+    optionalRequest(
+      `${API.friends}/v1/users/${id}/followings/count`,
+      signal
+    )
+
+  ]);
+
+  function getImage(data) {
+    const imageUrl = data?.data?.[0]?.imageUrl;
+    return imageUrl ? proxiedURL(imageUrl) : null;
+  }
+
+  const data = profile || result;
+
+  return {
+    id: id,
+
+    name: data.name || result.name || username,
+
+    displayName:
+      data.displayName ||
+      result.displayName ||
+      result.name ||
+      username,
+
+    description: data.description || "",
+
+    created: data.created || null,
+
+    banned: data.isBanned === true,
+
+    friends: friends?.count ?? null,
+
+    followers: followers?.count ?? null,
+
+    following: following?.count ?? null,
+
+    headshot: getImage(headshot),
+
+    fullAvatar: getImage(fullAvatar),
+
+    bust: getImage(bust)
+  };
+}
+
+/* SEARCH ENGINE */
+
+$("searchForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const username = $("usernameInput").value.trim();
+
+  if (!username) {
+    setStatus("ENTER A ROBLOX USERNAME FIRST.", "error");
+    return;
+  }
+
+  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+    setStatus("INVALID USERNAME FORMAT.", "error");
+    return;
+  }
+
+  /* Cancel previous search if necessary */
+
+  if (searchController) {
+    searchController.abort();
+  }
+
+  searchController = new AbortController();
+
+  const signal = searchController.signal;
+
+  $("searchButton").disabled = true;
+
+  $("searchButton").innerHTML =
+    '<span class="loader"></span>';
+
+  setStatus("CONNECTING TO ROBLOX API GATEWAY...");
+
+  try {
+    const player = await getPlayer(username, signal);
+
+    if (signal.aborted) return;
+
+    currentPlayer = player;
+
+    currentAvatarImages = {
+      headshot: player.headshot,
+      full: player.fullAvatar,
+      bust: player.bust
+    };
+
+    renderPlayer(player);
+
+    $("workspace").classList.remove("hidden");
+    $("welcomePanel").classList.add("hidden");
+
+    $("workspace").style.animation = "enter .4s ease";
+
+    setStatus(
+      "PLAYER FOUND // ID " + player.id,
+      "success"
+    );
+
+  } catch (error) {
+    if (error.name === "AbortError") return;
+
+    console.error("ROSTER lookup error:", error);
+
+    let message = error.message || "Unknown error.";
+
+    setStatus(message.toUpperCase(), "error");
+
+  } finally {
+    if (searchController?.signal === signal) {
+      $("searchButton").disabled = false;
+      $("searchButton").textContent = "SEARCH PLAYER ↗";
+    }
+  }
+});
+
+/* PROFILE RENDERING */
+
+function renderPlayer(player) {
+  $("displayName").textContent = player.displayName;
+
+  $("username").textContent = "@" + player.name;
+
+  $("description").textContent =
+    player.description ||
+    "This player has no public description.";
+
+  $("bannerId").textContent = "ID: " + player.id;
+
+  $("friends").textContent =
+    numberFormat(player.friends);
+
+  $("followers").textContent =
+    numberFormat(player.followers);
+
+  $("following").textContent =
+    numberFormat(player.following);
+
+  $("created").textContent =
+    "ACCOUNT CREATED: " + formatDate(player.created);
+
+  $("verifiedLabel").textContent =
+    player.banned
+      ? "◈ MODERATED ACCOUNT"
+      : "◈ ROBLOX PLAYER";
+
+  $("verifiedLabel").style.color =
+    player.banned ? "#ff7788" : "var(--card-accent)";
+
+  applyAvatarStyle();
+  applyVisibility();
+}
+
+/* AVATAR RENDERING */
+
+function applyAvatarStyle() {
+  if (!currentPlayer) return;
+
+  const style = $("avatarStyle").value;
+
+  const image = currentAvatarImages[style];
+
+  const fallback = currentAvatarImages.headshot;
+
+  const avatar = $("avatar");
+
+  avatar.onerror = function() {
+    if (this.dataset.fallbackUsed !== "true" && fallback) {
+      this.dataset.fallbackUsed = "true";
+      this.src = fallback;
+    } else {
+      this.removeAttribute("src");
+    }
+  };
+
+  avatar.dataset.fallbackUsed = "false";
+
+  if (image) {
+    avatar.src = image;
+  } else if (fallback) {
+    avatar.src = fallback;
+
+    setStatus(
+      "SELECTED AVATAR RENDER UNAVAILABLE. USING HEADSHOT.",
+      "error"
+    );
+  } else {
+    avatar.removeAttribute("src");
+
+    setStatus(
+      "AVATAR IMAGE UNAVAILABLE.",
+      "error"
+    );
+  }
+}
+
+$("avatarStyle").addEventListener(
+  "change",
+  applyAvatarStyle
+);
+
+/* THEMES */
+
+const themes = {
+  obsidian: {
+    accent:"#e34c60",
+    bg:"#15171e",
+    banner:"#32121c"
+  },
+
+  crimson: {
+    accent:"#ff526c",
+    bg:"#1b1017",
+    banner:"#66192c"
+  },
+
+  cyber: {
+    accent:"#54d9e8",
+    bg:"#101b23",
+    banner:"#123c48"
+  },
+
+  roblox: {
+    accent:"#ef4545",
+    bg:"#171719",
+    banner:"#3e1515"
+  },
+
+  silver: {
+    accent:"#c6d0df",
+    bg:"#171b23",
+    banner:"#384150"
+  },
+
+  forest: {
+    accent:"#58e0b0",
+    bg:"#101d19",
+    banner:"#123e32"
+  }
+};
+
+/* SET THEME */
+
+function setTheme(name) {
+  const theme = themes[name];
+
+  if (!theme) return;
+
+  currentTheme = name;
+
+  $("accentColor").value = theme.accent;
+  $("backgroundColor").value = theme.bg;
+  $("bannerColor").value = theme.banner;
+
+  applyColors();
+
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.theme === name
+    );
+  });
+}
+
+/* APPLY CUSTOM COLORS */
+
+function applyColors() {
+  const card = $("profileCard");
+
+  const accent = $("accentColor").value;
+  const bg = $("backgroundColor").value;
+  const banner = $("bannerColor").value;
+
+  card.style.setProperty("--card-accent", accent);
+  card.style.setProperty("--card-bg", bg);
+
+  $("cardBanner").style.background =
+    `radial-gradient(circle at 80% 20%,#ffffff25,transparent 25%),
+    linear-gradient(120deg,${banner},#191a26 65%,#102b32)`;
+
+  $("verifiedLabel").style.color = accent;
+}
+
+/* THEME BUTTONS */
+
+document.querySelectorAll(".theme-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    setTheme(button.dataset.theme);
+  });
+});
+
+/* COLOR INPUTS */
+
+[
+  "accentColor",
+  "backgroundColor",
+  "bannerColor"
+].forEach(id => {
+  $(id).addEventListener("input", applyColors);
+});
+
+/* CARD TITLE */
+
+$("customTitle").addEventListener("input", event => {
+  $("cardBanner").querySelector(
+    ".banner-label"
+  ).textContent = event.target.value;
+});
+
+/* CARD SIGNATURE */
+
+$("customFooter").addEventListener("input", event => {
+  $("profileCard").querySelector(
+    ".card-footer strong"
+  ).textContent = event.target.value;
+});
+
+/* VISIBILITY SETTINGS */
+
+function applyVisibility() {
+  $("description").style.display =
+    $("showDescription").checked ? "" : "none";
+
+  $("profileCard").querySelector(
+    ".stats"
+  ).style.display =
+    $("showStats").checked ? "" : "none";
+
+  $("created").style.display =
+    $("showCreated").checked ? "" : "none";
+
+  $("bannerId").style.display =
+    $("showId").checked ? "" : "none";
+
+  $("verifiedLabel").style.display =
+    $("showLabel").checked ? "" : "none";
+}
+
+[
+  "showDescription",
+  "showStats",
+  "showCreated",
+  "showId",
+  "showLabel"
+].forEach(id => {
+  $(id).addEventListener("change", applyVisibility);
+});
+
+/* PNG EXPORT */
+
+$("downloadBtn").addEventListener("click", async () => {
+  if (!currentPlayer) return;
+
+  if (typeof html2canvas !== "function") {
+    setStatus(
+      "PNG EXPORT LIBRARY COULD NOT LOAD.",
+      "error"
+    );
+    return;
+  }
+
+  const button = $("downloadBtn");
+
+  button.disabled = true;
+  button.textContent = "RENDERING...";
+
+  try {
+    const avatar = $("avatar");
+
+    if (avatar.src && !avatar.complete) {
+      await new Promise((resolve, reject) => {
+        avatar.onload = resolve;
+        avatar.onerror = reject;
+      });
+    }
+
+    const canvas = await html2canvas(
+      $("profileCard"),
+      {
+        scale: 3,
+        backgroundColor: null,
+        useCORS: true,
+        allowTaint: false,
+        logging: false
+      }
+    );
+
+    const link = document.createElement("a");
+
+    link.download =
+      "ROSTER-" +
+      currentPlayer.name +
+      "-" +
+      currentPlayer.id +
+      ".png";
+
+    link.href = canvas.toDataURL("image/png");
+
+    link.click();
+
+    setStatus(
+      "PROFILE CARD EXPORTED SUCCESSFULLY.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("PNG export error:", error);
+
+    setStatus(
+      "EXPORT FAILED. CHECK IMAGE ACCESS AND BROWSER PERMISSIONS.",
+      "error"
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "↓ EXPORT PNG";
+  }
+});
+
+/* COPY USER ID */
+
+$("copyBtn").addEventListener("click", async () => {
+  if (!currentPlayer) return;
+
+  try {
+    await navigator.clipboard.writeText(
+      String(currentPlayer.id)
+    );
+
+    setStatus(
+      "USER ID COPIED TO CLIPBOARD.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    setStatus(
+      "CLIPBOARD ACCESS UNAVAILABLE.",
+      "error"
+    );
+  }
+});
+
+/* OPEN ROBLOX PROFILE */
+
+$("openBtn").addEventListener("click", () => {
+  if (!currentPlayer) return;
+
+  window.open(
+    `https://www.roblox.com/users/${currentPlayer.id}/profile`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+});
+
+/* RESET CUSTOMIZATION */
+
+$("resetBtn").addEventListener("click", () => {
+  setTheme("obsidian");
+
+  $("customTitle").value =
+    "ROSTER // PLAYER IDENTITY";
+
+  $("customFooter").value = "ROSTER®";
+
+  $("showDescription").checked = true;
+  $("showStats").checked = true;
+  $("showCreated").checked = true;
+  $("showId").checked = true;
+  $("showLabel").checked = true;
+
+  $("avatarStyle").value = "headshot";
+
+  $("customTitle").dispatchEvent(
+    new Event("input")
+  );
+
+  $("customFooter").dispatchEvent(
+    new Event("input")
+  );
+
+  applyVisibility();
+  applyAvatarStyle();
+
+  setStatus(
+    "CUSTOMIZATION RESET.",
+    "success"
+  );
+});
+
+/* INITIALIZE */
+
+setTheme("obsidian");
+
+</script>
+</body>
+</html>
