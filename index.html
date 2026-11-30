@@ -1,1689 +1,3103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090a0e">
-<title>ROSTER // Roblox Identity</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<style>
-:root {
-  --bg:#090a0e;
-  --panel:#111319;
-  --panel2:#171a22;
-  --line:#292d37;
-  --text:#f1f2f5;
-  --muted:#858b9a;
-  --red:#e34c60;
-  --cyan:#54d9e8;
-  --green:#58e0b0;
-  --accent:#e34c60;
-  --mono:'DM Mono',monospace;
-  --font:'Inter',sans-serif;
-}
-
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:var(--font);
-  min-height:100vh;
-  background-image:
-    radial-gradient(ellipse at 10% 0%,#e34c6010,transparent 40%),
-    radial-gradient(ellipse at 90% 80%,#54d9e80a,transparent 45%);
-}
-
-button,input,select{font:inherit}
-button{cursor:pointer}
-
-button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--cyan);
-  outline-offset:3px;
-}
-
-::selection{background:#e34c6055}
-
-.topbar{
-  height:72px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  background:#090a0edc;
-  position:sticky;
-  top:0;
-  z-index:20;
-  backdrop-filter:blur(20px);
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:900;
-  letter-spacing:2px;
-  font-size:17px;
-}
-
-.brand-icon{
-  width:35px;
-  height:35px;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#e34c60,#9c263c);
-  border-radius:10px;
-  color:white;
-  font-size:19px;
-  box-shadow:0 0 25px #e34c6033;
-}
-
-.brand small{
-  color:var(--muted);
-  font:10px var(--mono);
-  letter-spacing:1px;
-}
-
-.top-right{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  font:10px var(--mono);
-  color:var(--muted);
-}
-
-.live-dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 10px var(--green);
-}
-
-main{
-  max-width:1250px;
-  margin:auto;
-  padding:55px 25px 80px;
-}
-
-.hero{
-  text-align:center;
-  margin-bottom:35px;
-}
-
-.eyebrow{
-  font:11px var(--mono);
-  color:var(--cyan);
-  letter-spacing:3px;
-  margin-bottom:18px;
-}
-
-h1{
-  font-size:clamp(34px,6vw,65px);
-  font-weight:900;
-  letter-spacing:-3px;
-  margin:0;
-  line-height:1.05;
-}
-
-h1 span{
-  color:transparent;
-  -webkit-text-stroke:1px #e34c60;
-}
-
-.subtitle{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-  margin:17px auto 0;
-  max-width:510px;
-}
-
-.search-box{
-  max-width:680px;
-  margin:35px auto 15px;
-  display:flex;
-  align-items:center;
-  background:#12151c;
-  border:1px solid #343946;
-  padding:7px;
-  border-radius:13px;
-  transition:.25s;
-  box-shadow:0 15px 50px #0005;
-}
-
-.search-box:focus-within{
-  border-color:var(--cyan);
-  box-shadow:0 0 0 3px #54d9e812,0 15px 50px #0005;
-}
-
-.search-icon{
-  padding:0 14px;
-  color:var(--muted);
-  font-size:18px;
-}
-
-.search-box input{
-  flex:1;
-  min-width:0;
-  background:none;
-  border:0;
-  outline:0;
-  color:white;
-  font-size:14px;
-  padding:13px 3px;
-}
-
-.search-box input::placeholder{color:#666d7c}
-
-.search-btn{
-  background:var(--red);
-  color:white;
-  border:0;
-  padding:13px 23px;
-  border-radius:8px;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:.5px;
-  transition:.2s;
-}
-
-.search-btn:hover{
-  background:#f16b7d;
-  transform:translateY(-1px);
-}
-
-.search-btn:disabled{
-  opacity:.5;
-  cursor:wait;
-  transform:none;
-}
-
-.search-hint{
-  color:#727989;
-  font:10px var(--mono);
-  text-align:center;
-}
-
-.status{
-  min-height:25px;
-  text-align:center;
-  font:11px var(--mono);
-  margin:14px 0;
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-
-.status.error{color:#ff7788}
-.status.success{color:var(--green)}
-
-.loader{
-  display:inline-block;
-  width:12px;
-  height:12px;
-  border:2px solid #ffffff33;
-  border-top-color:var(--cyan);
-  border-radius:50%;
-  animation:spin .7s linear infinite;
-  vertical-align:middle;
-  margin-right:7px;
-}
-
-@keyframes spin{
-  to{transform:rotate(360deg)}
-}
-
-@keyframes enter{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.workspace{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 320px;
-  gap:20px;
-  margin-top:30px;
-  align-items:start;
-}
-
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  overflow:hidden;
-}
-
-.panel-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:17px 20px;
-  border-bottom:1px solid var(--line);
-}
-
-.panel-title{
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.3px;
-}
-
-.panel-meta{
-  font:9px var(--mono);
-  color:var(--muted);
-}
-
-.panel-body{padding:20px}
-
-.preview-wrap{
-  background:#080a0e;
-  padding:25px;
-  border-radius:10px;
-  border:1px solid #252a35;
-  background-image:
-    linear-gradient(#ffffff07 1px,transparent 1px),
-    linear-gradient(90deg,#ffffff07 1px,transparent 1px);
-  background-size:22px 22px;
-}
-
-.profile-card{
-  --card-accent:#e34c60;
-  --card-bg:#15171e;
-  position:relative;
-  max-width:650px;
-  width:100%;
-  margin:auto;
-  overflow:hidden;
-  border-radius:13px;
-  background:var(--card-bg);
-  border:1px solid #ffffff1b;
-  box-shadow:0 20px 70px #0009;
-  color:#f5f5f7;
-}
-
-.card-banner{
-  height:145px;
-  background:
-    radial-gradient(circle at 80% 20%,#ffffff25,transparent 25%),
-    linear-gradient(120deg,#32121c,#191a26 55%,#102b32);
-  position:relative;
-  overflow:hidden;
-}
-
-.card-banner::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(
-    135deg,transparent 0 16px,#ffffff09 17px 18px
-  );
-}
-
-.card-banner::after{
-  content:"";
-  position:absolute;
-  width:180px;
-  height:180px;
-  border:1px solid #ffffff20;
-  border-radius:50%;
-  right:30px;
-  top:-85px;
-  box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff04;
-}
-
-.banner-label{
-  position:absolute;
-  left:18px;
-  top:16px;
-  font:9px var(--mono);
-  color:#ffffff99;
-  letter-spacing:2px;
-}
-
-.banner-id{
-  position:absolute;
-  right:18px;
-  bottom:15px;
-  font:10px var(--mono);
-  color:#ffffff99;
-}
-
-.card-main{padding:0 22px 22px}
-
-.avatar-row{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  margin-top:-53px;
-  position:relative;
-  z-index:2;
-}
-
-.avatar-frame{
-  width:112px;
-  height:112px;
-  background:#171923;
-  border:4px solid var(--card-bg);
-  border-radius:14px;
-  overflow:hidden;
-  box-shadow:0 8px 25px #0008;
-}
-
-.avatar-frame img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.verified{
-  border:1px solid #ffffff24;
-  padding:7px 10px;
-  border-radius:5px;
-  color:var(--card-accent);
-  background:#ffffff08;
-  font:9px var(--mono);
-  letter-spacing:1px;
-  margin-bottom:9px;
-}
-
-.name-area{margin-top:17px}
-
-.display-name{
-  font-size:25px;
-  font-weight:900;
-  letter-spacing:-.8px;
-  overflow-wrap:anywhere;
-}
-
-.username{
-  font:11px var(--mono);
-  color:#a1a5b2;
-  margin-top:6px;
-}
-
-.description{
-  font-size:11px;
-  color:#b4b7c2;
-  line-height:1.7;
-  margin-top:17px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.card-divider{
-  height:1px;
-  background:#ffffff17;
-  margin:19px 0;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.stat{
-  background:#ffffff08;
-  border:1px solid #ffffff0c;
-  padding:12px 9px;
-  border-radius:7px;
-}
-
-.stat-value{
-  font-size:19px;
-  font-weight:800;
-}
-
-.stat-label{
-  font:8px var(--mono);
-  color:#9298a6;
-  letter-spacing:1px;
-  margin-top:5px;
-}
-
-.card-footer{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:center;
-  margin-top:18px;
-  font:8px var(--mono);
-  color:#8c929f;
-  letter-spacing:.8px;
-}
-
-.card-footer strong{color:var(--card-accent)}
-
-.card-watermark{
-  position:absolute;
-  right:15px;
-  bottom:55px;
-  font-size:70px;
-  font-weight:900;
-  opacity:.025;
-  pointer-events:none;
-}
-
-.actions{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:16px;
-}
-
-.action-btn{
-  flex:1;
-  min-width:115px;
-  border:1px solid var(--line);
-  background:#181b23;
-  color:#e8e9ed;
-  padding:12px 10px;
-  border-radius:7px;
-  font-size:10px;
-  font-weight:700;
-  transition:.2s;
-}
-
-.action-btn:hover{
-  border-color:var(--cyan);
-  color:var(--cyan);
-}
-
-.action-btn.primary{
-  background:var(--red);
-  border-color:var(--red);
-  color:white;
-}
-
-.action-btn:disabled{
-  opacity:.5;
-  cursor:wait;
-}
-
-.editor-section{margin-bottom:23px}
-
-.editor-label{
-  font:10px var(--mono);
-  color:var(--muted);
-  letter-spacing:1.5px;
-  margin-bottom:12px;
-  display:block;
-}
-
-.control{
-  width:100%;
-  height:39px;
-  background:#191c25;
-  color:white;
-  border:1px solid #343946;
-  border-radius:6px;
-  padding:0 10px;
-  outline:0;
-  font-size:11px;
-}
-
-.control:focus{border-color:var(--cyan)}
-
-.color-control{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:10px;
-  color:#b6bac4;
-  font-size:11px;
-}
-
-input[type=color]{
-  width:37px;
-  height:32px;
-  border:1px solid var(--line);
-  background:transparent;
-  border-radius:5px;
-  cursor:pointer;
-  padding:2px;
-}
-
-.theme-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.theme-btn{
-  border:1px solid var(--line);
-  background:#191c25;
-  color:#bfc3cd;
-  border-radius:7px;
-  padding:10px 5px;
-  font-size:9px;
-  font-weight:700;
-}
-
-.theme-btn.active{
-  border-color:var(--cyan);
-  color:var(--cyan);
-  background:#54d9e810;
-}
-
-.toggle-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:8px 0;
-  color:#bfc3cd;
-  font-size:11px;
-}
-
-.toggle-row input{
-  accent-color:var(--cyan);
-  width:17px;
-  height:17px;
-}
-
-.editor-note{
-  color:#6e7585;
-  font:9px var(--mono);
-  line-height:1.7;
-  margin-top:12px;
-}
-
-.empty-state{
-  padding:30px 15px;
-  text-align:center;
-  color:var(--muted);
-}
-
-.empty-icon{
-  font-size:35px;
-  margin-bottom:12px;
-}
-
-.empty-state strong{
-  display:block;
-  color:#dce0e8;
-  font-size:13px;
-}
-
-.empty-state p{
-  font-size:11px;
-  line-height:1.8;
-}
-
-.hidden{display:none!important}
-
-footer{
-  border-top:1px solid var(--line);
-  text-align:center;
-  padding:25px;
-  font:9px var(--mono);
-  color:#737a89;
-  letter-spacing:1px;
-}
-
-footer span{color:var(--red)}
-
-@media(max-width:850px){
-  .workspace{grid-template-columns:1fr}
-  .editor-panel{order:2}
-}
-
-@media(max-width:520px){
-  main{padding:38px 14px 55px}
-  .topbar{padding:0 16px;height:62px}
-  .brand{font-size:14px}
-  .top-right{font-size:8px}
-  h1{letter-spacing:-2px}
-  .search-box{margin-top:25px}
-  .search-btn{padding:12px 13px;font-size:10px}
-  .search-icon{padding:0 8px}
-  .preview-wrap{padding:10px}
-  .card-banner{height:120px}
-  .card-main{padding:0 15px 17px}
-  .avatar-frame{width:90px;height:90px}
-  .avatar-row{margin-top:-43px}
-  .display-name{font-size:21px}
-  .panel-body{padding:13px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Profile Card Studio — PeppermintGrave</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #ece8e0;
+      --bg-surface: #f7f4ee;
+      --bg-well: #e3ded4;
+      --bg-well-focus: #ebe7de;
+      --bg-stage: #dfd9ce;
+      --border-soft: #d3cdc1;
+      --border-strong: #beb7a8;
+      --text-primary: #1f2220;
+      --text-secondary: #595e5a;
+      --text-muted: #7f847f;
+      --accent: #21705d;
+      --accent-hover: #1a5c4c;
+      --accent-light: #d8ede7;
+      --accent-text: #ffffff;
+      --danger: #b84237;
+      --warn: #b27319;
+      --shadow-bevel:
+        0 2px 5px rgba(28, 25, 20, 0.08),
+        0 1px 2px rgba(28, 25, 20, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -2px 0 rgba(30, 26, 20, 0.07);
+      --shadow-bevel-sm:
+        0 1px 3px rgba(28, 25, 20, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1.5px 0 rgba(30, 26, 20, 0.08);
+      --shadow-bevel-accent:
+        0 3px 8px rgba(33, 112, 93, 0.28),
+        0 1px 2px rgba(15, 50, 42, 0.2),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(10, 42, 34, 0.28);
+      --shadow-recessed:
+        inset 0 2px 4px rgba(30, 26, 20, 0.09),
+        inset 0 1px 1px rgba(30, 26, 20, 0.06),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+      --radius-lg: 20px;
+      --radius-md: 13px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    body.dark-studio {
+      --bg-page: #181b1a;
+      --bg-surface: #222625;
+      --bg-well: #141716;
+      --bg-well-focus: #1a1e1d;
+      --bg-stage: #121514;
+      --border-soft: #313735;
+      --border-strong: #434b48;
+      --text-primary: #f0f3f1;
+      --text-secondary: #a8b2ae;
+      --text-muted: #76807c;
+      --accent: #31947c;
+      --accent-hover: #3ca88e;
+      --accent-light: rgba(49, 148, 124, 0.18);
+      --accent-text: #ffffff;
+      --shadow-bevel:
+        0 4px 10px rgba(0, 0, 0, 0.34),
+        0 1px 2px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-bevel-sm:
+        0 2px 4px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        inset 0 -1.5px 0 rgba(0, 0, 0, 0.38);
+      --shadow-bevel-accent:
+        0 4px 12px rgba(17, 68, 56, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-recessed:
+        inset 0 2px 5px rgba(0, 0, 0, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, var(--accent), var(--accent-hover));
+      box-shadow: var(--shadow-bevel-accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Bevelled Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-bevel-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      filter: brightness(1.02);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow:
+        0 0 1px rgba(0, 0, 0, 0.12),
+        inset 0 1.5px 3px rgba(0, 0, 0, 0.09);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
+      border-color: rgba(0, 0, 0, 0.16);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-bevel-accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.06);
+      border-color: rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 20px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(330px, 0.92fr);
+      gap: 20px;
+      align-items: start;
+      flex: 1;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 8px 14px 24px;
+      }
+      .stage-column {
+        position: static !important;
+      }
+    }
+
+    /* Bevelled Panel Shell */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-bevel);
+      padding: 18px;
+    }
+
+    .stage-column {
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Lookup Bar */
+    .lookup-form {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .input-well {
+      position: relative;
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      background: var(--bg-well);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-recessed);
+      padding: 0 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-well:focus-within {
+      border-color: var(--accent);
+      background: var(--bg-well-focus);
+    }
+
+    .input-prefix {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 8px;
+      user-select: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .input-well input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 0;
+      outline: none;
+    }
+
+    .input-well input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .lookup-meta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-ids {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-bevel-sm);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn:active {
+      transform: translateY(1px);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-well);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-recessed);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .status-dot.loading {
+      background: var(--warn);
+      animation: pulse 1s infinite ease-in-out;
+    }
+
+    .status-dot.error {
+      background: var(--danger);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    /* Card Preview Mat */
+    .preview-mat {
+      position: relative;
+      background-color: var(--bg-stage);
+      background-image: radial-gradient(rgba(120, 114, 102, 0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: var(--shadow-recessed);
+      padding: 26px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+      overflow: hidden;
+    }
+
+    #cardCanvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      filter: drop-shadow(0 16px 28px rgba(18, 16, 12, 0.18));
+      transition: transform 0.2s ease;
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .export-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scale-segmented {
+      display: inline-flex;
+      background: var(--bg-well);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-recessed);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .scale-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .scale-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-bevel-sm);
+    }
+
+    /* Customization Panel */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-recessed);
+      padding: 4px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-bevel-sm);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .control-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Preset Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .preset-card {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      border-radius: 12px;
+      padding: 7px;
+      box-shadow: var(--shadow-bevel-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .preset-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .preset-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-light), var(--shadow-bevel-sm);
+    }
+
+    .preset-swatch {
+      height: 26px;
+      width: 100%;
+      border-radius: 7px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preset-swatch::after {
+      content: '';
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--swatch-accent, #21705d);
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65);
+    }
+
+    .preset-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Choice Pills */
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .option-pill {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-bevel-sm);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .option-pill:hover {
+      color: var(--text-primary);
+    }
+
+    .option-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: rgba(0, 0, 0, 0.15);
+      box-shadow: var(--shadow-bevel-accent);
+    }
+
+    /* Color Pickers */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      box-shadow: var(--shadow-recessed);
+      padding: 7px 10px;
+    }
+
+    .color-item label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .color-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .color-hex {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: var(--shadow-bevel-sm);
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 6px;
+    }
+
+    /* Sliders */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      background: var(--bg-well);
+      padding: 2px 7px;
+      border-radius: 6px;
+      box-shadow: var(--shadow-recessed);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      box-shadow: var(--shadow-recessed);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent);
+      box-shadow: var(--shadow-bevel-sm);
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    /* Tactile Toggle Switches */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 460px) {
+      .toggle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      box-shadow: var(--shadow-recessed);
+      padding: 8px 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-row span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--border-soft);
+      box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.18);
+      transition: background-color 0.18s ease;
+    }
+
+    .switch-track::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .switch input:checked + .switch-track {
+      background: var(--accent);
+    }
+
+    .switch input:checked + .switch-track::before {
+      transform: translateX(16px);
+    }
+
+    /* Form Fields in Content/Manual Tabs */
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background: var(--bg-well);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      box-shadow: var(--shadow-recessed);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea-input {
+      resize: vertical;
+      min-height: 64px;
+      line-height: 1.45;
+    }
+
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .helper-note {
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .footer-copy {
+      color: var(--text-secondary);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+  </style>
 </head>
-
 <body>
-
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-icon">R</div>
-    <div>
-      ROSTER
-      <small style="display:block">IDENTITY SYSTEM</small>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="4"></rect>
+          <circle cx="9.5" cy="11" r="2.3"></circle>
+          <path d="M14.5 10h3.5"></path>
+          <path d="M14.5 13.5h2.5"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>Roblox Profile Card Studio</h1>
+        <span>Live User ID lookup &amp; crisp PNG card export</span>
+      </div>
     </div>
-  </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm" id="btnRandomStyle" title="Randomize card theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line></svg>
+        Shuffle Look
+      </button>
+      <button type="button" class="btn btn-sm" id="btnResetStyle" title="Reset customization">
+        Reset
+      </button>
+      <button type="button" class="btn btn-sm btn-icon" id="btnToggleDark" title="Toggle workspace light/dark">
+        <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </header>
 
-  <div class="top-right">
-    <span class="live-dot"></span>
-    PUBLIC API ROUTE
-  </div>
-</header>
-
-<main>
-
-  <section class="hero">
-    <div class="eyebrow">◈ PLAYER INTELLIGENCE / 001</div>
-
-    <h1>KNOW YOUR <span>PLAYER.</span></h1>
-
-    <p class="subtitle">
-      A custom Roblox identity explorer. Find an account,
-      inspect its public profile and create your own
-      personalized player card.
-    </p>
-  </section>
-
-  <form class="search-box" id="searchForm">
-    <span class="search-icon">⌕</span>
-
-    <input
-      id="usernameInput"
-      type="text"
-      placeholder="Enter a Roblox username..."
-      autocomplete="off"
-      spellcheck="false"
-      maxlength="20"
-      aria-label="Roblox username"
-      required
-    >
-
-    <button class="search-btn" id="searchButton" type="submit">
-      SEARCH PLAYER ↗
-    </button>
-  </form>
-
-  <div class="search-hint">
-    USERNAME LOOKUP // NO LOGIN REQUIRED // PUBLIC DATA ONLY
-  </div>
-
-  <div class="status" id="status" role="status" aria-live="polite">
-    WAITING FOR INPUT...
-  </div>
-
-  <div id="workspace" class="workspace hidden">
-
-    <section class="panel">
-      <div class="panel-head">
-        <span class="panel-title">PLAYER CARD / LIVE PREVIEW</span>
-        <span class="panel-meta">RENDER_ENGINE_01</span>
+  <main class="workspace">
+    <!-- Left Column: Lookup + Live Canvas Preview + Export -->
+    <section class="stage-column">
+      <div class="panel">
+        <form class="lookup-form" id="lookupForm" autocomplete="off">
+          <div class="input-well">
+            <span class="input-prefix">ID #</span>
+            <input type="text" id="userIdInput" inputmode="numeric" pattern="[0-9]*" value="1" placeholder="Enter Roblox User ID (e.g. 156)" aria-label="Roblox User ID" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="btnFetch">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            Fetch Profile
+          </button>
+        </form>
+        <div class="lookup-meta">
+          <div class="quick-ids">
+            <span class="quick-label">Try ID:</span>
+            <button type="button" class="chip-btn quick-id" data-id="1">1 · Roblox</button>
+            <button type="button" class="chip-btn quick-id" data-id="156">156 · Builderman</button>
+            <button type="button" class="chip-btn quick-id" data-id="261">261 · Shedletsky</button>
+          </div>
+          <div class="status-pill" id="apiStatusPill">
+            <span class="status-dot" id="apiStatusDot"></span>
+            <span id="apiStatusText">Ready</span>
+          </div>
+        </div>
       </div>
 
-      <div class="panel-body">
-
-        <div class="preview-wrap">
-
-          <article class="profile-card" id="profileCard">
-
-            <div class="card-banner" id="cardBanner">
-              <div class="banner-label">
-                ROSTER // PLAYER IDENTITY
-              </div>
-
-              <div class="banner-id" id="bannerId">
-                ID: —
-              </div>
-            </div>
-
-            <div class="card-main">
-
-              <div class="avatar-row">
-
-                <div class="avatar-frame">
-                  <img
-                    id="avatar"
-                    alt="Roblox avatar"
-                    crossorigin="anonymous"
-                    src=""
-                  >
-                </div>
-
-                <div class="verified" id="verifiedLabel">
-                  ◈ ROBLOX PLAYER
-                </div>
-
-              </div>
-
-              <div class="name-area">
-                <div class="display-name" id="displayName">
-                  Player Name
-                </div>
-
-                <div class="username" id="username">
-                  @username
-                </div>
-              </div>
-
-              <div class="description" id="description">
-                Player profile description.
-              </div>
-
-              <div class="card-divider"></div>
-
-              <div class="stats">
-
-                <div class="stat">
-                  <div class="stat-value" id="friends">—</div>
-                  <div class="stat-label">FRIENDS</div>
-                </div>
-
-                <div class="stat">
-                  <div class="stat-value" id="followers">—</div>
-                  <div class="stat-label">FOLLOWERS</div>
-                </div>
-
-                <div class="stat">
-                  <div class="stat-value" id="following">—</div>
-                  <div class="stat-label">FOLLOWING</div>
-                </div>
-
-              </div>
-
-              <div class="card-footer">
-                <span id="created">ACCOUNT CREATED: —</span>
-                <strong>ROSTER®</strong>
-              </div>
-
-            </div>
-
-            <div class="card-watermark">R</div>
-
-          </article>
-
+      <div class="panel">
+        <div class="preview-mat">
+          <canvas id="cardCanvas" width="1200" height="720" aria-label="Roblox profile card preview"></canvas>
         </div>
 
-        <div class="actions">
+        <div class="stage-footer" style="margin-top: 14px;">
+          <div class="export-group">
+            <span class="quick-label">PNG Scale</span>
+            <div class="scale-segmented" role="group" aria-label="Export resolution scale">
+              <button type="button" class="scale-btn" data-scale="1">1x</button>
+              <button type="button" class="scale-btn active" data-scale="2">2x</button>
+              <button type="button" class="scale-btn" data-scale="3">3x</button>
+            </div>
+          </div>
 
-          <button class="action-btn primary" id="downloadBtn" type="button">
-            ↓ EXPORT PNG
-          </button>
-
-          <button class="action-btn" id="copyBtn" type="button">
-            COPY USER ID
-          </button>
-
-          <button class="action-btn" id="openBtn" type="button">
-            ↗ ROBLOX PROFILE
-          </button>
-
+          <div class="export-group">
+            <button type="button" class="btn" id="btnCopyPng">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy PNG
+            </button>
+            <button type="button" class="btn btn-primary" id="btnDownloadPng">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export PNG
+            </button>
+          </div>
         </div>
-
       </div>
     </section>
 
-    <aside class="panel editor-panel">
-
-      <div class="panel-head">
-        <span class="panel-title">CARD CONFIGURATION</span>
-        <span class="panel-meta">EDITOR_02</span>
+    <!-- Right Column: Customization Controls -->
+    <aside class="panel controls-panel">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="theme" role="tab" aria-selected="true">Theme</button>
+        <button type="button" class="tab-btn" data-tab="layout" role="tab" aria-selected="false">Layout</button>
+        <button type="button" class="tab-btn" data-tab="content" role="tab" aria-selected="false">Content</button>
+        <button type="button" class="tab-btn" data-tab="manual" role="tab" aria-selected="false">Data &amp; API</button>
       </div>
 
-      <div class="panel-body">
+      <!-- TAB 1: THEME -->
+      <div class="tab-pane active" id="tab-theme">
+        <div class="control-section">
+          <h2 class="section-title">Curated Presets</h2>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
 
-        <div class="editor-section">
-          <label class="editor-label">01 / THEMES</label>
-
-          <div class="theme-grid">
-            <button type="button" class="theme-btn active" data-theme="obsidian">OBSIDIAN</button>
-            <button type="button" class="theme-btn" data-theme="crimson">CRIMSON</button>
-            <button type="button" class="theme-btn" data-theme="cyber">CYBER</button>
-            <button type="button" class="theme-btn" data-theme="roblox">ROBLOX</button>
-            <button type="button" class="theme-btn" data-theme="silver">SILVER</button>
-            <button type="button" class="theme-btn" data-theme="forest">FOREST</button>
+        <div class="control-section">
+          <h2 class="section-title">Background Fill</h2>
+          <div class="pill-group" id="bgModeGroup">
+            <button type="button" class="option-pill" data-bgmode="solid">Solid</button>
+            <button type="button" class="option-pill active" data-bgmode="gradient">Gradient</button>
+            <button type="button" class="option-pill" data-bgmode="split">Split Band</button>
           </div>
         </div>
 
-        <div class="editor-section">
-          <label class="editor-label">02 / CUSTOM COLOURS</label>
-
-          <div class="color-control">
-            Accent colour
-            <input type="color" id="accentColor" value="#e34c60">
-          </div>
-
-          <div class="color-control">
-            Card background
-            <input type="color" id="backgroundColor" value="#15171e">
-          </div>
-
-          <div class="color-control">
-            Banner colour
-            <input type="color" id="bannerColor" value="#32121c">
-          </div>
-        </div>
-
-        <div class="editor-section">
-          <label class="editor-label" for="customTitle">
-            03 / CARD TITLE
-          </label>
-
-          <input
-            class="control"
-            id="customTitle"
-            value="ROSTER // PLAYER IDENTITY"
-            maxlength="35"
-          >
-        </div>
-
-        <div class="editor-section">
-          <label class="editor-label" for="customFooter">
-            04 / SIGNATURE
-          </label>
-
-          <input
-            class="control"
-            id="customFooter"
-            value="ROSTER®"
-            maxlength="25"
-          >
-        </div>
-
-        <div class="editor-section">
-          <label class="editor-label">05 / VISIBILITY</label>
-
-          <div class="toggle-row">
-            Account description
-            <input type="checkbox" id="showDescription" checked>
-          </div>
-
-          <div class="toggle-row">
-            Player statistics
-            <input type="checkbox" id="showStats" checked>
-          </div>
-
-          <div class="toggle-row">
-            Account creation date
-            <input type="checkbox" id="showCreated" checked>
-          </div>
-
-          <div class="toggle-row">
-            Player ID
-            <input type="checkbox" id="showId" checked>
-          </div>
-
-          <div class="toggle-row">
-            Roblox player label
-            <input type="checkbox" id="showLabel" checked>
+        <div class="control-section">
+          <h2 class="section-title">Colors</h2>
+          <div class="color-grid">
+            <div class="color-item">
+              <label for="colBg1">Base 1</label>
+              <div class="color-picker-wrap">
+                <span class="color-hex" id="hexBg1">#F7F4EE</span>
+                <input type="color" id="colBg1" value="#f7f4ee" />
+              </div>
+            </div>
+            <div class="color-item">
+              <label for="colBg2">Base 2</label>
+              <div class="color-picker-wrap">
+                <span class="color-hex" id="hexBg2">#E4ECE9</span>
+                <input type="color" id="colBg2" value="#e4ece9" />
+              </div>
+            </div>
+            <div class="color-item">
+              <label for="colSurface">Inner Panel</label>
+              <div class="color-picker-wrap">
+                <span class="color-hex" id="hexSurface">#FFFFFF</span>
+                <input type="color" id="colSurface" value="#ffffff" />
+              </div>
+            </div>
+            <div class="color-item">
+              <label for="colAccent">Accent</label>
+              <div class="color-picker-wrap">
+                <span class="color-hex" id="hexAccent">#21705D</span>
+                <input type="color" id="colAccent" value="#21705d" />
+              </div>
+            </div>
+            <div class="color-item">
+              <label for="colText">Primary Ink</label>
+              <div class="color-picker-wrap">
+                <span class="color-hex" id="hexText">#1C201E</span>
+                <input type="color" id="colText" value="#1c201e" />
+              </div>
+            </div>
+            <div class="color-item">
+              <label for="colMuted">Muted Ink</label>
+              <div class="color-picker-wrap">
+                <span class="color-hex" id="hexMuted">#5C6661</span>
+                <input type="color" id="colMuted" value="#5c6661" />
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="editor-section">
-          <label class="editor-label" for="avatarStyle">
-            06 / AVATAR DISPLAY
-          </label>
-
-          <select class="control" id="avatarStyle">
-            <option value="headshot">Avatar Headshot</option>
-            <option value="full">Full Avatar</option>
-            <option value="bust">Avatar Bust</option>
-          </select>
+        <div class="slider-row" id="gradientAngleRow">
+          <div class="slider-header">
+            <label for="rangeGradAngle">Gradient Angle</label>
+            <span class="slider-val" id="valGradAngle">135°</span>
+          </div>
+          <input type="range" id="rangeGradAngle" min="0" max="360" step="5" value="135" />
         </div>
 
-        <button class="action-btn" id="resetBtn" type="button" style="width:100%">
-          ↺ RESET CUSTOMIZATION
-        </button>
+        <div class="control-section">
+          <h2 class="section-title">Surface Pattern</h2>
+          <div class="pill-group" id="patternGroup">
+            <button type="button" class="option-pill" data-pattern="none">None</button>
+            <button type="button" class="option-pill active" data-pattern="studs">Roblox Studs</button>
+            <button type="button" class="option-pill" data-pattern="grid">Grid</button>
+            <button type="button" class="option-pill" data-pattern="dots">Dots</button>
+            <button type="button" class="option-pill" data-pattern="diagonal">Diagonal</button>
+            <button type="button" class="option-pill" data-pattern="rings">Rings</button>
+          </div>
+        </div>
 
-        <p class="editor-note">
-          CONFIGURATION IS LOCAL. YOUR SETTINGS DO NOT CHANGE
-          THE ACTUAL ROBLOX ACCOUNT.
-        </p>
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="rangePatternOpacity">Pattern Subtlety</label>
+            <span class="slider-val" id="valPatternOpacity">14%</span>
+          </div>
+          <input type="range" id="rangePatternOpacity" min="0" max="45" step="1" value="14" />
+        </div>
+      </div>
 
+      <!-- TAB 2: LAYOUT -->
+      <div class="tab-pane" id="tab-layout">
+        <div class="control-section">
+          <h2 class="section-title">Card Orientation &amp; Style</h2>
+          <div class="pill-group" id="layoutGroup">
+            <button type="button" class="option-pill active" data-layout="classic">Horizontal Classic</button>
+            <button type="button" class="option-pill" data-layout="vertical">Vertical Collector</button>
+            <button type="button" class="option-pill" data-layout="compact">Compact Pass</button>
+            <button type="button" class="option-pill" data-layout="banner">Banner Header</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h2 class="section-title">Avatar Pose (Live Roblox API)</h2>
+          <div class="pill-group" id="poseGroup">
+            <button type="button" class="option-pill active" data-pose="headshot">Headshot</button>
+            <button type="button" class="option-pill" data-pose="bust">Bust</button>
+            <button type="button" class="option-pill" data-pose="full">Full Body</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h2 class="section-title">Avatar Frame Shape</h2>
+          <div class="pill-group" id="avatarShapeGroup">
+            <button type="button" class="option-pill active" data-shape="squircle">Squircle</button>
+            <button type="button" class="option-pill" data-shape="circle">Circle</button>
+            <button type="button" class="option-pill" data-shape="hex">Hexagon</button>
+            <button type="button" class="option-pill" data-shape="rounded">Tile</button>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="rangeRadius">Corner Radius</label>
+            <span class="slider-val" id="valRadius">26px</span>
+          </div>
+          <input type="range" id="rangeRadius" min="0" max="44" step="2" value="26" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="rangeBevel">Bevel Depth</label>
+            <span class="slider-val" id="valBevel">70%</span>
+          </div>
+          <input type="range" id="rangeBevel" min="0" max="100" step="5" value="70" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <label for="rangeBorder">Outer Frame Border</label>
+            <span class="slider-val" id="valBorder">3px</span>
+          </div>
+          <input type="range" id="rangeBorder" min="0" max="10" step="1" value="3" />
+        </div>
+
+        <div class="control-section">
+          <h2 class="section-title">Card Typography</h2>
+          <div class="pill-group" id="fontGroup">
+            <button type="button" class="option-pill active" data-font="Plus Jakarta Sans">Jakarta</button>
+            <button type="button" class="option-pill" data-font="Space Grotesk">Grotesk</button>
+            <button type="button" class="option-pill" data-font="DM Serif Display">Editorial Serif</button>
+            <button type="button" class="option-pill" data-font="JetBrains Mono">Mono</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CONTENT -->
+      <div class="tab-pane" id="tab-content">
+        <div class="control-section">
+          <h2 class="section-title">Visible Card Elements</h2>
+          <div class="toggle-grid">
+            <label class="toggle-row">
+              <span>@Username</span>
+              <span class="switch"><input type="checkbox" id="togUsername" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>User ID Chip</span>
+              <span class="switch"><input type="checkbox" id="togUserId" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Verified Badge</span>
+              <span class="switch"><input type="checkbox" id="togVerified" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Bio / About</span>
+              <span class="switch"><input type="checkbox" id="togBio" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Social Stats</span>
+              <span class="switch"><input type="checkbox" id="togStats" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Join Date</span>
+              <span class="switch"><input type="checkbox" id="togJoinDate" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Account Age</span>
+              <span class="switch"><input type="checkbox" id="togAge" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Primary Group</span>
+              <span class="switch"><input type="checkbox" id="togGroup" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>Avatar Ring</span>
+              <span class="switch"><input type="checkbox" id="togAvatarRing" checked /><span class="switch-track"></span></span>
+            </label>
+            <label class="toggle-row">
+              <span>ID Barcode</span>
+              <span class="switch"><input type="checkbox" id="togBarcode" checked /><span class="switch-track"></span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field-stack">
+          <div class="field-group">
+            <label for="inputCustomTag">Custom Role / Status Pill (Optional)</label>
+            <input type="text" id="inputCustomTag" class="text-input" maxlength="28" placeholder="e.g. Builder, Scripter, Verified Dev" />
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="selectStatFormat">Number Format</label>
+              <select id="selectStatFormat" class="select-input">
+                <option value="compact" selected>Compact (1.4M)</option>
+                <option value="exact">Exact (1,420,500)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="selectCardCredit">Card Corner Stamp</label>
+              <select id="selectCardCredit" class="select-input">
+                <option value="none" selected>None (Clean)</option>
+                <option value="roblox">ROBLOX PASS</option>
+                <option value="peppermint">PeppermintGrave</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: DATA & API -->
+      <div class="tab-pane" id="tab-manual">
+        <div class="control-section">
+          <h2 class="section-title">Live API Relay (No Backend)</h2>
+          <div class="field-group">
+            <label for="selectRelay">CORS Relay Strategy</label>
+            <select id="selectRelay" class="select-input">
+              <option value="auto" selected>Auto (RoProxy → CorsProxy → AllOrigins)</option>
+              <option value="roproxy">RoProxy Only</option>
+              <option value="corsproxy">CorsProxy.io Only</option>
+              <option value="allorigins">AllOrigins Only</option>
+            </select>
+          </div>
+          <p class="helper-note">
+            Fetches live profile, headshot/bust/full-body thumbnail, friends, followers, following, and primary group directly from Roblox public endpoints in your browser.
+          </p>
+        </div>
+
+        <div class="control-section">
+          <h2 class="section-title">Custom Media Override</h2>
+          <div class="upload-row">
+            <button type="button" class="btn btn-sm" id="btnUploadAvatar">Upload Avatar</button>
+            <button type="button" class="btn btn-sm" id="btnUploadBanner">Upload Banner</button>
+            <button type="button" class="btn btn-sm" id="btnClearMedia">Clear Uploads</button>
+            <input type="file" id="fileAvatar" class="file-input-hidden" accept="image/*" />
+            <input type="file" id="fileBanner" class="file-input-hidden" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h2 class="section-title">Profile Field Overrides</h2>
+          <div class="field-stack">
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="editDisplayName">Display Name</label>
+                <input type="text" id="editDisplayName" class="text-input" />
+              </div>
+              <div class="field-group">
+                <label for="editUsername">Username</label>
+                <input type="text" id="editUsername" class="text-input" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="editBio">Bio / Description</label>
+              <textarea id="editBio" class="textarea-input" rows="3"></textarea>
+            </div>
+
+            <div class="field-row-3">
+              <div class="field-group">
+                <label for="editFriends">Friends</label>
+                <input type="number" id="editFriends" class="text-input" min="0" />
+              </div>
+              <div class="field-group">
+                <label for="editFollowers">Followers</label>
+                <input type="number" id="editFollowers" class="text-input" min="0" />
+              </div>
+              <div class="field-group">
+                <label for="editFollowing">Following</label>
+                <input type="number" id="editFollowing" class="text-input" min="0" />
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="editJoinDate">Join Date (YYYY-MM-DD)</label>
+                <input type="text" id="editJoinDate" class="text-input" placeholder="2006-02-27" />
+              </div>
+              <div class="field-group">
+                <label for="editGroup">Primary Group</label>
+                <input type="text" id="editGroup" class="text-input" placeholder="None" />
+              </div>
+            </div>
+
+            <label class="toggle-row">
+              <span>Account Has Verified Badge</span>
+              <span class="switch"><input type="checkbox" id="editVerified" /><span class="switch-track"></span></span>
+            </label>
+          </div>
+        </div>
       </div>
     </aside>
-
-  </div>
-
-  <section
-    class="panel"
-    id="welcomePanel"
-    style="max-width:680px;margin:35px auto 0"
-  >
-    <div class="panel-body empty-state">
-      <div class="empty-icon">◇</div>
-
-      <strong>NO PLAYER SELECTED</strong>
-
-      <p>
-        Enter a Roblox username above to generate a profile.
-        Your custom card editor will appear after a successful lookup.
-      </p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  ROSTER <span>◆</span> ROBLOX IDENTITY SYSTEM
-  <br><br>
-  AN INDEPENDENT COMMUNITY TOOL. NOT AFFILIATED WITH ROBLOX CORPORATION.
-</footer>
-
-<script>
-"use strict";
-
-/* ROSTER // API CONFIGURATION */
-
-const API = {
-  users: "https://users.roblox.com",
-  thumbnails: "https://thumbnails.roblox.com",
-  friends: "https://friends.roblox.com"
-};
-
-const CORS_PROXY = "https://proxy.cors.dev/";
-
-let currentPlayer = null;
-let currentAvatarImages = {};
-let currentTheme = "obsidian";
-let searchController = null;
-
-const $ = id => document.getElementById(id);
-
-/* CORS PROXY */
-
-function proxiedURL(url) {
-  if (!url) return null;
-
-  if (url.startsWith(CORS_PROXY)) {
-    return url;
-  }
-
-  return CORS_PROXY + url;
-}
-
-/* UNIVERSAL GET REQUEST */
-
-async function request(url, signal) {
-  const target = proxiedURL(url);
-
-  let response;
-
-  try {
-    response = await fetch(target, {
-      method: "GET",
-      credentials: "omit",
-      headers: {
-        Accept: "application/json"
-      },
-      signal
-    });
-  } catch (error) {
-    if (error.name === "AbortError") {
-      throw error;
-    }
-
-    throw new Error(
-      "Could not connect to the public API gateway. Check your internet connection or try again."
-    );
-  }
-
-  if (!response.ok) {
-    const proxyError = response.headers.get("X-Cors-Error");
-
-    if (response.status === 429) {
-      throw new Error(
-        "API RATE LIMIT REACHED. Please wait before searching again."
-      );
-    }
-
-    throw new Error(
-      `API REQUEST FAILED: HTTP ${response.status}` +
-      (proxyError ? ` (${proxyError})` : "")
-    );
-  }
-
-  try {
-    return await response.json();
-  } catch {
-    throw new Error("The API returned an invalid JSON response.");
-  }
-}
-
-/* OPTIONAL API REQUEST */
-
-async function optionalRequest(url, signal) {
-  try {
-    return await request(url, signal);
-  } catch (error) {
-    if (error.name === "AbortError") {
-      throw error;
-    }
-
-    console.warn("Optional API unavailable:", url, error);
-    return null;
-  }
-}
-
-/* STATUS */
-
-function setStatus(message, type = "") {
-  const el = $("status");
-  el.className = "status " + type;
-  el.textContent = message;
-}
-
-/* NUMBER FORMAT */
-
-function numberFormat(value) {
-  if (value === null || value === undefined) {
-    return "—";
-  }
-
-  return new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    maximumFractionDigits: 1
-  }).format(value);
-}
-
-/* DATE FORMAT */
-
-function formatDate(value) {
-  if (!value) return "UNKNOWN";
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "UNKNOWN";
-  }
-
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  }).toUpperCase();
-}
-
-/* USERNAME LOOKUP - GET METHOD */
-
-async function usernameLookup(username, signal) {
-  const url =
-    `${API.users}/v1/users/search?keyword=${encodeURIComponent(username)}&limit=10`;
-
-  const result = await request(url, signal);
-
-  if (!Array.isArray(result.data)) {
-    throw new Error("Unexpected username search response.");
-  }
-
-  const matches = result.data.filter(user =>
-    user.name?.toLowerCase() === username.toLowerCase()
-  );
-
-  return {
-    data: matches
-  };
-}
-
-/* ROBLOX PLAYER LOOKUP */
-
-async function getPlayer(username, signal) {
-  const lookup = await usernameLookup(username, signal);
-
-  if (!lookup.data.length) {
-    throw new Error(
-      "No exact Roblox username match found. Check the spelling."
-    );
-  }
-
-  const result = lookup.data[0];
-  const id = result.id;
-
-  if (!id) {
-    throw new Error("Roblox returned an invalid user ID.");
-  }
-
-  /* Fetch public profile, avatar renders and social counts */
-
-  const [
-    profile,
-    headshot,
-    fullAvatar,
-    bust,
-    friends,
-    followers,
-    following
-  ] = await Promise.all([
-
-    optionalRequest(
-      `${API.users}/v1/users/${id}`,
-      signal
-    ),
-
-    optionalRequest(
-      `${API.thumbnails}/v1/users/avatar-headshot?userIds=${id}&size=420x420&format=Png&isCircular=false`,
-      signal
-    ),
-
-    optionalRequest(
-      `${API.thumbnails}/v1/users/avatar?userIds=${id}&size=720x720&format=Png&isCircular=false`,
-      signal
-    ),
-
-    optionalRequest(
-      `${API.thumbnails}/v1/users/avatar-bust?userIds=${id}&size=420x420&format=Png&isCircular=false`,
-      signal
-    ),
-
-    optionalRequest(
-      `${API.friends}/v1/users/${id}/friends/count`,
-      signal
-    ),
-
-    optionalRequest(
-      `${API.friends}/v1/users/${id}/followers/count`,
-      signal
-    ),
-
-    optionalRequest(
-      `${API.friends}/v1/users/${id}/followings/count`,
-      signal
-    )
-
-  ]);
-
-  function getImage(data) {
-    const imageUrl = data?.data?.[0]?.imageUrl;
-    return imageUrl ? proxiedURL(imageUrl) : null;
-  }
-
-  const data = profile || result;
-
-  return {
-    id: id,
-
-    name: data.name || result.name || username,
-
-    displayName:
-      data.displayName ||
-      result.displayName ||
-      result.name ||
-      username,
-
-    description: data.description || "",
-
-    created: data.created || null,
-
-    banned: data.isBanned === true,
-
-    friends: friends?.count ?? null,
-
-    followers: followers?.count ?? null,
-
-    following: following?.count ?? null,
-
-    headshot: getImage(headshot),
-
-    fullAvatar: getImage(fullAvatar),
-
-    bust: getImage(bust)
-  };
-}
-
-/* SEARCH ENGINE */
-
-$("searchForm").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const username = $("usernameInput").value.trim();
-
-  if (!username) {
-    setStatus("ENTER A ROBLOX USERNAME FIRST.", "error");
-    return;
-  }
-
-  if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-    setStatus("INVALID USERNAME FORMAT.", "error");
-    return;
-  }
-
-  /* Cancel previous search if necessary */
-
-  if (searchController) {
-    searchController.abort();
-  }
-
-  searchController = new AbortController();
-
-  const signal = searchController.signal;
-
-  $("searchButton").disabled = true;
-
-  $("searchButton").innerHTML =
-    '<span class="loader"></span>';
-
-  setStatus("CONNECTING TO ROBLOX API GATEWAY...");
-
-  try {
-    const player = await getPlayer(username, signal);
-
-    if (signal.aborted) return;
-
-    currentPlayer = player;
-
-    currentAvatarImages = {
-      headshot: player.headshot,
-      full: player.fullAvatar,
-      bust: player.bust
-    };
-
-    renderPlayer(player);
-
-    $("workspace").classList.remove("hidden");
-    $("welcomePanel").classList.add("hidden");
-
-    $("workspace").style.animation = "enter .4s ease";
-
-    setStatus(
-      "PLAYER FOUND // ID " + player.id,
-      "success"
-    );
-
-  } catch (error) {
-    if (error.name === "AbortError") return;
-
-    console.error("ROSTER lookup error:", error);
-
-    let message = error.message || "Unknown error.";
-
-    setStatus(message.toUpperCase(), "error");
-
-  } finally {
-    if (searchController?.signal === signal) {
-      $("searchButton").disabled = false;
-      $("searchButton").textContent = "SEARCH PLAYER ↗";
-    }
-  }
-});
-
-/* PROFILE RENDERING */
-
-function renderPlayer(player) {
-  $("displayName").textContent = player.displayName;
-
-  $("username").textContent = "@" + player.name;
-
-  $("description").textContent =
-    player.description ||
-    "This player has no public description.";
-
-  $("bannerId").textContent = "ID: " + player.id;
-
-  $("friends").textContent =
-    numberFormat(player.friends);
-
-  $("followers").textContent =
-    numberFormat(player.followers);
-
-  $("following").textContent =
-    numberFormat(player.following);
-
-  $("created").textContent =
-    "ACCOUNT CREATED: " + formatDate(player.created);
-
-  $("verifiedLabel").textContent =
-    player.banned
-      ? "◈ MODERATED ACCOUNT"
-      : "◈ ROBLOX PLAYER";
-
-  $("verifiedLabel").style.color =
-    player.banned ? "#ff7788" : "var(--card-accent)";
-
-  applyAvatarStyle();
-  applyVisibility();
-}
-
-/* AVATAR RENDERING */
-
-function applyAvatarStyle() {
-  if (!currentPlayer) return;
-
-  const style = $("avatarStyle").value;
-
-  const image = currentAvatarImages[style];
-
-  const fallback = currentAvatarImages.headshot;
-
-  const avatar = $("avatar");
-
-  avatar.onerror = function() {
-    if (this.dataset.fallbackUsed !== "true" && fallback) {
-      this.dataset.fallbackUsed = "true";
-      this.src = fallback;
-    } else {
-      this.removeAttribute("src");
-    }
-  };
-
-  avatar.dataset.fallbackUsed = "false";
-
-  if (image) {
-    avatar.src = image;
-  } else if (fallback) {
-    avatar.src = fallback;
-
-    setStatus(
-      "SELECTED AVATAR RENDER UNAVAILABLE. USING HEADSHOT.",
-      "error"
-    );
-  } else {
-    avatar.removeAttribute("src");
-
-    setStatus(
-      "AVATAR IMAGE UNAVAILABLE.",
-      "error"
-    );
-  }
-}
-
-$("avatarStyle").addEventListener(
-  "change",
-  applyAvatarStyle
-);
-
-/* THEMES */
-
-const themes = {
-  obsidian: {
-    accent:"#e34c60",
-    bg:"#15171e",
-    banner:"#32121c"
-  },
-
-  crimson: {
-    accent:"#ff526c",
-    bg:"#1b1017",
-    banner:"#66192c"
-  },
-
-  cyber: {
-    accent:"#54d9e8",
-    bg:"#101b23",
-    banner:"#123c48"
-  },
-
-  roblox: {
-    accent:"#ef4545",
-    bg:"#171719",
-    banner:"#3e1515"
-  },
-
-  silver: {
-    accent:"#c6d0df",
-    bg:"#171b23",
-    banner:"#384150"
-  },
-
-  forest: {
-    accent:"#58e0b0",
-    bg:"#101d19",
-    banner:"#123e32"
-  }
-};
-
-/* SET THEME */
-
-function setTheme(name) {
-  const theme = themes[name];
-
-  if (!theme) return;
-
-  currentTheme = name;
-
-  $("accentColor").value = theme.accent;
-  $("backgroundColor").value = theme.bg;
-  $("bannerColor").value = theme.banner;
-
-  applyColors();
-
-  document.querySelectorAll(".theme-btn").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.theme === name
-    );
-  });
-}
-
-/* APPLY CUSTOM COLORS */
-
-function applyColors() {
-  const card = $("profileCard");
-
-  const accent = $("accentColor").value;
-  const bg = $("backgroundColor").value;
-  const banner = $("bannerColor").value;
-
-  card.style.setProperty("--card-accent", accent);
-  card.style.setProperty("--card-bg", bg);
-
-  $("cardBanner").style.background =
-    `radial-gradient(circle at 80% 20%,#ffffff25,transparent 25%),
-    linear-gradient(120deg,${banner},#191a26 65%,#102b32)`;
-
-  $("verifiedLabel").style.color = accent;
-}
-
-/* THEME BUTTONS */
-
-document.querySelectorAll(".theme-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    setTheme(button.dataset.theme);
-  });
-});
-
-/* COLOR INPUTS */
-
-[
-  "accentColor",
-  "backgroundColor",
-  "bannerColor"
-].forEach(id => {
-  $(id).addEventListener("input", applyColors);
-});
-
-/* CARD TITLE */
-
-$("customTitle").addEventListener("input", event => {
-  $("cardBanner").querySelector(
-    ".banner-label"
-  ).textContent = event.target.value;
-});
-
-/* CARD SIGNATURE */
-
-$("customFooter").addEventListener("input", event => {
-  $("profileCard").querySelector(
-    ".card-footer strong"
-  ).textContent = event.target.value;
-});
-
-/* VISIBILITY SETTINGS */
-
-function applyVisibility() {
-  $("description").style.display =
-    $("showDescription").checked ? "" : "none";
-
-  $("profileCard").querySelector(
-    ".stats"
-  ).style.display =
-    $("showStats").checked ? "" : "none";
-
-  $("created").style.display =
-    $("showCreated").checked ? "" : "none";
-
-  $("bannerId").style.display =
-    $("showId").checked ? "" : "none";
-
-  $("verifiedLabel").style.display =
-    $("showLabel").checked ? "" : "none";
-}
-
-[
-  "showDescription",
-  "showStats",
-  "showCreated",
-  "showId",
-  "showLabel"
-].forEach(id => {
-  $(id).addEventListener("change", applyVisibility);
-});
-
-/* PNG EXPORT */
-
-$("downloadBtn").addEventListener("click", async () => {
-  if (!currentPlayer) return;
-
-  if (typeof html2canvas !== "function") {
-    setStatus(
-      "PNG EXPORT LIBRARY COULD NOT LOAD.",
-      "error"
-    );
-    return;
-  }
-
-  const button = $("downloadBtn");
-
-  button.disabled = true;
-  button.textContent = "RENDERING...";
-
-  try {
-    const avatar = $("avatar");
-
-    if (avatar.src && !avatar.complete) {
-      await new Promise((resolve, reject) => {
-        avatar.onload = resolve;
-        avatar.onerror = reject;
-      });
-    }
-
-    const canvas = await html2canvas(
-      $("profileCard"),
-      {
-        scale: 3,
-        backgroundColor: null,
-        useCORS: true,
-        allowTaint: false,
-        logging: false
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-copy">© 2026 PeppermintGrave</span>
+    <span>Standalone client-side generator · Not affiliated with Roblox Corporation</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Curated Non-Generic Card Presets ---
+      const PRESETS = [
+        {
+          id: 'porcelain',
+          name: 'Porcelain',
+          bgMode: 'gradient',
+          bg1: '#f7f4ee',
+          bg2: '#e4ece9',
+          surface: '#ffffff',
+          accent: '#21705d',
+          text: '#1c201e',
+          muted: '#5c6661',
+          pattern: 'studs',
+          patternOpacity: 14,
+          gradAngle: 135
+        },
+        {
+          id: 'peppermint',
+          name: 'Peppermint',
+          bgMode: 'gradient',
+          bg1: '#163d34',
+          bg2: '#0f2722',
+          surface: '#1d4c41',
+          accent: '#6ee0be',
+          text: '#f1faf7',
+          muted: '#a2cabd',
+          pattern: 'studs',
+          patternOpacity: 16,
+          gradAngle: 145
+        },
+        {
+          id: 'obsidian',
+          name: 'Obsidian',
+          bgMode: 'gradient',
+          bg1: '#1a1c1e',
+          bg2: '#272b2f',
+          surface: '#23272b',
+          accent: '#e8a848',
+          text: '#f4f5f6',
+          muted: '#9ba3ab',
+          pattern: 'grid',
+          patternOpacity: 16,
+          gradAngle: 120
+        },
+        {
+          id: 'classic-brick',
+          name: 'Classic Brick',
+          bgMode: 'split',
+          bg1: '#c63b33',
+          bg2: '#f4efe6',
+          surface: '#ffffff',
+          accent: '#c63b33',
+          text: '#1e1c1a',
+          muted: '#665f59',
+          pattern: 'studs',
+          patternOpacity: 18,
+          gradAngle: 135
+        },
+        {
+          id: 'cobalt',
+          name: 'Cobalt',
+          bgMode: 'gradient',
+          bg1: '#1c335e',
+          bg2: '#12213d',
+          surface: '#233f73',
+          accent: '#7ab3ff',
+          text: '#f3f7ff',
+          muted: '#a7bee3',
+          pattern: 'dots',
+          patternOpacity: 20,
+          gradAngle: 150
+        },
+        {
+          id: 'matcha',
+          name: 'Matcha',
+          bgMode: 'gradient',
+          bg1: '#eef3e6',
+          bg2: '#d7e2c8',
+          surface: '#fafcf7',
+          accent: '#4a6b38',
+          text: '#232b1e',
+          muted: '#5e6b54',
+          pattern: 'rings',
+          patternOpacity: 14,
+          gradAngle: 130
+        },
+        {
+          id: 'clay',
+          name: 'Warm Clay',
+          bgMode: 'gradient',
+          bg1: '#f5e7dc',
+          bg2: '#e7cbb8',
+          surface: '#fdf8f4',
+          accent: '#b85035',
+          text: '#2b1e19',
+          muted: '#73584d',
+          pattern: 'diagonal',
+          patternOpacity: 13,
+          gradAngle: 140
+        },
+        {
+          id: 'terminal',
+          name: 'Slate Ink',
+          bgMode: 'solid',
+          bg1: '#15191d',
+          bg2: '#15191d',
+          surface: '#1e242a',
+          accent: '#54c7a3',
+          text: '#e6edf3',
+          muted: '#8494a4',
+          pattern: 'grid',
+          patternOpacity: 20,
+          gradAngle: 90
+        }
+      ];
+
+      // --- App State ---
+      const defaultStyle = {
+        presetId: 'porcelain',
+        bgMode: 'gradient',
+        bg1: '#f7f4ee',
+        bg2: '#e4ece9',
+        surface: '#ffffff',
+        accent: '#21705d',
+        text: '#1c201e',
+        muted: '#5c6661',
+        gradAngle: 135,
+        pattern: 'studs',
+        patternOpacity: 14,
+        layout: 'classic', // classic, vertical, compact, banner
+        pose: 'headshot',  // headshot, bust, full
+        avatarShape: 'squircle', // squircle, circle, hex, rounded
+        radius: 26,
+        bevel: 70,
+        border: 3,
+        font: 'Plus Jakarta Sans',
+        showUsername: true,
+        showUserId: true,
+        showVerified: true,
+        showBio: true,
+        showStats: true,
+        showJoinDate: true,
+        showAge: true,
+        showGroup: true,
+        showAvatarRing: true,
+        showBarcode: true,
+        customTag: '',
+        statFormat: 'compact',
+        cardCredit: 'none'
+      };
+
+      const state = {
+        profile: {
+          id: 1,
+          name: 'Roblox',
+          displayName: 'Roblox',
+          description: 'Welcome to the Roblox profile! This is where you can check out the newest items in the catalog, and get a jumpstart on exploring and building on our Imagination Platform.',
+          created: '2006-02-27T21:06:40.3Z',
+          hasVerifiedBadge: true,
+          isBanned: false,
+          friendsCount: 0,
+          followersCount: 0,
+          followingCount: 0,
+          primaryGroup: 'Roblox',
+          avatarUrl: null
+        },
+        style: Object.assign({}, defaultStyle),
+        exportScale: 2,
+        relayMode: 'auto',
+        avatarImg: null,
+        customAvatarImg: null,
+        customBannerImg: null,
+        poseCache: {},
+        isFetching: false
+      };
+
+      // --- DOM References ---
+      const canvas = document.getElementById('cardCanvas');
+      const ctx = canvas.getContext('2d');
+      const lookupForm = document.getElementById('lookupForm');
+      const userIdInput = document.getElementById('userIdInput');
+      const btnFetch = document.getElementById('btnFetch');
+      const apiStatusDot = document.getElementById('apiStatusDot');
+      const apiStatusText = document.getElementById('apiStatusText');
+      const presetGrid = document.getElementById('presetGrid');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2600);
       }
-    );
 
-    const link = document.createElement("a");
+      function setApiStatus(mode, text) {
+        apiStatusDot.className = 'status-dot' + (mode === 'loading' ? ' loading' : mode === 'error' ? ' error' : '');
+        apiStatusText.textContent = text;
+      }
 
-    link.download =
-      "ROSTER-" +
-      currentPlayer.name +
-      "-" +
-      currentPlayer.id +
-      ".png";
+      // --- Color Helpers ---
+      function hexToRgb(hex) {
+        const clean = (hex || '#000000').replace('#', '');
+        const num = parseInt(clean.length === 3
+          ? clean.split('').map(c => c + c).join('')
+          : clean, 16);
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255
+        };
+      }
 
-    link.href = canvas.toDataURL("image/png");
+      function rgba(hex, alpha) {
+        const { r, g, b } = hexToRgb(hex);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
 
-    link.click();
+      function isColorDark(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum < 0.52;
+      }
 
-    setStatus(
-      "PROFILE CARD EXPORTED SUCCESSFULLY.",
-      "success"
-    );
+      function formatNumber(n) {
+        const num = Number(n);
+        if (!Number.isFinite(num) || num < 0) return '—';
+        if (state.style.statFormat === 'exact') {
+          return Math.round(num).toLocaleString('en-US');
+        }
+        if (num >= 1e9) return (num / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+        if (num >= 1e6) return (num / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (num >= 1e3) return (num / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+        return String(Math.round(num));
+      }
 
-  } catch (error) {
-    console.error("PNG export error:", error);
+      function formatJoinDate(iso) {
+        if (!iso) return { label: 'Unknown', age: '' };
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return { label: String(iso).slice(0, 10), age: '' };
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const label = `${months[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+        const now = new Date();
+        const diffDays = Math.max(0, Math.floor((now - d) / 86400000));
+        let age = '';
+        if (diffDays >= 365) {
+          const yrs = Math.floor(diffDays / 365.25);
+          age = `${yrs} yr${yrs === 1 ? '' : 's'}`;
+        } else if (diffDays >= 30) {
+          const mos = Math.floor(diffDays / 30);
+          age = `${mos} mo${mos === 1 ? '' : 's'}`;
+        } else {
+          age = `${diffDays}d`;
+        }
+        return { label, age };
+      }
 
-    setStatus(
-      "EXPORT FAILED. CHECK IMAGE ACCESS AND BROWSER PERMISSIONS.",
-      "error"
-    );
+      // --- Client-Side Multi-Relay Roblox API Fetcher ---
+      function buildRelayUrls(subdomain, path) {
+        const directRoblox = `https://${subdomain}.roblox.com${path}`;
+        const roproxy = `https://${subdomain}.roproxy.com${path}`;
+        const corsproxy = `https://corsproxy.io/?url=${encodeURIComponent(directRoblox)}`;
+        const allorigins = `https://api.allorigins.win/raw?url=${encodeURIComponent(directRoblox)}`;
 
-  } finally {
-    button.disabled = false;
-    button.textContent = "↓ EXPORT PNG";
-  }
-});
+        if (state.relayMode === 'roproxy') return [roproxy];
+        if (state.relayMode === 'corsproxy') return [corsproxy];
+        if (state.relayMode === 'allorigins') return [allorigins];
+        return [roproxy, corsproxy, allorigins];
+      }
 
-/* COPY USER ID */
+      async function fetchRobloxJson(subdomain, path, timeoutMs = 8500) {
+        const urls = buildRelayUrls(subdomain, path);
+        let lastErr = null;
+        for (const url of urls) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) {
+              lastErr = new Error(`HTTP ${res.status}`);
+              if (res.status === 404 || res.status === 400) {
+                throw lastErr;
+              }
+              continue;
+            }
+            return await res.json();
+          } catch (err) {
+            clearTimeout(timer);
+            lastErr = err;
+            if (err && String(err.message).includes('HTTP 404')) {
+              throw err;
+            }
+          }
+        }
+        throw lastErr || new Error('Network request failed');
+      }
 
-$("copyBtn").addEventListener("click", async () => {
-  if (!currentPlayer) return;
+      async function loadImageSafeForCanvas(imageUrl) {
+        if (!imageUrl) return null;
+        const candidates = [
+          imageUrl,
+          `https://corsproxy.io/?url=${encodeURIComponent(imageUrl)}`,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(imageUrl)}`
+        ];
 
-  try {
-    await navigator.clipboard.writeText(
-      String(currentPlayer.id)
-    );
+        for (const url of candidates) {
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onloadend = () => resolve(reader.result);
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            const img = await new Promise((resolve, reject) => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = reject;
+              el.src = dataUrl;
+            });
+            return img;
+          } catch (_) {
+            // Try next candidate
+          }
+        }
+        return null;
+      }
 
-    setStatus(
-      "USER ID COPIED TO CLIPBOARD.",
-      "success"
-    );
+      function getThumbnailPath(userId, pose) {
+        if (pose === 'bust') {
+          return `/v1/users/avatar-bust?userIds=${userId}&size=420x420&format=Png&isCircular=false`;
+        }
+        if (pose === 'full') {
+          return `/v1/users/avatar?userIds=${userId}&size=420x420&format=Png&isCircular=false`;
+        }
+        return `/v1/users/avatar-headshot?userIds=${userId}&size=420x420&format=Png&isCircular=false`;
+      }
 
-  } catch (error) {
-    console.error(error);
+      async function fetchAvatarPose(userId, pose) {
+        const cacheKey = `${userId}:${pose}`;
+        if (state.poseCache[cacheKey]) {
+          state.avatarImg = state.poseCache[cacheKey];
+          renderCard();
+          return;
+        }
+        try {
+          const thumbData = await fetchRobloxJson('thumbnails', getThumbnailPath(userId, pose));
+          const item = thumbData && thumbData.data && thumbData.data[0];
+          if (item && item.imageUrl) {
+            state.profile.avatarUrl = item.imageUrl;
+            const img = await loadImageSafeForCanvas(item.imageUrl);
+            if (img) {
+              state.poseCache[cacheKey] = img;
+              state.avatarImg = img;
+              renderCard();
+            }
+          }
+        } catch (_) {
+          // Keep fallback silhouette if thumbnail fetch fails
+        }
+      }
 
-    setStatus(
-      "CLIPBOARD ACCESS UNAVAILABLE.",
-      "error"
-    );
-  }
-});
+      async function lookupUserById(rawId, silent = false) {
+        const cleanId = String(rawId || '').replace(/[^0-9]/g, '');
+        if (!cleanId) {
+          if (!silent) showToast('Enter a valid numeric Roblox User ID');
+          return;
+        }
 
-/* OPEN ROBLOX PROFILE */
+        state.isFetching = true;
+        btnFetch.disabled = true;
+        setApiStatus('loading', `Fetching #${cleanId}...`);
 
-$("openBtn").addEventListener("click", () => {
-  if (!currentPlayer) return;
+        try {
+          const user = await fetchRobloxJson('users', `/v1/users/${cleanId}`);
+          if (!user || !user.id) {
+            throw new Error('User not found');
+          }
 
-  window.open(
-    `https://www.roblox.com/users/${currentPlayer.id}/profile`,
-    "_blank",
-    "noopener,noreferrer"
-  );
-});
+          state.profile.id = user.id;
+          state.profile.name = user.name || 'Unknown';
+          state.profile.displayName = user.displayName || user.name || 'Unknown';
+          state.profile.description = user.description || '';
+          state.profile.created = user.created || '';
+          state.profile.hasVerifiedBadge = Boolean(user.hasVerifiedBadge);
+          state.profile.isBanned = Boolean(user.isBanned);
+          state.profile.friendsCount = null;
+          state.profile.followersCount = null;
+          state.profile.followingCount = null;
+          state.profile.primaryGroup = '';
+          state.avatarImg = null;
 
-/* RESET CUSTOMIZATION */
+          syncManualFieldsFromProfile();
+          renderCard();
 
-$("resetBtn").addEventListener("click", () => {
-  setTheme("obsidian");
+          // Fetch thumbnail, social counts, and groups in parallel
+          const [thumbRes, friendsRes, followersRes, followingRes, groupsRes] = await Promise.allSettled([
+            fetchRobloxJson('thumbnails', getThumbnailPath(cleanId, state.style.pose)),
+            fetchRobloxJson('friends', `/v1/users/${cleanId}/friends/count`),
+            fetchRobloxJson('friends', `/v1/users/${cleanId}/followers/count`),
+            fetchRobloxJson('friends', `/v1/users/${cleanId}/followings/count`),
+            fetchRobloxJson('groups', `/v2/users/${cleanId}/groups/roles`)
+          ]);
 
-  $("customTitle").value =
-    "ROSTER // PLAYER IDENTITY";
+          if (friendsRes.status === 'fulfilled' && typeof friendsRes.value.count === 'number') {
+            state.profile.friendsCount = friendsRes.value.count;
+          }
+          if (followersRes.status === 'fulfilled' && typeof followersRes.value.count === 'number') {
+            state.profile.followersCount = followersRes.value.count;
+          }
+          if (followingRes.status === 'fulfilled' && typeof followingRes.value.count === 'number') {
+            state.profile.followingCount = followingRes.value.count;
+          }
+          if (groupsRes.status === 'fulfilled' && Array.isArray(groupsRes.value.data) && groupsRes.value.data.length > 0) {
+            const topGroup = groupsRes.value.data[0];
+            if (topGroup && topGroup.group && topGroup.group.name) {
+              state.profile.primaryGroup = topGroup.group.name;
+            }
+          }
 
-  $("customFooter").value = "ROSTER®";
+          if (thumbRes.status === 'fulfilled' && thumbRes.value && thumbRes.value.data && thumbRes.value.data[0]) {
+            const imgUrl = thumbRes.value.data[0].imageUrl;
+            state.profile.avatarUrl = imgUrl;
+            const img = await loadImageSafeForCanvas(imgUrl);
+            if (img) {
+              state.poseCache[`${cleanId}:${state.style.pose}`] = img;
+              state.avatarImg = img;
+            }
+          }
 
-  $("showDescription").checked = true;
-  $("showStats").checked = true;
-  $("showCreated").checked = true;
-  $("showId").checked = true;
-  $("showLabel").checked = true;
+          syncManualFieldsFromProfile();
+          renderCard();
+          setApiStatus('ok', `Live · @${state.profile.name}`);
+          if (!silent) showToast(`Loaded ${state.profile.displayName} (#${state.profile.id})`);
+        } catch (err) {
+          const notFound = err && String(err.message).includes('404');
+          setApiStatus('error', notFound ? 'User ID not found' : 'API unavailable · Editable');
+          if (!silent) {
+            showToast(notFound
+              ? `No Roblox account found for ID #${cleanId}`
+              : 'Live API relay unreachable — edit fields manually in Data & API tab');
+          }
+          renderCard();
+        } finally {
+          state.isFetching = false;
+          btnFetch.disabled = false;
+        }
+      }
 
-  $("avatarStyle").value = "headshot";
+      // --- Canvas Drawing Utilities ---
+      function roundRectPath(c, x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+        c.beginPath();
+        c.moveTo(x + radius, y);
+        c.arcTo(x + w, y, x + w, y + h, radius);
+        c.arcTo(x + w, y + h, x, y + h, radius);
+        c.arcTo(x, y + h, x, y, radius);
+        c.arcTo(x, y, x + w, y, radius);
+        c.closePath();
+      }
 
-  $("customTitle").dispatchEvent(
-    new Event("input")
-  );
+      function hexPath(c, cx, cy, r) {
+        c.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i - Math.PI / 2;
+          const px = cx + r * Math.cos(angle);
+          const py = cy + r * Math.sin(angle);
+          if (i === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.closePath();
+      }
 
-  $("customFooter").dispatchEvent(
-    new Event("input")
-  );
+      function clipAvatarShape(c, x, y, size, shape) {
+        if (shape === 'circle') {
+          c.beginPath();
+          c.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+          c.closePath();
+        } else if (shape === 'hex') {
+          hexPath(c, x + size / 2, y + size / 2, size / 2);
+        } else if (shape === 'rounded') {
+          roundRectPath(c, x, y, size, size, size * 0.14);
+        } else {
+          // squircle-like generous radius
+          roundRectPath(c, x, y, size, size, size * 0.28);
+        }
+      }
 
-  applyVisibility();
-  applyAvatarStyle();
+      function drawFallbackAvatar(c, x, y, size, accent, surface) {
+        const dark = isColorDark(surface);
+        c.fillStyle = dark ? rgba('#ffffff', 0.08) : rgba('#000000', 0.05);
+        c.fillRect(x, y, size, size);
 
-  setStatus(
-    "CUSTOMIZATION RESET.",
-    "success"
-  );
-});
+        // Classic blocky Roblox-inspired silhouette
+        const cx = x + size / 2;
+        const headSize = size * 0.28;
+        const headY = y + size * 0.22;
 
-/* INITIALIZE */
+        c.fillStyle = rgba(accent, 0.85);
+        roundRectPath(c, cx - headSize / 2, headY, headSize, headSize, headSize * 0.24);
+        c.fill();
 
-setTheme("obsidian");
+        // Torso
+        const torsoW = size * 0.44;
+        const torsoH = size * 0.36;
+        const torsoY = headY + headSize + size * 0.05;
+        c.fillStyle = rgba(accent, 0.65);
+        roundRectPath(c, cx - torsoW / 2, torsoY, torsoW, torsoH, size * 0.08);
+        c.fill();
 
-</script>
+        // Subtle face smile
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.arc(cx - headSize * 0.18, headY + headSize * 0.42, headSize * 0.06, 0, Math.PI * 2);
+        c.arc(cx + headSize * 0.18, headY + headSize * 0.42, headSize * 0.06, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function drawPattern(c, w, h, pattern, opacityPct, baseHex) {
+        if (pattern === 'none' || opacityPct <= 0) return;
+        const alpha = (opacityPct / 100) * 0.85;
+        const dark = isColorDark(baseHex);
+        const ink = dark ? `rgba(255,255,255,${alpha})` : `rgba(20,24,22,${alpha})`;
+        const hi = dark ? `rgba(255,255,255,${alpha * 0.45})` : `rgba(255,255,255,${alpha * 0.9})`;
+
+        c.save();
+        if (pattern === 'studs') {
+          const step = 42;
+          const r = 10;
+          for (let y = 20; y < h + step; y += step) {
+            for (let x = 20; x < w + step; x += step) {
+              c.beginPath();
+              c.arc(x, y, r, 0, Math.PI * 2);
+              c.strokeStyle = ink;
+              c.lineWidth = 1.6;
+              c.stroke();
+
+              c.beginPath();
+              c.arc(x - 1.5, y - 1.5, r * 0.68, Math.PI * 1.1, Math.PI * 1.85);
+              c.strokeStyle = hi;
+              c.lineWidth = 1.4;
+              c.stroke();
+            }
+          }
+        } else if (pattern === 'grid') {
+          const step = 32;
+          c.strokeStyle = ink;
+          c.lineWidth = 1;
+          c.beginPath();
+          for (let x = 0; x <= w; x += step) {
+            c.moveTo(x, 0);
+            c.lineTo(x, h);
+          }
+          for (let y = 0; y <= h; y += step) {
+            c.moveTo(0, y);
+            c.lineTo(w, y);
+          }
+          c.stroke();
+        } else if (pattern === 'dots') {
+          const step = 24;
+          c.fillStyle = ink;
+          for (let y = 12; y < h; y += step) {
+            for (let x = 12; x < w; x += step) {
+              c.beginPath();
+              c.arc(x, y, 2.2, 0, Math.PI * 2);
+              c.fill();
+            }
+          }
+        } else if (pattern === 'diagonal') {
+          const step = 22;
+          c.strokeStyle = ink;
+          c.lineWidth = 1.5;
+          c.beginPath();
+          for (let i = -h; i < w + h; i += step) {
+            c.moveTo(i, 0);
+            c.lineTo(i - h, h);
+          }
+          c.stroke();
+        } else if (pattern === 'rings') {
+          c.strokeStyle = ink;
+          c.lineWidth = 1.6;
+          for (let r = 60; r < Math.max(w, h) * 1.1; r += 58) {
+            c.beginPath();
+            c.arc(w * 0.86, h * 0.18, r, 0, Math.PI * 2);
+            c.stroke();
+          }
+        }
+        c.restore();
+      }
+
+      function drawBevelSurface(c, x, y, w, h, r, fill, bevelStrength, borderHex) {
+        c.save();
+        roundRectPath(c, x, y, w, h, r);
+        c.fillStyle = fill;
+        c.fill();
+
+        if (bevelStrength > 0) {
+          const s = bevelStrength / 100;
+          c.clip();
+          // Top bevel highlight
+          c.strokeStyle = `rgba(255,255,255,${0.55 * s})`;
+          c.lineWidth = 3 * s + 1;
+          roundRectPath(c, x + 1, y + 1.5, w - 2, h - 2, Math.max(0, r - 1));
+          c.stroke();
+
+          // Bottom bevel shade
+          c.strokeStyle = `rgba(0,0,0,${0.18 * s})`;
+          c.lineWidth = 3.5 * s + 1;
+          roundRectPath(c, x + 1, y - 1.5, w - 2, h - 1, Math.max(0, r - 1));
+          c.stroke();
+        }
+        c.restore();
+
+        if (borderHex) {
+          c.save();
+          roundRectPath(c, x, y, w, h, r);
+          c.strokeStyle = borderHex;
+          c.lineWidth = 1.4;
+          c.stroke();
+          c.restore();
+        }
+      }
+
+      function drawVerifiedBadge(c, cx, cy, r, accentHex) {
+        c.save();
+        // Classic blue-or-accent verified rosette circle
+        c.beginPath();
+        c.arc(cx, cy, r, 0, Math.PI * 2);
+        c.fillStyle = '#0066ff';
+        c.fill();
+        c.strokeStyle = 'rgba(255,255,255,0.75)';
+        c.lineWidth = 1.6;
+        c.stroke();
+
+        // Checkmark
+        c.beginPath();
+        c.moveTo(cx - r * 0.42, cy + r * 0.02);
+        c.lineTo(cx - r * 0.1, cy + r * 0.34);
+        c.lineTo(cx + r * 0.45, cy - r * 0.3);
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = Math.max(2.2, r * 0.22);
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.stroke();
+        c.restore();
+      }
+
+      function drawBarcode(c, x, y, w, h, seedId, colorHex) {
+        const str = String(seedId || '1').padStart(8, '0');
+        c.save();
+        c.fillStyle = colorHex;
+        let cursor = x;
+        let idx = 0;
+        while (cursor < x + w - 4) {
+          const code = str.charCodeAt(idx % str.length) + idx * 7;
+          const barW = (code % 3 === 0) ? 4 : (code % 2 === 0 ? 2.5 : 1.5);
+          const gap = (code % 4 === 0) ? 3.5 : 2;
+          if (cursor + barW <= x + w) {
+            c.fillRect(cursor, y, barW, h);
+          }
+          cursor += barW + gap;
+          idx++;
+        }
+        c.restore();
+      }
+
+      function wrapTextLines(c, text, maxWidth, maxLines) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        const words = clean.split(' ');
+        const lines = [];
+        let current = '';
+
+        for (let i = 0; i < words.length; i++) {
+          const test = current ? current + ' ' + words[i] : words[i];
+          if (c.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = words[i];
+            if (lines.length === maxLines - 1) {
+              // Gather remaining and ellipsis if needed
+              const rest = [current].concat(words.slice(i + 1)).join(' ');
+              let clipped = rest;
+              while (clipped.length > 3 && c.measureText(clipped + '…').width > maxWidth) {
+                clipped = clipped.slice(0, -1);
+              }
+              lines.push(clipped !== rest ? clipped.trim() + '…' : clipped);
+              return lines;
+            }
+          }
+        }
+        if (current) lines.push(current);
+        return lines.slice(0, maxLines);
+      }
+
+      function getLayoutDimensions(layout) {
+        if (layout === 'vertical') return { w: 640, h: 900 };
+        if (layout === 'compact') return { w: 860, h: 360 };
+        if (layout === 'banner') return { w: 960, h: 620 };
+        return { w: 960, h: 560 }; // classic
+      }
+
+      // --- Core Card Renderer (Used for both Live Preview & Export) ---
+      function renderCardToCanvas(targetCanvas, scaleMultiplier) {
+        const s = state.style;
+        const p = state.profile;
+        const dims = getLayoutDimensions(s.layout);
+        const W = dims.w;
+        const H = dims.h;
+
+        targetCanvas.width = Math.round(W * scaleMultiplier);
+        targetCanvas.height = Math.round(H * scaleMultiplier);
+
+        const g = targetCanvas.getContext('2d');
+        g.save();
+        g.scale(scaleMultiplier, scaleMultiplier);
+
+        // Clear transparent outside rounded corners
+        g.clearRect(0, 0, W, H);
+
+        // Clip outer rounded card
+        g.save();
+        roundRectPath(g, 0, 0, W, H, s.radius);
+        g.clip();
+
+        // 1. Background Fill
+        if (s.bgMode === 'solid') {
+          g.fillStyle = s.bg1;
+          g.fillRect(0, 0, W, H);
+        } else if (s.bgMode === 'split') {
+          g.fillStyle = s.bg2;
+          g.fillRect(0, 0, W, H);
+          g.fillStyle = s.bg1;
+          if (s.layout === 'vertical' || s.layout === 'banner') {
+            g.fillRect(0, 0, W, H * 0.34);
+          } else {
+            g.fillRect(0, 0, W * 0.34, H);
+          }
+        } else {
+          const rad = (s.gradAngle * Math.PI) / 180;
+          const cx = W / 2;
+          const cy = H / 2;
+          const len = Math.hypot(W, H) / 2;
+          const grad = g.createLinearGradient(
+            cx - Math.cos(rad) * len,
+            cy - Math.sin(rad) * len,
+            cx + Math.cos(rad) * len,
+            cy + Math.sin(rad) * len
+          );
+          grad.addColorStop(0, s.bg1);
+          grad.addColorStop(1, s.bg2);
+          g.fillStyle = grad;
+          g.fillRect(0, 0, W, H);
+        }
+
+        // Custom banner image (if uploaded)
+        if (state.customBannerImg) {
+          g.save();
+          const img = state.customBannerImg;
+          if (s.layout === 'banner' || s.layout === 'vertical') {
+            const bh = s.layout === 'banner' ? H * 0.36 : H * 0.30;
+            const scale = Math.max(W / img.width, bh / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            g.beginPath();
+            g.rect(0, 0, W, bh);
+            g.clip();
+            g.drawImage(img, (W - dw) / 2, (bh - dh) / 2, dw, dh);
+          } else {
+            g.globalAlpha = 0.24;
+            const scale = Math.max(W / img.width, H / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            g.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          }
+          g.restore();
+        }
+
+        // 2. Surface Pattern
+        drawPattern(g, W, H, s.pattern, s.patternOpacity, s.bg1);
+
+        // 3. Layout-specific Composition
+        const fontMain = `'${s.font}', 'Plus Jakarta Sans', sans-serif`;
+        const fontMono = `'JetBrains Mono', monospace`;
+        const darkSurface = isColorDark(s.surface);
+        const subtleBorder = darkSurface ? 'rgba(255,255,255,0.12)' : 'rgba(24,28,26,0.11)';
+        const activeAvatar = state.customAvatarImg || state.avatarImg;
+        const joinInfo = formatJoinDate(p.created);
+
+        function drawAvatarBlock(ax, ay, aSize) {
+          // Avatar bevelled backing
+          g.save();
+          clipAvatarShape(g, ax, ay, aSize, s.avatarShape);
+          g.fillStyle = darkSurface ? rgba('#ffffff', 0.07) : rgba(s.accent, 0.08);
+          g.fill();
+          g.clip();
+
+          if (activeAvatar) {
+            const scale = Math.max(aSize / activeAvatar.width, aSize / activeAvatar.height);
+            const dw = activeAvatar.width * scale;
+            const dh = activeAvatar.height * scale;
+            g.drawImage(activeAvatar, ax + (aSize - dw) / 2, ay + (aSize - dh) / 2, dw, dh);
+          } else {
+            drawFallbackAvatar(g, ax, ay, aSize, s.accent, s.surface);
+          }
+          g.restore();
+
+          if (s.showAvatarRing) {
+            g.save();
+            clipAvatarShape(g, ax, ay, aSize, s.avatarShape);
+            g.strokeStyle = s.accent;
+            g.lineWidth = 4;
+            g.stroke();
+            g.restore();
+          }
+        }
+
+        function drawPill(px, py, text, bgHex, txtHex, mono = false) {
+          g.save();
+          g.font = `700 14px ${mono ? fontMono : fontMain}`;
+          const tw = g.measureText(text).width;
+          const pw = tw + 22;
+          const ph = 30;
+          drawBevelSurface(g, px, py, pw, ph, 15, bgHex, s.bevel * 0.5, rgba(txtHex, 0.14));
+          g.fillStyle = txtHex;
+          g.textBaseline = 'middle';
+          g.fillText(text, px + 11, py + ph / 2 + 0.5);
+          g.restore();
+          return pw;
+        }
+
+        function drawStatTiles(sx, sy, sw, sh) {
+          const stats = [
+            { label: 'FRIENDS', val: p.friendsCount },
+            { label: 'FOLLOWERS', val: p.followersCount },
+            { label: 'FOLLOWING', val: p.followingCount }
+          ];
+          const gap = 12;
+          const tileW = (sw - gap * 2) / 3;
+          const tileFill = darkSurface ? rgba('#ffffff', 0.05) : rgba('#000000', 0.035);
+
+          stats.forEach((st, idx) => {
+            const tx = sx + idx * (tileW + gap);
+            drawBevelSurface(g, tx, sy, tileW, sh, 14, tileFill, s.bevel * 0.45, subtleBorder);
+
+            g.fillStyle = s.text;
+            g.font = `800 ${sh > 72 ? 25 : 21}px ${fontMain}`;
+            g.textBaseline = 'top';
+            g.fillText(formatNumber(st.val), tx + 16, sy + (sh > 72 ? 15 : 11));
+
+            g.fillStyle = s.muted;
+            g.font = `700 11px ${fontMono}`;
+            g.fillText(st.label, tx + 16, sy + sh - 22);
+          });
+        }
+
+        if (s.layout === 'classic') {
+          const pad = 34;
+          const cardX = pad;
+          const cardY = pad;
+          const cardW = W - pad * 2;
+          const cardH = H - pad * 2;
+
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+
+          // Left column: Avatar + ID + Barcode
+          const avSize = 212;
+          const avX = cardX + 34;
+          const avY = cardY + 36;
+          drawAvatarBlock(avX, avY, avSize);
+
+          let leftY = avY + avSize + 20;
+          if (s.showUserId) {
+            drawPill(avX, leftY, `ID #${p.id}`, rgba(s.accent, 0.14), s.accent, true);
+            leftY += 42;
+          }
+          if (s.showJoinDate) {
+            g.fillStyle = s.muted;
+            g.font = `600 13px ${fontMain}`;
+            g.textBaseline = 'top';
+            g.fillText(`Joined ${joinInfo.label}`, avX + 2, leftY);
+            leftY += 20;
+            if (s.showAge && joinInfo.age) {
+              g.fillStyle = s.accent;
+              g.font = `700 12px ${fontMono}`;
+              g.fillText(`${joinInfo.age} on Roblox`, avX + 2, leftY);
+              leftY += 22;
+            }
+          }
+          if (s.showBarcode) {
+            drawBarcode(g, avX + 2, cardY + cardH - 54, avSize - 4, 24, p.id, rgba(s.text, 0.25));
+          }
+
+          // Right column: Name, Handle, Tags, Bio, Stats
+          const rx = avX + avSize + 38;
+          const rw = cardX + cardW - rx - 34;
+          let ry = cardY + 36;
+
+          // Display Name + Verified
+          g.fillStyle = s.text;
+          g.font = `800 38px ${fontMain}`;
+          g.textBaseline = 'top';
+          let dispName = p.displayName || p.name || 'Roblox';
+          const maxNameW = rw - (s.showVerified && p.hasVerifiedBadge ? 42 : 0);
+          while (dispName.length > 3 && g.measureText(dispName).width > maxNameW) {
+            dispName = dispName.slice(0, -1);
+          }
+          if (dispName !== (p.displayName || p.name)) dispName += '…';
+          g.fillText(dispName, rx, ry);
+
+          if (s.showVerified && p.hasVerifiedBadge) {
+            const nw = g.measureText(dispName).width;
+            drawVerifiedBadge(g, rx + nw + 22, ry + 21, 13, s.accent);
+          }
+          ry += 46;
+
+          // @Username + Custom Tag + Primary Group pills
+          let pillX = rx;
+          if (s.showUsername) {
+            g.fillStyle = s.muted;
+            g.font = `600 18px ${fontMono}`;
+            const handle = `@${p.name}`;
+            g.fillText(handle, pillX, ry + 4);
+            pillX += g.measureText(handle).width + 14;
+          }
+          if (s.customTag.trim()) {
+            const pw = drawPill(pillX, ry - 1, s.customTag.trim(), s.accent, '#ffffff', false);
+            pillX += pw + 10;
+          }
+          if (s.showGroup && p.primaryGroup) {
+            const grpLabel = p.primaryGroup.length > 18 ? p.primaryGroup.slice(0, 17) + '…' : p.primaryGroup;
+            if (pillX + 120 < rx + rw) {
+              drawPill(pillX, ry - 1, grpLabel, rgba(s.text, 0.08), s.text, false);
+            }
+          }
+          ry += 48;
+
+          // Divider
+          g.fillStyle = subtleBorder;
+          g.fillRect(rx, ry, rw, 1.5);
+          ry += 20;
+
+          // Bio
+          if (s.showBio) {
+            g.fillStyle = s.muted;
+            g.font = `500 16px ${fontMain}`;
+            const bioText = (p.description || '').trim() || 'No bio set on this Roblox profile.';
+            const lines = wrapTextLines(g, bioText, rw, 4);
+            lines.forEach((line, i) => {
+              g.fillText(line, rx, ry + i * 24);
+            });
+            ry += Math.max(lines.length * 24, 48) + 22;
+          }
+
+          // Stats anchored near bottom of inner panel
+          if (s.showStats) {
+            const statH = 82;
+            const statY = cardY + cardH - statH - 30;
+            drawStatTiles(rx, statY, rw, statH);
+          }
+        } else if (s.layout === 'vertical') {
+          const pad = 32;
+          const cardX = pad;
+          const cardY = pad;
+          const cardW = W - pad * 2;
+          const cardH = H - pad * 2;
+
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+
+          // Top Accent Header Band inside card
+          g.save();
+          roundRectPath(g, cardX, cardY, cardW, 170, Math.max(10, s.radius - 4));
+          g.clip();
+          g.fillStyle = rgba(s.accent, 0.16);
+          g.fillRect(cardX, cardY, cardW, 170);
+          g.restore();
+
+          // Centered Avatar
+          const avSize = 200;
+          const avX = W / 2 - avSize / 2;
+          const avY = cardY + 62;
+          drawAvatarBlock(avX, avY, avSize);
+
+          let cy = avY + avSize + 26;
+
+          // Display Name centered
+          g.fillStyle = s.text;
+          g.font = `800 36px ${fontMain}`;
+          g.textAlign = 'center';
+          g.textBaseline = 'top';
+          const dName = p.displayName || p.name;
+          g.fillText(dName, W / 2 - (s.showVerified && p.hasVerifiedBadge ? 14 : 0), cy);
+          if (s.showVerified && p.hasVerifiedBadge) {
+            const nw = g.measureText(dName).width;
+            drawVerifiedBadge(g, W / 2 + nw / 2 + 6, cy + 20, 12, s.accent);
+          }
+          cy += 44;
+
+          if (s.showUsername) {
+            g.fillStyle = s.muted;
+            g.font = `600 17px ${fontMono}`;
+            g.fillText(`@${p.name}`, W / 2, cy);
+            cy += 34;
+          }
+
+          // Centered pills row
+          g.textAlign = 'left';
+          const pills = [];
+          if (s.showUserId) pills.push({ t: `ID #${p.id}`, bg: rgba(s.accent, 0.14), fg: s.accent, m: true });
+          if (s.customTag.trim()) pills.push({ t: s.customTag.trim(), bg: s.accent, fg: '#ffffff', m: false });
+          if (s.showGroup && p.primaryGroup) pills.push({ t: p.primaryGroup.slice(0, 18), bg: rgba(s.text, 0.08), fg: s.text, m: false });
+
+          if (pills.length) {
+            let totalW = 0;
+            const widths = pills.map(item => {
+              g.font = `700 14px ${item.m ? fontMono : fontMain}`;
+              const w = g.measureText(item.t).width + 22;
+              totalW += w;
+              return w;
+            });
+            totalW += (pills.length - 1) * 10;
+            let px = W / 2 - totalW / 2;
+            pills.forEach((item, i) => {
+              drawPill(px, cy, item.t, item.bg, item.fg, item.m);
+              px += widths[i] + 10;
+            });
+            cy += 46;
+          }
+
+          // Bio centered
+          const innerPad = 42;
+          if (s.showBio) {
+            g.fillStyle = s.muted;
+            g.font = `500 16px ${fontMain}`;
+            g.textAlign = 'center';
+            const lines = wrapTextLines(g, (p.description || '').trim() || 'No bio set on this Roblox profile.', cardW - innerPad * 2, 4);
+            lines.forEach((line, i) => {
+              g.fillText(line, W / 2, cy + i * 24);
+            });
+            cy += Math.max(lines.length * 24, 32) + 22;
+            g.textAlign = 'left';
+          }
+
+          // Stats
+          if (s.showStats) {
+            drawStatTiles(cardX + innerPad, cardY + cardH - 186, cardW - innerPad * 2, 82);
+          }
+
+          // Footer row inside card
+          const footY = cardY + cardH - 74;
+          if (s.showJoinDate) {
+            g.fillStyle = s.muted;
+            g.font = `600 14px ${fontMain}`;
+            g.textBaseline = 'top';
+            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, cardX + innerPad, footY + 6);
+          }
+          if (s.showBarcode) {
+            drawBarcode(g, cardX + cardW - innerPad - 150, footY + 2, 150, 24, p.id, rgba(s.text, 0.28));
+          }
+        } else if (s.layout === 'compact') {
+          const pad = 24;
+          const cardX = pad;
+          const cardY = pad;
+          const cardW = W - pad * 2;
+          const cardH = H - pad * 2;
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+
+          const avSize = 180;
+          const avX = cardX + 30;
+          const avY = cardY + (cardH - avSize) / 2;
+          drawAvatarBlock(avX, avY, avSize);
+
+          const rx = avX + avSize + 30;
+          const rw = cardX + cardW - rx - 30;
+          let ry = cardY + 32;
+
+          g.fillStyle = s.text;
+          g.font = `800 34px ${fontMain}`;
+          g.textBaseline = 'top';
+          g.fillText(p.displayName || p.name, rx, ry);
+          if (s.showVerified && p.hasVerifiedBadge) {
+            const nw = g.measureText(p.displayName || p.name).width;
+            drawVerifiedBadge(g, rx + nw + 20, ry + 18, 12, s.accent);
+          }
+          ry += 42;
+
+          let px = rx;
+          if (s.showUsername) {
+            g.fillStyle = s.muted;
+            g.font = `600 16px ${fontMono}`;
+            g.fillText(`@${p.name}`, px, ry + 4);
+            px += g.measureText(`@${p.name}`).width + 14;
+          }
+          if (s.showUserId) {
+            px += drawPill(px, ry - 2, `#${p.id}`, rgba(s.accent, 0.14), s.accent, true) + 8;
+          }
+          if (s.customTag.trim()) {
+            drawPill(px, ry - 2, s.customTag.trim(), s.accent, '#ffffff', false);
+          }
+          ry += 46;
+
+          if (s.showStats) {
+            drawStatTiles(rx, ry, rw, 70);
+            ry += 86;
+          }
+
+          if (s.showJoinDate) {
+            g.fillStyle = s.muted;
+            g.font = `600 13px ${fontMain}`;
+            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}`, rx, cardY + cardH - 38);
+          }
+          if (s.showBarcode) {
+            drawBarcode(g, cardX + cardW - 170, cardY + cardH - 42, 140, 20, p.id, rgba(s.text, 0.25));
+          }
+        } else {
+          // Banner Header Layout
+          const pad = 28;
+          const cardX = pad;
+          const cardY = pad;
+          const cardW = W - pad * 2;
+          const cardH = H - pad * 2;
+
+          drawBevelSurface(g, cardX, cardY, cardW, cardH, Math.max(10, s.radius - 4), s.surface, s.bevel, subtleBorder);
+
+          // Top Banner Strip
+          const bannerH = 162;
+          g.save();
+          roundRectPath(g, cardX, cardY, cardW, bannerH, Math.max(10, s.radius - 4));
+          g.clip();
+          const bGrad = g.createLinearGradient(cardX, cardY, cardX + cardW, cardY + bannerH);
+          bGrad.addColorStop(0, s.accent);
+          bGrad.addColorStop(1, s.bg1);
+          g.fillStyle = bGrad;
+          g.fillRect(cardX, cardY, cardW, bannerH);
+          if (state.customBannerImg) {
+            const img = state.customBannerImg;
+            const scale = Math.max(cardW / img.width, bannerH / img.height);
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            g.drawImage(img, cardX + (cardW - dw) / 2, cardY + (bannerH - dh) / 2, dw, dh);
+          } else {
+            drawPattern(g, cardW, bannerH, s.pattern, Math.max(14, s.patternOpacity), s.accent);
+          }
+          g.restore();
+
+          // Overlapping Avatar
+          const avSize = 166;
+          const avX = cardX + 36;
+          const avY = cardY + bannerH - 88;
+          drawAvatarBlock(avX, avY, avSize);
+
+          // Name beside avatar
+          const nx = avX + avSize + 26;
+          let ny = cardY + bannerH + 16;
+          g.fillStyle = s.text;
+          g.font = `800 34px ${fontMain}`;
+          g.textBaseline = 'top';
+          g.fillText(p.displayName || p.name, nx, ny);
+          if (s.showVerified && p.hasVerifiedBadge) {
+            const nw = g.measureText(p.displayName || p.name).width;
+            drawVerifiedBadge(g, nx + nw + 20, ny + 18, 12, s.accent);
+          }
+
+          let subX = nx;
+          const subY = ny + 42;
+          if (s.showUsername) {
+            g.fillStyle = s.muted;
+            g.font = `600 16px ${fontMono}`;
+            g.fillText(`@${p.name}`, subX, subY + 4);
+            subX += g.measureText(`@${p.name}`).width + 14;
+          }
+          if (s.showUserId) {
+            subX += drawPill(subX, subY - 2, `ID #${p.id}`, rgba(s.accent, 0.14), s.accent, true) + 8;
+          }
+          if (s.customTag.trim()) {
+            drawPill(subX, subY - 2, s.customTag.trim(), s.accent, '#ffffff', false);
+          }
+
+          // Bio + Stats below
+          const bodyX = cardX + 36;
+          const bodyW = cardW - 72;
+          let bodyY = avY + avSize + 24;
+
+          if (s.showBio) {
+            g.fillStyle = s.muted;
+            g.font = `500 15.5px ${fontMain}`;
+            const lines = wrapTextLines(g, (p.description || '').trim() || 'No bio set on this Roblox profile.', bodyW, 2);
+            lines.forEach((line, i) => g.fillText(line, bodyX, bodyY + i * 22));
+            bodyY += Math.max(lines.length * 22, 26) + 18;
+          }
+
+          if (s.showStats) {
+            drawStatTiles(bodyX, cardY + cardH - 134, bodyW, 74);
+          }
+
+          if (s.showJoinDate) {
+            g.fillStyle = s.muted;
+            g.font = `600 13px ${fontMain}`;
+            g.fillText(`Joined ${joinInfo.label}${s.showAge && joinInfo.age ? ' · ' + joinInfo.age : ''}${s.showGroup && p.primaryGroup ? ' · ' + p.primaryGroup : ''}`, bodyX, cardY + cardH - 40);
+          }
+          if (s.showBarcode) {
+            drawBarcode(g, cardX + cardW - 180, cardY + cardH - 44, 144, 20, p.id, rgba(s.text, 0.25));
+          }
+        }
+
+        // Optional Card Corner Stamp
+        if (s.cardCredit !== 'none') {
+          g.save();
+          g.font = `700 11px ${fontMono}`;
+          g.fillStyle = rgba(s.muted, 0.72);
+          g.textAlign = 'right';
+          g.textBaseline = 'bottom';
+          const stamp = s.cardCredit === 'peppermint' ? '© 2026 PeppermintGrave' : 'ROBLOX PROFILE PASS';
+          g.fillText(stamp, W - 20, H - 11);
+          g.restore();
+        }
+
+        // Outer Card Bevel Rim
+        if (s.bevel > 0) {
+          const b = s.bevel / 100;
+          g.strokeStyle = `rgba(255,255,255,${0.55 * b})`;
+          g.lineWidth = 4 * b;
+          roundRectPath(g, 1.5, 1.5, W - 3, H - 3, Math.max(0, s.radius - 1));
+          g.stroke();
+
+          g.strokeStyle = `rgba(0,0,0,${0.22 * b})`;
+          g.lineWidth = 4 * b;
+          roundRectPath(g, 0.5, -1, W - 1, H - 1, Math.max(0, s.radius - 1));
+          g.stroke();
+        }
+
+        g.restore(); // end outer clip
+
+        // Outer Frame Border
+        if (s.border > 0) {
+          g.save();
+          roundRectPath(g, s.border / 2, s.border / 2, W - s.border, H - s.border, Math.max(0, s.radius - s.border / 2));
+          g.strokeStyle = rgba(s.accent, 0.55);
+          g.lineWidth = s.border;
+          g.stroke();
+          g.restore();
+        }
+
+        g.restore();
+      }
+
+      function renderCard() {
+        renderCardToCanvas(canvas, 2);
+      }
+
+      // --- UI Binding & Synchronization ---
+      function buildPresetGrid() {
+        presetGrid.innerHTML = '';
+        PRESETS.forEach(pr => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'preset-card' + (state.style.presetId === pr.id ? ' active' : '');
+          btn.dataset.preset = pr.id;
+          const bgStyle = pr.bgMode === 'solid'
+            ? pr.bg1
+            : `linear-gradient(135deg, ${pr.bg1}, ${pr.bg2})`;
+          btn.innerHTML = `
+            <div class="preset-swatch" style="background:${bgStyle}; --swatch-accent:${pr.accent};"></div>
+            <span class="preset-name">${pr.name}</span>
+          `;
+          btn.addEventListener('click', () => applyPreset(pr.id));
+          presetGrid.appendChild(btn);
+        });
+      }
+
+      function applyPreset(presetId) {
+        const pr = PRESETS.find(x => x.id === presetId);
+        if (!pr) return;
+        Object.assign(state.style, {
+          presetId: pr.id,
+          bgMode: pr.bgMode,
+          bg1: pr.bg1,
+          bg2: pr.bg2,
+          surface: pr.surface,
+          accent: pr.accent,
+          text: pr.text,
+          muted: pr.muted,
+          pattern: pr.pattern,
+          patternOpacity: pr.patternOpacity,
+          gradAngle: pr.gradAngle
+        });
+        syncControlsFromStyle();
+        renderCard();
+      }
+
+      function syncControlsFromStyle() {
+        const s = state.style;
+        document.querySelectorAll('.preset-card').forEach(el => {
+          el.classList.toggle('active', el.dataset.preset === s.presetId);
+        });
+        document.querySelectorAll('#bgModeGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.bgmode === s.bgMode);
+        });
+        document.querySelectorAll('#patternGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.pattern === s.pattern);
+        });
+        document.querySelectorAll('#layoutGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.layout === s.layout);
+        });
+        document.querySelectorAll('#poseGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.pose === s.pose);
+        });
+        document.querySelectorAll('#avatarShapeGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.shape === s.avatarShape);
+        });
+        document.querySelectorAll('#fontGroup .option-pill').forEach(el => {
+          el.classList.toggle('active', el.dataset.font === s.font);
+        });
+
+        const colorMap = [
+          ['colBg1', 'hexBg1', s.bg1],
+          ['colBg2', 'hexBg2', s.bg2],
+          ['colSurface', 'hexSurface', s.surface],
+          ['colAccent', 'hexAccent', s.accent],
+          ['colText', 'hexText', s.text],
+          ['colMuted', 'hexMuted', s.muted]
+        ];
+        colorMap.forEach(([inpId, hexId, val]) => {
+          document.getElementById(inpId).value = val;
+          document.getElementById(hexId).textContent = val.toUpperCase();
+        });
+
+        document.getElementById('rangeGradAngle').value = s.gradAngle;
+        document.getElementById('valGradAngle').textContent = `${s.gradAngle}°`;
+        document.getElementById('gradientAngleRow').style.display = s.bgMode === 'gradient' ? 'flex' : 'none';
+
+        document.getElementById('rangePatternOpacity').value = s.patternOpacity;
+        document.getElementById('valPatternOpacity').textContent = `${s.patternOpacity}%`;
+
+        document.getElementById('rangeRadius').value = s.radius;
+        document.getElementById('valRadius').textContent = `${s.radius}px`;
+
+        document.getElementById('rangeBevel').value = s.bevel;
+        document.getElementById('valBevel').textContent = `${s.bevel}%`;
+
+        document.getElementById('rangeBorder').value = s.border;
+        document.getElementById('valBorder').textContent = `${s.border}px`;
+
+        document.getElementById('togUsername').checked = s.showUsername;
+        document.getElementById('togUserId').checked = s.showUserId;
+        document.getElementById('togVerified').checked = s.showVerified;
+        document.getElementById('togBio').checked = s.showBio;
+        document.getElementById('togStats').checked = s.showStats;
+        document.getElementById('togJoinDate').checked = s.showJoinDate;
+        document.getElementById('togAge').checked = s.showAge;
+        document.getElementById('togGroup').checked = s.showGroup;
+        document.getElementById('togAvatarRing').checked = s.showAvatarRing;
+        document.getElementById('togBarcode').checked = s.showBarcode;
+
+        document.getElementById('inputCustomTag').value = s.customTag;
+        document.getElementById('selectStatFormat').value = s.statFormat;
+        document.getElementById('selectCardCredit').value = s.cardCredit;
+      }
+
+      function syncManualFieldsFromProfile() {
+        const p = state.profile;
+        document.getElementById('editDisplayName').value = p.displayName || '';
+        document.getElementById('editUsername').value = p.name || '';
+        document.getElementById('editBio').value = p.description || '';
+        document.getElementById('editFriends').value = p.friendsCount != null ? p.friendsCount : '';
+        document.getElementById('editFollowers').value = p.followersCount != null ? p.followersCount : '';
+        document.getElementById('editFollowing').value = p.followingCount != null ? p.followingCount : '';
+        document.getElementById('editJoinDate').value = p.created ? String(p.created).slice(0, 10) : '';
+        document.getElementById('editGroup').value = p.primaryGroup || '';
+        document.getElementById('editVerified').checked = Boolean(p.hasVerifiedBadge);
+      }
+
+      // --- Event Listeners ---
+      lookupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        lookupUserById(userIdInput.value);
+      });
+
+      document.querySelectorAll('.quick-id').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          userIdInput.value = id;
+          lookupUserById(id);
+        });
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.tab-pane').forEach(pane => {
+            pane.classList.toggle('active', pane.id === `tab-${target}`);
+          });
+        });
+      });
+
+      // Pill Groups
+      document.querySelectorAll('#bgModeGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.bgMode = btn.dataset.bgmode;
+          state.style.presetId = '';
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('#patternGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.pattern = btn.dataset.pattern;
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('#layoutGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.layout = btn.dataset.layout;
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('#poseGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pose = btn.dataset.pose;
+          state.style.pose = pose;
+          syncControlsFromStyle();
+          if (state.profile.id && !state.customAvatarImg) {
+            fetchAvatarPose(state.profile.id, pose);
+          }
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('#avatarShapeGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.avatarShape = btn.dataset.shape;
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
+      document.querySelectorAll('#fontGroup .option-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style.font = btn.dataset.font;
+          syncControlsFromStyle();
+          renderCard();
+        });
+      });
+
+      // Color inputs
+      [
+        ['colBg1', 'bg1', 'hexBg1'],
+        ['colBg2', 'bg2', 'hexBg2'],
+        ['colSurface', 'surface', 'hexSurface'],
+        ['colAccent', 'accent', 'hexAccent'],
+        ['colText', 'text', 'hexText'],
+        ['colMuted', 'muted', 'hexMuted']
+      ].forEach(([elId, key, hexId]) => {
+        document.getElementById(elId).addEventListener('input', (e) => {
+          state.style[key] = e.target.value;
+          state.style.presetId = '';
+          document.getElementById(hexId).textContent = e.target.value.toUpperCase();
+          document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+          renderCard();
+        });
+      });
+
+      // Sliders
+      document.getElementById('rangeGradAngle').addEventListener('input', (e) => {
+        state.style.gradAngle = Number(e.target.value);
+        document.getElementById('valGradAngle').textContent = `${state.style.gradAngle}°`;
+        renderCard();
+      });
+
+      document.getElementById('rangePatternOpacity').addEventListener('input', (e) => {
+        state.style.patternOpacity = Number(e.target.value);
+        document.getElementById('valPatternOpacity').textContent = `${state.style.patternOpacity}%`;
+        renderCard();
+      });
+
+      document.getElementById('rangeRadius').addEventListener('input', (e) => {
+        state.style.radius = Number(e.target.value);
+        document.getElementById('valRadius').textContent = `${state.style.radius}px`;
+        renderCard();
+      });
+
+      document.getElementById('rangeBevel').addEventListener('input', (e) => {
+        state.style.bevel = Number(e.target.value);
+        document.getElementById('valBevel').textContent = `${state.style.bevel}%`;
+        renderCard();
+      });
+
+      document.getElementById('rangeBorder').addEventListener('input', (e) => {
+        state.style.border = Number(e.target.value);
+        document.getElementById('valBorder').textContent = `${state.style.border}px`;
+        renderCard();
+      });
+
+      // Content Toggles
+      [
+        ['togUsername', 'showUsername'],
+        ['togUserId', 'showUserId'],
+        ['togVerified', 'showVerified'],
+        ['togBio', 'showBio'],
+        ['togStats', 'showStats'],
+        ['togJoinDate', 'showJoinDate'],
+        ['togAge', 'showAge'],
+        ['togGroup', 'showGroup'],
+        ['togAvatarRing', 'showAvatarRing'],
+        ['togBarcode', 'showBarcode']
+      ].forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('change', (e) => {
+          state.style[key] = e.target.checked;
+          renderCard();
+        });
+      });
+
+      document.getElementById('inputCustomTag').addEventListener('input', (e) => {
+        state.style.customTag = e.target.value;
+        renderCard();
+      });
+
+      document.getElementById('selectStatFormat').addEventListener('change', (e) => {
+        state.style.statFormat = e.target.value;
+        renderCard();
+      });
+
+      document.getElementById('selectCardCredit').addEventListener('change', (e) => {
+        state.style.cardCredit = e.target.value;
+        renderCard();
+      });
+
+      document.getElementById('selectRelay').addEventListener('change', (e) => {
+        state.relayMode = e.target.value;
+        showToast('Updated API relay strategy');
+      });
+
+      // Manual Profile Overrides
+      document.getElementById('editDisplayName').addEventListener('input', (e) => {
+        state.profile.displayName = e.target.value;
+        renderCard();
+      });
+      document.getElementById('editUsername').addEventListener('input', (e) => {
+        state.profile.name = e.target.value;
+        renderCard();
+      });
+      document.getElementById('editBio').addEventListener('input', (e) => {
+        state.profile.description = e.target.value;
+        renderCard();
+      });
+      document.getElementById('editFriends').addEventListener('input', (e) => {
+        state.profile.friendsCount = e.target.value === '' ? null : Number(e.target.value);
+        renderCard();
+      });
+      document.getElementById('editFollowers').addEventListener('input', (e) => {
+        state.profile.followersCount = e.target.value === '' ? null : Number(e.target.value);
+        renderCard();
+      });
+      document.getElementById('editFollowing').addEventListener('input', (e) => {
+        state.profile.followingCount = e.target.value === '' ? null : Number(e.target.value);
+        renderCard();
+      });
+      document.getElementById('editJoinDate').addEventListener('input', (e) => {
+        state.profile.created = e.target.value;
+        renderCard();
+      });
+      document.getElementById('editGroup').addEventListener('input', (e) => {
+        state.profile.primaryGroup = e.target.value;
+        renderCard();
+      });
+      document.getElementById('editVerified').addEventListener('change', (e) => {
+        state.profile.hasVerifiedBadge = e.target.checked;
+        renderCard();
+      });
+
+      // Custom Image Uploads
+      function readLocalImage(file, onLoaded) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => onLoaded(img);
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('btnUploadAvatar').addEventListener('click', () => {
+        document.getElementById('fileAvatar').click();
+      });
+      document.getElementById('fileAvatar').addEventListener('change', (e) => {
+        readLocalImage(e.target.files[0], (img) => {
+          state.customAvatarImg = img;
+          renderCard();
+          showToast('Custom avatar applied');
+        });
+      });
+
+      document.getElementById('btnUploadBanner').addEventListener('click', () => {
+        document.getElementById('fileBanner').click();
+      });
+      document.getElementById('fileBanner').addEventListener('change', (e) => {
+        readLocalImage(e.target.files[0], (img) => {
+          state.customBannerImg = img;
+          renderCard();
+          showToast('Custom banner applied');
+        });
+      });
+
+      document.getElementById('btnClearMedia').addEventListener('click', () => {
+        state.customAvatarImg = null;
+        state.customBannerImg = null;
+        document.getElementById('fileAvatar').value = '';
+        document.getElementById('fileBanner').value = '';
+        renderCard();
+        showToast('Cleared custom uploads');
+      });
+
+      // Export Scale Selector
+      document.querySelectorAll('.scale-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.exportScale = Number(btn.dataset.scale);
+          document.querySelectorAll('.scale-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Export PNG
+      document.getElementById('btnDownloadPng').addEventListener('click', () => {
+        const exportCanvas = document.createElement('canvas');
+        renderCardToCanvas(exportCanvas, state.exportScale);
+        try {
+          const url = exportCanvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          const safeName = (state.profile.name || 'roblox').replace(/[^a-z0-9_-]/gi, '');
+          link.download = `roblox-card-${safeName}-${state.profile.id}.png`;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast(`Exported ${exportCanvas.width}×${exportCanvas.height} PNG`);
+        } catch (err) {
+          showToast('PNG export failed in this browser context');
+        }
+      });
+
+      // Copy PNG to Clipboard
+      document.getElementById('btnCopyPng').addEventListener('click', () => {
+        const exportCanvas = document.createElement('canvas');
+        renderCardToCanvas(exportCanvas, state.exportScale);
+        if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+          showToast('Clipboard PNG copy not supported — use Export PNG');
+          return;
+        }
+        exportCanvas.toBlob(async (blob) => {
+          if (!blob) {
+            showToast('Could not encode PNG');
+            return;
+          }
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast('Card PNG copied to clipboard');
+          } catch (_) {
+            showToast('Clipboard blocked — use Export PNG instead');
+          }
+        }, 'image/png');
+      });
+
+      // Randomize & Reset
+      document.getElementById('btnRandomStyle').addEventListener('click', () => {
+        const pr = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+        const shapes = ['squircle', 'circle', 'hex', 'rounded'];
+        const patterns = ['studs', 'grid', 'dots', 'diagonal', 'rings'];
+        applyPreset(pr.id);
+        state.style.avatarShape = shapes[Math.floor(Math.random() * shapes.length)];
+        state.style.pattern = patterns[Math.floor(Math.random() * patterns.length)];
+        syncControlsFromStyle();
+        renderCard();
+        showToast(`Applied ${pr.name} look`);
+      });
+
+      document.getElementById('btnResetStyle').addEventListener('click', () => {
+        state.style = Object.assign({}, defaultStyle);
+        syncControlsFromStyle();
+        renderCard();
+        showToast('Card customization reset');
+      });
+
+      // Workspace Light / Dark Toggle
+      document.getElementById('btnToggleDark').addEventListener('click', () => {
+        const isDark = document.body.classList.toggle('dark-studio');
+        try {
+          localStorage.setItem('pg_roblox_studio_dark', isDark ? '1' : '0');
+        } catch (_) {}
+      });
+
+      // --- Initialization ---
+      try {
+        if (localStorage.getItem('pg_roblox_studio_dark') === '1') {
+          document.body.classList.add('dark-studio');
+        }
+      } catch (_) {}
+
+      buildPresetGrid();
+      syncControlsFromStyle();
+      syncManualFieldsFromProfile();
+      renderCard();
+
+      // Wait for web fonts then re-render crisply, and attempt live fetch for ID 1
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => renderCard());
+      }
+      lookupUserById(1, true);
+    })();
+  </script>
 </body>
 </html>
